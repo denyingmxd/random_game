@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>截稿前夜 · CVPR 科研模拟</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div id="shell">
+ <header id="nav">
+  <h1>截稿前夜</h1>
+  <button class="tool" id="funds" data-do="shop" title="科研小卖部与经费  B"></button>
+  <div class="spacer"></div>
+  <div id="saveLabel"></div>
+  <div class="tools" id="tools"></div>
+ </header>
+ <main id="play"></main>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="reader" aria-live="polite" class="visually-hidden"></div>
+<audio id="music" preload="none" loop src="data:audio/mpeg;base64,@@TRACK@@"></audio>
+<script>/*SCRIPT*/</script>
+</body><!--@@NOTICES@@-->
+</html>

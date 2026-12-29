@@ -1,0 +1,17 @@
+{
+  "name": "dawn-flight",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "art": "node qa/art.cjs",
+    "test": "node qa/rules.mjs",
+    "check": "node qa/release.mjs",
+    "balance": "node qa/pilot.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "puppeteer-core": "^24.0.0"
+  }
+}

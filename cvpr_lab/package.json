@@ -1,0 +1,13 @@
+{
+  "name": "paper-eve-cvpr",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node src/test.mjs && node src/shop-test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.10",
+    "@fontsource/noto-sans-sc": "5.2.5"
+  }
+}

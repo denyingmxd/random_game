@@ -1,0 +1,15 @@
+{
+  "name": "bubble-blitz-island",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node src/test.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.10",
+    "@fontsource/noto-sans-sc": "5.2.5",
+    "@fontsource/lilita-one": "5.2.5"
+  }
+}

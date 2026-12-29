@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081a34">
+<title>雷电 · 破晓航线</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23092444' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffbd33' d='M15 2h11l-9 12h7L7 31l5-13H6z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="root" data-view="boot">
+<section id="loading"><span>雷电</span><b>战机准备中</b></section>
+<section id="home" hidden></section>
+<section id="game" hidden>
+ <div id="compactTop"></div>
+ <div id="cockpit">
+  <aside id="left" class="wingPanel"></aside>
+  <div id="frame"><canvas id="world" width="640" height="840" aria-label="空战区，WASD 或方向键移动，空格释放雷暴"></canvas></div>
+  <aside id="right" class="wingPanel"></aside>
+ </div>
+ <div id="compactFloor"></div>
+</section>
+<section id="modal" role="dialog" aria-modal="true" hidden></section>
+<div id="toast" role="status" hidden></div>
+</main>
+<script id="media" type="application/json">/*MEDIA*/</script>
+<script>/*CODE*/</script>
+</body>
+</html>
