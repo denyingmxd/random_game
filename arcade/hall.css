@@ -329,3 +329,6 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
 }
+
+.hall-summary { margin: -10px 0 21px; font-size: 14px; color: var(--muted); line-height: 1.6; text-wrap: pretty }
+@media (max-width: 670px) { .hall-summary { margin: -5px 0 15px; font-size: 13px } }

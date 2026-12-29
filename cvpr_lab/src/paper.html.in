@@ -3,7 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>截稿前夜 · CVPR 科研模拟</title>
+<title>截稿前夜 · CVPR 科研模拟器 | 50 天论文投稿挑战</title>
+<meta name="description" content="从 CNN 新手开始，在 ImageNet 上做实验，逐步发现 ResNet 的残差连接。用 50 天安排读论文、训练、写作和休息，分配科研经费，回复审稿意见，看看论文最终能否被 CVPR 接收。">
+<link rel="canonical" href="https://denyingmxd.github.io/random_game/cvpr_lab/">
+<meta property="og:title" content="截稿前夜 · CVPR 科研模拟器 | 50 天论文投稿挑战">
+<meta property="og:description" content="从 CNN 新手开始，在 ImageNet 上做实验，逐步发现 ResNet 的残差连接。用 50 天安排读论文、训练、写作和休息，分配科研经费，回复审稿意见，看看论文最终能否被 CVPR 接收。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denyingmxd.github.io/random_game/cvpr_lab/">
+<meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/science.webp">
+<meta property="og:image:alt" content="夕阳下的实验室里，研究生在电脑前训练模型">
+<meta property="og:site_name" content="Random Game">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "截稿前夜",
+  "url": "https://denyingmxd.github.io/random_game/cvpr_lab/",
+  "inLanguage": "zh-CN",
+  "description": "从 CNN 新手开始，在 ImageNet 上做实验，逐步发现 ResNet 的残差连接。用 50 天安排读论文、训练、写作和休息，分配科研经费，回复审稿意见，看看论文最终能否被 CVPR 接收。",
+  "image": "https://denyingmxd.github.io/random_game/arcade/science.webp",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Random Game 游戏大厅",
+    "url": "https://denyingmxd.github.io/random_game/"
+  },
+  "genre": "科研模拟",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer"
+}
+</script>
 <script>
   // Anonymous counts on the published site only. Offline games have no network dependency.
   if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
@@ -14,9 +45,29 @@
   }
 </script>
 <link rel="icon" href="data:,">
-<style>/*STYLE*/</style>
+<style>
+  #opening-note { position:fixed; inset:0; z-index:2147483646; display:grid; place-content:center; justify-items:center;
+    padding:16px; overflow:auto; background:#191437; color:#fff; text-align:center; font:400 14px/1.7 system-ui,sans-serif }
+  #opening-note h1 { color:#ffd181; font:800 clamp(24px,6vw,36px)/1.4 system-ui,sans-serif; margin:0 0 8px }
+  #opening-note small { display:block; font:500 13px/1.8 system-ui,sans-serif; color:#ffd181 }
+</style>
 </head>
 <body>
+<section id="opening-note" aria-label="截稿前夜玩法">
+  <h1>截稿前夜</h1>
+  <div class="play-hint" style="box-sizing:border-box;width:min(86vw,32em);margin:8px auto 12px;color:inherit;text-align:center;font:400 14px/1.7 system-ui,sans-serif;letter-spacing:normal;text-wrap:balance">你有 50 天研究 CNN。每天做一次选择，平衡实验、写作、经费和休息，最后回复 CVPR 审稿人。</div>
+  <small>正在载入游戏…</small>
+  <noscript>请启用 JavaScript 后打开游戏。</noscript>
+</section>
+<!-- Show the introduction before parsing the large embedded artwork and fonts. -->
+<template id="game-theme"><style>/*STYLE*/</style></template>
+<script>
+  {
+    const theme = document.getElementById('game-theme')
+    document.head.appendChild(theme.content)
+    theme.remove()
+  }
+</script>
 <div class="ambient"></div>
 <div id="shell">
  <header id="nav">
@@ -32,6 +83,7 @@
 <div id="toast" role="status" hidden></div>
 <div id="reader" aria-live="polite" class="visually-hidden"></div>
 <audio id="music" preload="none" loop src="data:audio/mpeg;base64,@@TRACK@@"></audio>
+<script>document.getElementById('opening-note').remove()</script>
 <script>/*SCRIPT*/</script>
 </body><!--@@NOTICES@@-->
 </html>

@@ -4,7 +4,38 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
  <meta name="theme-color" content="#253d38">
- <title>2D割草 · 果园守卫战</title>
+<title>果园守卫战 · 2D 割草生存游戏 | 职业养成与 20 关挑战</title>
+<meta name="description" content="战士、射手、法师任选一个职业。走位躲开怪群，角色自动攻击，升级技能并到商店购买装备。在 20 关里挑战精英和首领，支持倍速游玩。">
+<link rel="canonical" href="https://denyingmxd.github.io/random_game/2D%E5%89%B2%E8%8D%89/">
+<meta property="og:title" content="果园守卫战 · 2D 割草生存游戏 | 职业养成与 20 关挑战">
+<meta property="og:description" content="战士、射手、法师任选一个职业。走位躲开怪群，角色自动攻击，升级技能并到商店购买装备。在 20 关里挑战精英和首领，支持倍速游玩。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denyingmxd.github.io/random_game/2D%E5%89%B2%E8%8D%89/">
+<meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/orchard.webp">
+<meta property="og:image:alt" content="绿树环绕的果园战场">
+<meta property="og:site_name" content="Random Game">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "果园守卫战",
+  "url": "https://denyingmxd.github.io/random_game/2D%E5%89%B2%E8%8D%89/",
+  "inLanguage": "zh-CN",
+  "description": "战士、射手、法师任选一个职业。走位躲开怪群，角色自动攻击，升级技能并到商店购买装备。在 20 关里挑战精英和首领，支持倍速游玩。",
+  "image": "https://denyingmxd.github.io/random_game/arcade/orchard.webp",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Random Game 游戏大厅",
+    "url": "https://denyingmxd.github.io/random_game/"
+  },
+  "genre": "生存割草",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer"
+}
+</script>
 <script>
   // Anonymous counts on the published site only. Offline games have no network dependency.
   if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
@@ -15,9 +46,29 @@
   }
 </script>
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff5c38' stroke='%23422428' stroke-width='3' d='M24 15C-1 2-2 45 18 44L24 42 30 44C50 45 50 4 24 15Z'/%3E%3Cpath fill='%2389da50' stroke='%23422428' stroke-width='3' d='M24 14Q23 2 40 3Q37 14 24 14'/%3E%3C/svg%3E">
- <style>/*__CSS__*/</style>
+ <style>
+  #opening-note { position:fixed; inset:0; z-index:2147483646; display:grid; place-content:center; justify-items:center;
+    padding:16px; overflow:auto; background:#15332d; color:#fff; text-align:center; font:400 14px/1.7 system-ui,sans-serif }
+  #opening-note h1 { color:#ffdf93; font:800 clamp(24px,6vw,36px)/1.4 system-ui,sans-serif; margin:0 0 8px }
+  #opening-note small { display:block; font:500 13px/1.8 system-ui,sans-serif; color:#ffdf93 }
+</style>
 </head>
 <body>
+<section id="opening-note" aria-label="果园守卫战玩法">
+  <h1>果园守卫战</h1>
+  <div class="play-hint" style="box-sizing:border-box;width:min(86vw,32em);margin:8px auto 12px;color:inherit;text-align:center;font:400 14px/1.7 system-ui,sans-serif;letter-spacing:normal;text-wrap:balance">角色会自动攻击。点地面或按 WASD 走位，按空格冲刺，过关后买装备，向第 20 关进发。</div>
+  <small>正在载入游戏…</small>
+  <noscript>请启用 JavaScript 后打开游戏。</noscript>
+</section>
+<!-- Show the introduction before parsing the large embedded artwork and fonts. -->
+<template id="game-theme"><style>/*__CSS__*/</style></template>
+<script>
+  {
+    const theme = document.getElementById('game-theme')
+    document.head.appendChild(theme.content)
+    theme.remove()
+  }
+</script>
  <svg width="0" height="0" focusable="false" aria-hidden="true" id="symbols"></svg>
  <div id="box">
    <main id="game" class="home" aria-label="2D割草 · 果园守卫战">
@@ -31,7 +82,7 @@
    </main>
  </div>
  <div id="rotate">横屏玩，视野更开阔</div>
- <noscript>请用启用 JavaScript 的 Chrome 打开游戏。</noscript>
- <script>/*__JS__*/</script>
+ <script>document.getElementById('opening-note').remove()</script>
+<script>/*__JS__*/</script>
 </body>
 </html>

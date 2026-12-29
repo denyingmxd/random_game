@@ -1,10 +1,39 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>澳門 · 海上花火</title>
-<meta name="description" content="拖动欣赏澳门半岛与路氹的微缩夜景，按 J 从老街出发，沿跨海大桥飞向烟花。">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#05081a">
+<title>澳门夜景 · 海上花火 | 3D 澳门夜游与烟花</title>
+<meta name="description" content="在浏览器里游览微缩澳门夜景。从半岛老街飞过跨海大桥，到路氹的夜空看烟花。可以自由控制镜头，或直接观看 32 秒穿城和 12 秒环绕短片。">
 <link rel="canonical" href="https://denyingmxd.github.io/random_game/macau_nightime/">
-<meta property="og:title" content="澳门夜景 · 海上花火">
-<meta property="og:description" content="老街、跨海大桥、路氹。一镜到底的澳门夜游。">
+<meta property="og:title" content="澳门夜景 · 海上花火 | 3D 澳门夜游与烟花">
+<meta property="og:description" content="在浏览器里游览微缩澳门夜景。从半岛老街飞过跨海大桥，到路氹的夜空看烟花。可以自由控制镜头，或直接观看 32 秒穿城和 12 秒环绕短片。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denyingmxd.github.io/random_game/macau_nightime/">
 <meta property="og:image" content="https://denyingmxd.github.io/random_game/macau_nightime/cover.png">
+<meta property="og:image:alt" content="跨海大桥连接着灯光璀璨的澳门半岛和路氹">
+<meta property="og:site_name" content="Random Game">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "澳门夜景 · 海上花火",
+  "url": "https://denyingmxd.github.io/random_game/macau_nightime/",
+  "inLanguage": "zh-CN",
+  "description": "在浏览器里游览微缩澳门夜景。从半岛老街飞过跨海大桥，到路氹的夜空看烟花。可以自由控制镜头，或直接观看 32 秒穿城和 12 秒环绕短片。",
+  "image": "https://denyingmxd.github.io/random_game/macau_nightime/cover.png",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Random Game 游戏大厅",
+    "url": "https://denyingmxd.github.io/random_game/"
+  },
+  "genre": "互动夜景"
+}
+</script>
 <link rel="icon" href="data:,">
 <script>
   // Anonymous counts on the published site only. Offline games have no network dependency.
@@ -34,9 +63,11 @@ canvas{touch-action:none;display:block}body{overflow:hidden}
 @media (max-height:480px){#dock{bottom:6px}#hint{font-size:11px;margin-bottom:3px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</head>
 <body>
 <section id="loading" role="status">
   <h1>澳门夜景 · 海上花火</h1>
+  <div class="play-hint" style="box-sizing:border-box;width:min(86vw,32em);margin:8px auto 12px;color:inherit;text-align:center;font:400 14px/1.7 system-ui,sans-serif;letter-spacing:normal;text-wrap:balance">拖动镜头欣赏 3D 澳门夜景，按 J 从老街一路飞到路氹看烟花。</div>
   <p id="message">正在点亮澳门的夜景…</p>
   <p>也可以直接观看<a href="macau-crossing.mp4">32 秒穿城</a>或<a href="macau-night.mp4">12 秒环绕</a></p>
 </section>

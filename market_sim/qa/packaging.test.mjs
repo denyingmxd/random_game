@@ -37,8 +37,8 @@ test('published card, both mode shortcuts, file size and sitemap refer to the sa
     const hall=read('../index.html')
     const card=hall.match(/<article class="game market">[\s\S]*?<\/article>/)?.[0]
     assert.ok(card)
-    for(const part of ['','#history','#future'])assert.ok(card.includes('href="./market_sim/index.html'+part+'"'))
-    assert.ok(card.includes('download="时光交易所.html"'))
+    for(const part of ['','#history','#future'])assert.ok(card.includes('href="./market_sim/'+part+'"'))
+    assert.match(card, /<a class="download" href="\.\/market_sim\/index\.html" download="时光交易所\.html"/)
     assert.ok(card.includes((readFileSync(file('index.html')).length/1048576).toFixed(1)+' MB'))
     const address='https://denyingmxd.github.io/random_game/market_sim/'
     assert.ok(read('../sitemap.xml').includes('<loc>'+address+'</loc>'))

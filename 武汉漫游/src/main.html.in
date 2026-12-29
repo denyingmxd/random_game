@@ -4,7 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102c39">
-<title>武汉漫游 · 两江三镇</title>
+<title>武汉漫游 · 3D 城市地图与自由驾驶 | 两江三镇</title>
+<meta name="description" content="在武汉三维地图上搜索地标，规划从武汉大学到黄鹤楼的路线。在武昌、汉口、汉阳之间步行、开车、坐船或飞行，沿长江过桥，到南湖看风景。支持离线漫游。">
+<link rel="canonical" href="https://denyingmxd.github.io/random_game/%E6%AD%A6%E6%B1%89%E6%BC%AB%E6%B8%B8/">
+<meta property="og:title" content="武汉漫游 · 3D 城市地图与自由驾驶 | 两江三镇">
+<meta property="og:description" content="在武汉三维地图上搜索地标，规划从武汉大学到黄鹤楼的路线。在武昌、汉口、汉阳之间步行、开车、坐船或飞行，沿长江过桥，到南湖看风景。支持离线漫游。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denyingmxd.github.io/random_game/%E6%AD%A6%E6%B1%89%E6%BC%AB%E6%B8%B8/">
+<meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/wuhan.webp">
+<meta property="og:image:alt" content="长江上的桥梁和武汉两岸的高楼">
+<meta property="og:site_name" content="Random Game">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "武汉漫游",
+  "url": "https://denyingmxd.github.io/random_game/%E6%AD%A6%E6%B1%89%E6%BC%AB%E6%B8%B8/",
+  "inLanguage": "zh-CN",
+  "description": "在武汉三维地图上搜索地标，规划从武汉大学到黄鹤楼的路线。在武昌、汉口、汉阳之间步行、开车、坐船或飞行，沿长江过桥，到南湖看风景。支持离线漫游。",
+  "image": "https://denyingmxd.github.io/random_game/arcade/wuhan.webp",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Random Game 游戏大厅",
+    "url": "https://denyingmxd.github.io/random_game/"
+  },
+  "genre": "城市漫游",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer"
+}
+</script>
 <script>
   // Anonymous counts on the published site only. Offline games have no network dependency.
   if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
@@ -21,7 +52,7 @@
 <body>
 <canvas id="world" aria-label="三维武汉漫游"></canvas>
 <main id="ui" hidden></main>
-<div id="load"><section><div>W U H A N　 /　 武 汉</div><h1>两江三镇</h1><p>正在展开武汉地图</p><i></i></section><small>© OpenStreetMap contributors · ODbL 1.0　/　CBMF · Zheng et al. + CNBH · Wu et al. · CC BY 4.0</small></div>
+<div id="load"><section><div>W U H A N　 /　 武 汉</div><h1>两江三镇</h1><aside class="play-hint" style="box-sizing:border-box;width:min(86vw,32em);margin:8px auto 12px;color:inherit;text-align:center;font:400 14px/1.7 system-ui,sans-serif;letter-spacing:normal;text-wrap:balance">按 M 打开武汉地图，搜索黄鹤楼或南湖。开车过江，或按 G 选一条观光路线。</aside><p>正在展开武汉地图</p><i></i></section><small>© OpenStreetMap contributors · ODbL 1.0　/　CBMF · Zheng et al. + CNBH · Wu et al. · CC BY 4.0</small></div>
 <script type="application/octet-stream" id="db">/*DB*/</script>
 <script type="application/octet-stream" id="fabric">/*FABRIC*/</script>
 <script type="application/octet-stream" id="seeds">/*SEEDS*/</script>

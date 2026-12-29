@@ -15,6 +15,7 @@ function getStorage(){
 class App {
   constructor(tape){
     this.tape=tape
+    this.homeTitle=document.title
     this.vault=new Vault(getStorage())
     this.root=$('#app')
     this.dialog=$('#dialog')
@@ -50,7 +51,7 @@ class App {
     this.close()
     this.desk?.destroy()
     this.desk=null
-    document.title='时光交易所 · 模拟炒股'
+    document.title=this.homeTitle
     document.body.classList.remove('playing')
     this.lobby=new Home(this,options)
     window.scrollTo(0,0)

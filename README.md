@@ -1,6 +1,6 @@
 # Random Game · 游戏厅
 
-**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　七款独立游戏和一个互动夜景。点作品名直接体验，推荐使用电脑 Chrome。
+**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　免费网页游戏合集，含模拟炒股、CVPR 科研模拟器、武汉 3D 漫游、四款动作游戏和澳门互动夜景。点作品名直接体验，无需注册，也可以下载单个 HTML 离线玩。
 
 | 游戏 | 玩法 | 项目目录 |
 | --- | --- | --- |
@@ -34,5 +34,11 @@
 ## 开发
 
 每个游戏独立构建。在对应目录安装 Node.js 依赖后执行 `npm run build` 生成单文件，`npm test` 运行该游戏的基础测试。直接游玩无需安装依赖。 在根目录运行 `node stats/check.mjs` 可离线检查统计逻辑与报表。
+
+### 搜索与站点地图
+
+网页版用目录地址作为每个作品的主网址，离线版直接打开同目录的 `index.html`。新增作品时，在源模板中填写标题、摘要和玩法说明，更新大厅入口和 [sitemap.xml](./sitemap.xml)。仅在页面内容实质变化时更新该页的 `lastmod`。打包后在仓库根目录运行 `node tools/check-search.mjs`，离线核对主网址、玩法文字、封面、结构化数据和下载链接。
+
+根目录下文件名为 32 位十六进制字符串的 `.txt` 是 [IndexNow 公开验证文件](https://www.indexnow.org/documentation)。它只用于本站的 `/random_game/` 路径。游戏和检查脚本都不会自动提交网址。
 
 [时光交易所的行情来源与模拟规则](./market_sim/data/README.md) · [武汉漫游的地图数据与署名](./武汉漫游/README.md) · [还原范围和精度说明](./武汉漫游/地图核对.md)。第三方库、字体及数据保留各自的授权说明。

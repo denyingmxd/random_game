@@ -13,7 +13,7 @@ if (process.argv[2]) {
 }
 const page = player.toString('utf8')
 assert(page.startsWith('<!doctype html>') && page.trimEnd().endsWith('</html>'))
-assert(page.includes('<title>雷电 · 破晓航线</title>'))
+assert(page.includes('<title>雷电 · 破晓航线 | 竖版飞机射击与弹幕闯关</title>'))
 const tag = '<script id="media" type="application/json">'
 const start = page.indexOf(tag)
 const end = page.indexOf('</script>', start)
@@ -32,6 +32,18 @@ for (const name of names) {
 }
 const shell = (page.slice(0, start) + page.slice(end + '</script>'.length))
   .replaceAll('http://www.w3.org/2000/svg', '')
+  // Only descriptive metadata may carry the public URL and Schema.org names.
+  .replace(/<(?:link rel="canonical"|meta property="og:(?:url|image)") (?:href|content)="https:\/\/denyingmxd\.github\.io\/random_game\/(?:%E9%9B%B7%E7%94%B5\/|arcade\/flight\.webp)">/g, '')
+  .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, text) => {
+    const markup = JSON.parse(text)
+    assert.equal(markup['@type'], 'VideoGame')
+    assert.equal(markup['@context'], 'https://schema.org')
+    assert.equal(markup.url, 'https://denyingmxd.github.io/random_game/%E9%9B%B7%E7%94%B5/')
+    assert.equal(markup.image, 'https://denyingmxd.github.io/random_game/arcade/flight.webp')
+    return text.replaceAll(markup.url, '').replaceAll(markup.image, '')
+      .replaceAll('https://denyingmxd.github.io/random_game/"', '"')
+      .replaceAll('https://schema.org/SinglePlayer', '').replaceAll('https://schema.org"', '"')
+  })
 assert(!/__flightQA|__QA__|[A-Z]:\\Users\\|https?:\/\/|file:\/\/|\/\*(?:MEDIA|CODE|STYLE)\*\//i.test(shell))
 assert(!/<script\b[^>]*\bsrc\s*=|<link\b[^>]*rel=["']stylesheet|@import\s|\bfetch\(|XMLHttpRequest|WebSocket/i.test(shell))
 console.log('发行文件检查通过，内嵌', names.length, '张图像，HTML', player.length, '字节')

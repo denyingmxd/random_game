@@ -4,7 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081a34">
-<title>雷电 · 破晓航线</title>
+<title>雷电 · 破晓航线 | 竖版飞机射击与弹幕闯关</title>
+<meta name="description" content="选择战机，在五个关卡中躲避弹幕、自动开火并迎战空中首领。电脑用 WASD 或方向键移动，空格释放雷暴，手机可以直接拖动战机。">
+<link rel="canonical" href="https://denyingmxd.github.io/random_game/%E9%9B%B7%E7%94%B5/">
+<meta property="og:title" content="雷电 · 破晓航线 | 竖版飞机射击与弹幕闯关">
+<meta property="og:description" content="选择战机，在五个关卡中躲避弹幕、自动开火并迎战空中首领。电脑用 WASD 或方向键移动，空格释放雷暴，手机可以直接拖动战机。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denyingmxd.github.io/random_game/%E9%9B%B7%E7%94%B5/">
+<meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/flight.webp">
+<meta property="og:image:alt" content="蓝色战机穿越云海和来袭的弹幕">
+<meta property="og:site_name" content="Random Game">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "雷电 · 破晓航线",
+  "url": "https://denyingmxd.github.io/random_game/%E9%9B%B7%E7%94%B5/",
+  "inLanguage": "zh-CN",
+  "description": "选择战机，在五个关卡中躲避弹幕、自动开火并迎战空中首领。电脑用 WASD 或方向键移动，空格释放雷暴，手机可以直接拖动战机。",
+  "image": "https://denyingmxd.github.io/random_game/arcade/flight.webp",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Random Game 游戏大厅",
+    "url": "https://denyingmxd.github.io/random_game/"
+  },
+  "genre": "弹幕射击",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer"
+}
+</script>
 <script>
   // Anonymous counts on the published site only. Offline games have no network dependency.
   if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
@@ -19,7 +50,7 @@
 </head>
 <body>
 <main id="root" data-view="boot">
-<section id="loading"><span>雷电</span><b>战机准备中</b></section>
+<section id="loading"><span>雷电</span><b>战机准备中</b><div class="play-hint" style="box-sizing:border-box;width:min(86vw,32em);margin:8px auto 12px;color:inherit;text-align:center;font:400 14px/1.7 system-ui,sans-serif;letter-spacing:normal;text-wrap:balance">拖动战机或按方向键躲开弹幕，战机会自动开火。电脑按空格释放雷暴。</div></section>
 <section id="home" hidden></section>
 <section id="game" hidden>
  <div id="compactTop"></div>
