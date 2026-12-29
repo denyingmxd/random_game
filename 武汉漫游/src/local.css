@@ -1,0 +1,70 @@
+/* Local place directory. Keep the region and category controls accessible
+   when looking inside a campus, park, hospital or public building. */
+#scopeRow{display:flex;gap:4px;margin:8px 0;align-items:center;flex-wrap:wrap}
+#scopeRow button{line-height:1.2;border-radius:8px;font-size:12px;padding:7px 9px;white-space:nowrap;background:#bbd2dc0e;justify-content:center;color:#c9dbd8;flex:1}
+#scopeRow button:hover,#scopeRow button.selected{background:#d1e8df26;color:#ffe5aa}
+#scopeRow button.zoneBack{width:100%;flex:none;background:#185056bf;color:#e7f8e8;justify-content:flex-start;padding:7px 11px;gap:7px}
+#scopeRow .zoneBack span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#detail aside button.scopeButton{background:#e3eee0;color:#195347}
+#detail aside button.scopeButton:hover{background:#c5dec9}
+#sitelist button.zoneTitle{background:#d2edf011;border:1px solid #edfdf614;position:sticky;top:0;z-index:2;backdrop-filter:blur(15px);gap:9px;border-radius:12px;margin-bottom:5px;color:#f3e0b6;padding:12px 10px}
+#sitelist button.zoneTitle span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sitelist button.zoneTitle em{margin-left:auto}
+#sitelist button.zoneTitle:hover{background:#22535d}
+@media(max-width:1010px),(max-height:680px){
+ #scopeRow{margin:4px 0;gap:3px}
+ #scopeRow button{padding:6px 4px;font-size:11px}
+ #sitelist button.zoneTitle{font-size:12px;padding:7px 8px}
+}
+@media(max-height:460px){
+ #scopeRow button.zoneBack{width:auto;flex:1;max-width:24px;padding:6px;justify-content:center}
+ #scopeRow .zoneBack span{display:none}
+}
+@media(max-width:600px){
+ #scopeRow{grid-column:1/-1;grid-row:2;margin:3px 0}
+ #scopeRow button.zoneBack{width:auto;flex:1;max-width:24px;padding:6px;justify-content:center}
+ #scopeRow .zoneBack span{display:none}
+ #sitelist button.zoneTitle{grid-column:1/-1}
+}
+
+#sitelist .pierLeg {
+  display:flex;align-items:center;text-align:left;width:100%;gap:10px;
+  padding:12px 11px;border-bottom:1px solid #91c6d12b;min-height:58px
+}
+#sitelist .pierLeg:hover{background:#9eead717}
+.pierLeg i{color:#6fe1ca;flex:none}
+.pierLeg span{flex:1;display:grid;gap:5px;min-width:0}
+.pierLeg strong{color:#effbf8;font-size:13px;line-height:1.35}
+.pierLeg small,.pierNote{font-size:12px;line-height:1.5;color:#a8c4c9}
+.pierNote{padding:10px 11px}
+.pierLeg em{font-size:12px;font-style:normal;white-space:nowrap;color:#ffd786}
+.ferrypick{display:flex;gap:6px;margin:10px}
+.ferrypick button{background:#c8e3ef19;color:#c4dee0;font-size:12px;padding:8px;border-radius:8px}
+.ferrypick button.selected{background:#dba1552c;color:#ffde98}
+@media (min-width:601px) and (max-width:1230px){.waychoice button svg{display:none}}
+@media (max-width:600px){
+ #sitelist .pierLeg{min-height:49px;padding:7px 10px}
+ .pierLeg strong{font-size:12px}
+ .pierLeg small,.pierNote{font-size:11px}
+}
+
+#sitelist.album .photoChips{grid-column:1/-1;position:sticky;top:0;z-index:3;display:flex;gap:3px;padding:4px 1px 7px;flex-wrap:wrap;background:var(--panel,#0d2937eb);backdrop-filter:blur(12px);border-radius:9px}
+#sitelist.album .photoChips button{display:block;flex:1 1 auto;font-size:12px;text-align:center;margin:0;width:auto;padding:7px 3px;white-space:nowrap;border-radius:7px}
+#sitelist.album .photoChips button.selected{background:#c3e4d9;color:#0d3937;font-weight:700}
+@media(max-height:548px){#sitelist.album .photoChips{position:static}#sitelist.album .photoChips button{font-size:11px;padding:6px 3px}}
+
+.tracking #followPin{background:#ffe2a0;color:#163b3f;font-size:12px;font-weight:700;padding:0 10px;white-space:nowrap;flex:none;border-radius:20px;width:auto}
+.tracking #followPin:hover{background:#fff1d3}
+@media(max-width:930px),(max-height:550px){.tracking #followPin{font-size:11px;padding:0 7px;height:26px}}
+
+#sitelist.album .myViews,#sitelist.album .empty{grid-column:1/-1}
+#sitelist.album .myViews{padding:8px 4px 13px}
+#sitelist.album .myViews small{display:block;font-size:12px;line-height:1.7}
+#sitelist.album button.saveView{display:flex;justify-content:center;align-items:center;background:#f4c778;color:#123440;font-size:13px;font-weight:700}
+.personalView{margin-bottom:8px;background:#aaccda0c;border:1px solid #ccf7ff14;border-radius:12px;overflow:hidden}
+#sitelist.album .personalView>button{margin-bottom:0}
+#sitelist.album .personalView>div{display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:0 8px 6px}
+#sitelist.album .personalView>div button{display:flex;gap:4px;width:auto;border-radius:7px;color:#d9e9e5;font-size:11px;white-space:nowrap;padding:5px 7px;margin:0}
+#sitelist.album .personalView [data-act^="unmark"]{background:#7a3532}
+#sitelist.album .personalView strong{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:620px){#sitelist.album .personalView>div{flex-wrap:wrap;gap:4px}#sitelist.album .personalView>div small{flex-basis:100%}}

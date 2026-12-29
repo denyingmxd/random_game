@@ -1,0 +1,52 @@
+const {check}=require('./browser.cjs')
+const small=process.argv[4]==='touch'
+check(async({p,key,take,click,delay,expect})=>{
+  const act=a=>click('[data-act="'+a+'"]')
+  const name=async id=>{
+    await key('i')
+    const index=await p.evaluate(id=>__whTest.app.map.views.findIndex(q=>q.id===id),id)
+    await act('viewpoint:'+index)
+    await delay(175)
+  }
+  const list=async()=>{await key('i');await act('album:我的')}
+  const inspect=()=>p.evaluate(()=>{
+    const {app,u}=__whTest
+    return {count:app.map.personal.items.length,mode:u.mode,tour:u.tour?.name,look:u.lookout?.name,
+      time:app.options.time,rain:app.options.rain,lens:!!u.lens,view:u.view,x:u.x,z:u.z,y:u.y,zoom:u.zoom,focus:u.focus}
+  })
+  await click('#start')
+  await name('moon')
+  await key('u')
+  expect.equal((await inspect()).count,1)
+  await name('bicycle')
+  await key('b');await delay(155)
+  await key('u')
+  const cycle=await inspect()
+  expect.equal(cycle.count,2)
+  await name('galaxy')
+  await list()
+  await act('saveMark')
+  expect.equal((await inspect()).count,3)
+  await delay(240)
+  await take(small?'mine-s':'mine')
+  await act('recall:1')
+  const after=await inspect()
+  console.log(cycle,after)
+  for(const k of ['tour','time','rain','view','zoom','focus','x','z'])expect.equal(after[k],cycle[k])
+  await p.reload()
+  await p.waitForFunction(()=>window.__whTest&&document.querySelector('#load').hidden,{timeout:65000})
+  await list()
+  await act('recall:0')
+  expect.ok((await inspect()).lens)
+  await list();await act('recall:2')
+  expect.equal((await inspect()).look,'红墙花窗')
+  await key('e')
+  expect.ok(!(await inspect()).look)
+  await list();await act('removeMark:0');await act('keep')
+  expect.equal((await inspect()).count,3)
+  await act('removeMark:1');await act('unmark:1')
+  expect.equal((await inspect()).count,2)
+  await act('markMap:1')
+  expect.ok(await p.evaluate(()=>__whTest.app.map.tab==='poi'&&!!__whTest.app.map.chosen))
+  console.log('Storage reload, camera, map, undo prompt and removal verified')
+},small?{w:844,h:390,touch:true}:{})

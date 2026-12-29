@@ -1,0 +1,177 @@
+/* Train passenger controls and network browser */
+#tabs{gap:3px}
+#tabs button{padding-left:0;padding-right:0;font-size:clamp(12px,1.05vw,15px)}
+#trainBtn{
+ position:absolute;left:calc(max(var(--pad), env(safe-area-inset-left)) + 116px);
+ top:calc(max(var(--safe-t), 3.4vh) + 76px);
+ background:#082635cf;border:1px solid #f5f3df2e;box-shadow:0 5px 20px #0b182629;
+ backdrop-filter:blur(15px);font-size:13px;padding:9px 13px;color:#fff1d7;border-radius:13px;
+}
+#trainBtn:hover {background:#153f50ee}
+#trainBtn svg{color:#98e3e2}
+#trainBtn kbd{font-size:10px}
+#hud.aboard :is(#mode-row,#trainBtn,#beacons,#tourBtn,#touchpad,#instrument,#event,.tracking,#alongStop){display:none!important}
+#hud.aboard #radar{bottom:max(24px,env(safe-area-inset-bottom));width:clamp(122px,10.8vw,174px)}
+#trainHud{
+ position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ background:linear-gradient(105deg,#071f2ef5,#082937ed);backdrop-filter:blur(22px);
+ border:1px solid #c3ebf533;box-shadow:0 8px 40px #07162235;
+ width:clamp(450px,43vw,638px);max-width:94vw;border-radius:21px;
+ color:#fffaf2;font-size:13px;overflow:hidden;pointer-events:auto;
+}
+.railStatus{display:flex;align-items:center;gap:10px;padding:11px 15px 9px;min-height:51px}
+.linepill{display:inline-flex;align-items:center;justify-content:center;line-height:1.1;padding:5px 8px;white-space:nowrap;
+ font-size:12px;border-radius:6px;color:#fff;background:color-mix(in srgb,var(--line) 75%,#1d3041);border:1px solid #ffffff20}
+.railStatus>span:first-of-type{display:flex;align-items:baseline;gap:8px;flex-shrink:1;min-width:0}
+.railStatus small{white-space:nowrap;color:#c6e3de;font-size:12px}
+.railStatus strong{font-size:17px;color:#ffedc8;letter-spacing:.03em;white-space:nowrap;max-width:9.3em;overflow:hidden;text-overflow:ellipsis}
+.railReadout{font-weight:600;color:#98e1e7;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:46px}
+.railDir{color:#c1d7da;flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#trainHud button {line-height:1.25;white-space:nowrap;letter-spacing:.01em;justify-content:center;gap:5px}
+.railStatus button {font-weight:700;background:#d5fff40f;border:1px solid #c7e7ed31;padding:0;height:29px;width:30px;border-radius:9px}
+.railStatus .railRate{width:43px;color:#ffdc9a}
+.railProgress{background:#6aa5ba45;height:3px}
+.railProgress i{background:linear-gradient(90deg,var(--line),#8beee6);display:block;height:100%}
+.rideStations{display:flex;justify-content:space-around;grid-gap:5px;align-items:start;padding:8px 13px 6px;overflow:hidden}
+.rideStations button{display:block;flex:0 1 auto;min-width:0;max-width:42%;text-overflow:ellipsis;overflow:hidden;color:#cce1df;padding:4px 5px;font-size:12px}
+.rideStations button.passed{color:#849ca2}
+.rideStations button.here{color:#ffd187;font-weight:700}
+.rideStations button.next{color:#92e6ea}
+.railCommands{display:flex;gap:7px;justify-content:center;padding:0 12px 12px}
+.railCommands button{flex:1 1 auto;background:#d1f0fa0d;border:1px solid #aacdda23;padding:7px 9px;color:#f9f3e6;font-size:13px;border-radius:10px;min-height:33px}
+.railCommands button kbd{line-height:1.21;margin:0;color:inherit;font-size:10px}
+.railCommands button.gold{background:#ffda8f;color:#163547;font-weight:700}
+#trainHud button:hover{background:#dcefea26;color:white}
+#sitelist .lineGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-top:2px}
+#sitelist .lineGrid button{height:32px;justify-content:center;padding:0;border:1px solid #a8d5df26;border-radius:9px;background:#a2cad70c}
+#sitelist .lineGrid button.selected{background:#f9e6b8;box-shadow:0 0 0 1px #ffda8fa3}
+#sitelist .lineGrid button:hover,#sitelist .backRide:hover,#sitelist .railNearby:hover{background:#78a3ac4a}
+.colorNum{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;background:color-mix(in srgb,var(--line) 82%,#15242d);
+ color:white!important;font-size:11px!important;font-weight:750;width:22px;height:22px;line-height:1;border-radius:50%;white-space:nowrap}
+.railPicker{padding:0 3px 10px 1px}
+.railCover{margin-top:11px;border-radius:15px;padding:14px 13px 11px;overflow:hidden;background:linear-gradient(110deg,color-mix(in srgb,var(--line) 20%,#113546),#143444);border:1px solid #d7e8ee20}
+.railCover strong{font-size:18px!important;vertical-align:middle;margin-left:8px}
+#sitelist .railCover small{color:#d4eeecb5;font-size:12px;margin:7px 0}
+#sitelist .directions{display:flex;gap:5px;margin:9px 0}
+#sitelist .directions button{display:flex;justify-content:center;padding:6px 4px;background:#11273430;color:#bed9db;border-radius:9px;border:1px solid #aedfe523;font-size:12px;text-align:center}
+#sitelist .directions button.selected{color:#ffdc94;border-color:#ffe09d63;background:#ffe59512}
+#sitelist button.railGold{padding:10px 12px;gap:8px;font-size:14px;background:#ffde9c;color:#133441;justify-content:center;font-weight:700;border-radius:10px}
+#sitelist button.railGold:hover{background:#ffebc3}
+#sitelist button.railGold span{margin-left:auto;color:#345964;font-size:12px}
+#sitelist .railShort{display:flex;gap:3px;margin-top:5px}
+#sitelist .railShort button{padding:8px 3px 5px;justify-content:center;color:#cbe8e9;font-size:13px;border-radius:8px;gap:5px}
+#sitelist .railShort button:hover,#sitelist .directions button:hover{background:#d0f0f418}
+.changeAt{font-size:12px;display:flex;align-items:center;gap:8px;margin:7px 0 0;padding-top:9px;color:#cbe1dcaa;border-top:1px solid #afd5df2b}
+#sitelist .changeAt button{width:auto;color:#d4e6e6;gap:4px;font-size:11px;padding:0}
+#sitelist .railNearby,#sitelist .backRide{font-size:12px;color:#b9dedb;border-radius:10px;padding:10px;margin-top:7px;gap:6px}
+#sitelist .railNearby span{margin-left:auto}
+#sitelist .backRide{margin:0 0 10px;padding:9px 12px;background:#294d5c;color:#ffde99}
+.stationList{margin-top:6px}
+.stationRow{position:relative;display:flex;gap:4px;align-items:center;color:#d6ebed;border-radius:9px}
+.stationRow:before{content:"";background:var(--line);position:absolute;left:17px;top:0;bottom:0;width:3px;pointer-events:none}
+.stationRow:first-child:before{top:50%}
+.stationRow:last-child:before{bottom:50%}
+#sitelist .stationRow>button:first-child{padding:11px 8px 11px 12px;gap:9px}
+#sitelist .stationRow .stationDot{display:block;width:13px;height:13px;background:#f9f6ed;box-shadow:0 0 0 2px var(--line) inset,0 0 0 1px #fffded;border-radius:50%;z-index:1;flex:none}
+#sitelist .stationRow .colorNum{width:17px;height:17px;font-size:9px!important;margin-left:3px}
+#sitelist .stationRow .until,.stationRow>span{width:auto;white-space:nowrap;font-size:11px;padding:6px;border-radius:7px;color:#a3d5d6}
+#sitelist .stationRow .until:hover{color:#ffda8f;background-color:#203f4b}
+#sitelist .stationRow.railCurrent{background:#25556665;font-weight:700}
+.stationRow>span{color:#ffda8f}
+#sitelist .stationRow.pastStop{opacity:.65}
+.railSteps{padding-right:4px}
+.railSteps .railLink{font-size:12px;color:#d6e7e8;margin:9px 5px;display:flex;align-items:center;gap:10px;padding:1px 8px}
+#sitelist .oneRide{display:block;background:#a6c4cd10;margin:6px 0;border-radius:9px;padding:12px 14px;border-left:4px solid var(--line)}
+#sitelist .oneRide>div{display:flex;align-items:center;gap:9px;color:#c8dfed;font-size:12px}
+#sitelist .oneRide:hover{background:#b2dee423}
+#sitelist .oneRide strong{display:block;margin:10px 0 3px;font-size:14px}
+#sitelist .oneRide .stopStrip{color:#adc8cd8c;line-height:1.6}
+#sitelist .railbox .directions{margin:9px 0}
+#sitelist .railbox .directions button{padding:5px 6px}
+@media (max-width:950px),(max-height:670px){
+ #trainBtn{top:67px}
+ .railStatus{padding:7px 12px;min-height:42px}
+ .rideStations{padding:5px 9px}
+ .railStatus strong{font-size:15px}
+ #trainHud{font-size:12px;max-width:calc(100vw - 236px);width:482px;bottom:15px}
+ .railCommands button{font-size:12px;padding:5px 6px;min-height:30px}
+ .railCommands{padding:0 9px 8px;gap:5px}
+ #hud.aboard #radar{width:99px;bottom:10px}
+ .railCommands kbd,#trainBtn kbd{display:none}
+}
+@media(max-width:680px),(max-height:470px){
+ #trainHud{font-size:12px;border-radius:15px;max-width:94vw;width:417px;bottom:max(11px,env(safe-area-inset-bottom))}
+ #hud.aboard #radar{display:none}
+ .railStatus{gap:6px;padding:6px 9px}
+ .railDir{display:none}
+ .railStatus .linepill{font-size:11px}
+ .railReadout{margin-right:auto;font-size:11px}
+ .railStatus strong{font-size:13px}
+ .rideStations button{font-size:11px;padding:2px}
+ .railCommands button{font-size:12px;padding:4px}
+ .railCommands .railDiagram{display:none}
+ .railRate{flex-shrink:0}
+ #tabs button{font-size:12px}
+ #hud.aboard .credit{display:none}
+}
+@media(max-width:600px){
+ #trainBtn{left:calc(105px + var(--pad));padding:7px 10px;font-size:12px}
+ #sitelist .railPicker{display:block;width:100%;grid-column:1/-1}
+ #sitelist .railSteps{grid-column:1/-1}
+ #tabs{gap:1px}
+ .railStatus span:first-of-type small{display:none}
+}
+
+#trainHud.folded :is(.rideStations,.railCommands){display:none}
+#trainHud .foldRail{width:23px;margin-left:-4px;background:transparent;border:0;color:#a4c9ca}
+#trainHud .railStatus button{flex-shrink:0}
+#trainHud .railStatus>span:first-of-type{overflow:hidden}
+#trainHud.folded .railProgress{margin-bottom:3px}
+#trainHud.folded{border-radius:14px}
+#hud.aboard #radar{top:auto}
+@media(min-width:1110px) and (min-aspect-ratio:3/2){
+  #trainHud.cab{right:max(var(--pad),env(safe-area-inset-right));left:auto;bottom:max(34px,env(safe-area-inset-bottom));transform:none;
+    width:clamp(300px,26vw,441px);border-radius:17px}
+  .cab .railStatus{gap:7px;flex-wrap:wrap;padding:11px 12px 8px}
+  .cab .railDir{order:10;width:100%;flex:none;text-align:left;line-height:1.45}
+  .cab .railStatus .railReadout{margin-left:auto}
+  .cab .railStatus small{font-size:11px}
+  .cab .railStatus strong{font-size:15px;max-width:8em}
+  .cab .railStatus>span:first-of-type{max-width:calc(100% - 226px)}
+  .cab .railCommands{gap:5px;padding:0 9px 10px}
+  .cab .railCommands button{font-size:12px;padding:6px 5px}
+  .cab .railCommands kbd,.cab.folded .railDir{display:none}
+  .cab .rideStations{padding:7px 9px}
+  .cab .rideStations button{font-size:12px;padding:3px 0}
+}
+@media(min-width:1110px) and (max-width:1280px) and (min-aspect-ratio:3/2){
+ .cab .railStatus small,.cab .railDiagram{display:none}
+ .cab .railStatus{gap:5px}
+ .cab .railStatus>span:first-of-type{max-width:calc(100% - 216px)}
+}
+@media(max-width:515px){
+ #trainHud .railStatus small{display:none}
+ #trainHud .railStatus strong{font-size:13px}
+ .railStatus button{max-width:35px}
+ .railStatus .linepill{font-size:10px;padding:5px 6px}
+}
+@media(max-height:510px){
+ .touch #trainBtn{left:195px;top:66px;padding:7px;font-size:11px}
+ .touch #trainBtn kbd{display:none}
+}
+@media(max-width:1109px) and (min-height:471px){
+ #trainHud .railCommands kbd{display:none}
+}
+
+
+#sitelist .tripLink{position:sticky;top:0;z-index:1;box-shadow:0 5px 16px #10304673}
+#sitelist .tripLink span{margin-left:8px}
+
+@media(min-width:1110px) and (min-aspect-ratio:3/2){
+ .cab .railStatus small{display:none}
+ .cab .railStatus strong{font-size:14px}
+ .cab .railStatus{gap:5px}
+ .cab .railStatus>span:first-of-type{max-width:none;flex:1}
+ .cab .railStatus>span:first-of-type strong{max-width:100%}
+ .cab .railStatus .railReadout{min-width:34px;font-size:12px}
+}

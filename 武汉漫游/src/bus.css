@@ -1,0 +1,78 @@
+/* Scheduled buses use the same station list and passenger bar as the metro. */
+#busBtn{
+ position:absolute;left:calc(max(var(--pad), env(safe-area-inset-left)) + 225px);
+ top:calc(max(var(--safe-t), 3.4vh) + 76px);background:#082635cf;
+ border:1px solid #f5f3df2e;box-shadow:0 5px 20px #0b182629;backdrop-filter:blur(15px);
+ font-size:13px;padding:9px 13px;color:#fff1d7;border-radius:13px;
+}
+#busBtn:hover{background:#153f50ee}
+#busBtn svg{color:#a6e4c7}
+#busBtn kbd{font-size:10px}
+#hud.aboard :is(#busBtn,#streetInfo){display:none!important}
+.waychoice{gap:3px}
+.waychoice button{min-width:0;gap:3px;padding:0 1px;white-space:nowrap;justify-content:center;font-size:12px}
+.waychoice button svg{flex-shrink:1}
+@media(max-height:510px),(max-width:1030px){
+ .waychoice button svg{display:none}
+}
+#sitelist .busFind{display:flex;align-items:center;gap:8px;padding:3px 4px 3px 10px;border-radius:11px;border:1px solid #cbe7f12b;min-height:40px;color:#acd2d5;background:#041e2d75}
+#busSearch{flex:1;min-width:0;background:none;outline:none;border:none;color:#f6f0e5;font:inherit;font-size:14px;line-height:1.35}
+#busSearch::placeholder{color:#8eabb5}
+#sitelist .busFind:focus-within{border-color:#8eccc9}
+#sitelist .busFind button{font-size:12px;padding:6px 9px;width:auto;border-radius:8px;background:#7eabbd20;color:#c4e0df}
+#busResults{padding:4px 0 8px;max-height:222px;overflow:auto;overscroll-behavior:contain}
+#sitelist #busResults button{padding:7px;gap:6px;border-radius:9px;align-items:center;font-size:12px}
+#sitelist #busResults span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sitelist .busChips{display:flex;gap:3px;align-items:center;justify-content:space-between;margin-top:8px}
+#sitelist .busChips button{padding:6px 3px;flex:1;font-size:12px;line-height:1.2;min-width:0;width:auto;border-radius:8px;justify-content:center;background:#9ab3bb16;white-space:nowrap}
+#sitelist .busChips button:nth-last-child(-n+2){flex:1.5}
+#sitelist .busChips button:hover,#sitelist .busFind button:hover,#sitelist #busResults button:hover{background:#afc2cb32}
+#sitelist .busChips button.selected{background:#ffdf9b;color:#15364a}
+.busPicker .railCover .departure{display:flex;align-items:center}
+#sitelist .busPicker .railCover strong{font-size:16px!important;letter-spacing:0;white-space:normal;line-height:1.33;min-width:0}
+#sitelist .busPicker button.railGold{font-size:13px;line-height:1.42;white-space:normal;padding:10px}
+#sitelist .busPicker button.railGold span{white-space:nowrap}
+#sitelist .busPicker .changeAt{flex-wrap:wrap}
+#sitelist .busPicker .changeAt button{font-size:12px;color:#ffdb96;padding:4px}
+#sitelist .busPicker .directions button{line-height:1.4;white-space:normal;flex:1}
+#sitelist .busPicker .railNearby{gap:5px;line-height:1.4}
+#sitelist .busPicker .stationRow span{line-height:1.45}
+#sitelist .busPicker .stationRow>button:first-child{min-width:0}
+#sitelist .oneRide strong{white-space:normal;line-height:1.47}
+#sitelist .oneRide .stopStrip{white-space:normal}
+.busRide #trainHud{width:clamp(482px,48vw,710px)}
+.busRide .railStatus strong{max-width:13.3em}
+.busRide .rideStations button{padding:4px 1px}
+@media(max-width:950px),(max-height:670px){
+ #busBtn{top:67px;left:calc(max(var(--pad),env(safe-area-inset-left)) + 207px)}
+ #busBtn kbd{display:none}
+ #sitelist .busChips button{font-size:11px}
+ #busSearch{font-size:12px}
+ #busResults{max-height:145px}
+}
+@media(min-width:1110px) and (min-aspect-ratio:3/2){
+ .busRide #trainHud.cab{width:clamp(355px,30vw,475px)}
+}
+@media(max-height:510px){
+ .touch #busBtn{left:266px;top:66px;padding:7px;font-size:11px}
+ .railCover{padding:10px 11px 8px}
+}
+@media(max-width:680px),(max-height:470px){
+ .busRide #trainHud{width:460px}
+ .busRide .railStatus strong{max-width:10em}
+ #sitelist .railSteps{grid-column:1/-1}
+}
+@media(max-width:600px){
+ #busBtn{left:calc(185px + var(--pad));padding:7px 10px;font-size:12px}
+ .waychoice{display:grid;grid-template-columns:repeat(3,1fr);min-width:110px}
+ .waychoice button{height:auto}
+}
+@media(max-width:455px){
+ .busRide .railStatus>span:first-of-type strong{max-width:100%}
+ .busRide .railStatus .railReadout{min-width:32px}
+ .busRide .railStatus{gap:4px}
+}
+
+#sitelist .busChips.tourFilters{position:sticky;top:0;z-index:3;margin:0 0 5px;background:#123841;padding:4px 0;grid-column:1/-1}
+#sitelist .busChips.tourFilters button{flex:1;padding:7px 2px}
+@media(max-width:358px){#sitelist .busChips.tourFilters{flex-wrap:wrap}}
