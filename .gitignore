@@ -25,3 +25,13 @@ desktop.ini
 
 # Intermediate audio-generation data. The playable audio is already included.
 /baoan_shoot/assets/original/music-*.dat
+
+# Macau production drafts, intermediate stills, and private working notes
+/macau_nightime/audit/
+/macau_nightime/stills/
+/macau_nightime/prompt.md
+/macau_nightime/NOTES.md
+/macau_nightime/live.cjs
+
+# Generated locally on request
+/stats/latest.html

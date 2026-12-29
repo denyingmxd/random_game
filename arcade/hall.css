@@ -160,7 +160,7 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
   min-height: 34px; padding: 0 12px; gap: 6px; border-radius: 999px;
   color: #ffda89; background: #ffc24c0e; border: 1px solid #ffc24c4a;
 }
-@media (max-width: 375px) {
+@media (max-width: 460px) {
   .navigation nav .help svg { display: block; width: 19px; height: 19px }
   .navigation nav .help span { display: none }
   .navigation nav .help { min-width: 28px }
@@ -256,6 +256,82 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
   .heading h1 { font-size: 20px }
   #random, #open-share { padding-inline: 9px }
   footer .mobile-repo { width: 100%; justify-content: center }
+}
+#open-privacy, .mobile-repo { color: #bdc5de; text-decoration: underline; text-underline-offset: 3px; min-height: 26px }
+#open-privacy:hover, #privacy a { color: var(--lime) }
+#privacy .pref-summary { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px }
+#toggle-stats { margin-top: 12px }
+@media (max-width: 550px) {
+  footer { display: grid; grid-template-columns: auto auto; justify-items: center; gap: 4px 14px }
+  footer i, footer svg { display: none }
+}
+.macau { grid-column: 1 / -1; background: radial-gradient(ellipse at 85% 40%, #32244377, transparent 75%), #1b1e32 }
+.films { display: flex; align-items: center; gap: 10px; position: relative; width: max-content; margin: 0 16px 18px }
+.films a { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; font-weight: 600; font-size: 13px; color: #e3dff9; border: 1px solid #dbc4ff38; background: #b997ff0b; border-radius: 20px }
+.films a:hover { color: #fff; border-color: #dacaffaa; background: #b997ff19 }
+.macau .launch { height: auto }
+.macau .art { object-position: center 53% }
+.macau .scene { aspect-ratio: 2 }
+@media (min-width: 671px) {
+  .macau { display: grid; grid-template-columns: 49% 1fr; align-content: center; min-height: clamp(182px, 21.4vw, 255px); --inset: clamp(18px, 3.15vw, 44px) }
+  .macau .launch { grid-column: 2 }
+  .macau .scene { position: absolute; inset: 0 51% 0 0; aspect-ratio: auto; border-radius: 19px 0 0 19px }
+  .macau .scene::after { background: linear-gradient(180deg,#05072233,transparent 32%),linear-gradient(90deg,transparent 90%,#1c1f322a) }
+  .macau .caption { min-height: 0; padding: 24px var(--inset) 0 }
+  .macau .launch::after { content: ""; position: absolute; inset: 0; border-radius: inherit }
+  .macau .launch:focus-visible { outline: none }
+  .macau .launch:focus-visible::after { outline: 3px solid var(--lime); outline-offset: 3px }
+  .macau .download { right: calc(51% + 13px) }
+  .macau h2 { font-size: clamp(21px,2.25vw,30px) }
+  .macau p { font-size: clamp(13px,1.2vw,15px); margin-top: 9px }
+  .macau .films { grid-column: 2; margin: 20px var(--inset) 24px }
+  .macau .films a { min-height: 38px; padding-inline: 15px }
+}
+@media (min-width: 671px) and (max-width: 810px) {
+  .macau .caption { padding-top: 18px }
+  .macau .films { margin: 12px var(--inset) 18px; gap: 7px }
+  .macau .films a { padding-inline: 10px; font-size: 12px }
+}
+@media (max-width: 370px) {
+  .films { margin-inline: 13px; gap: 6px }
+  .films a { padding-inline: 9px; font-size: 12px }
+}
+#open-guestbook { min-height: 41px; border-radius: 12px; padding: 0 16px; align-items: center; justify-content: center; gap: 8px; border: 1px solid #ffffff26; background: #ffffff08; font-size: 14px; font-weight: 600 }
+#open-guestbook:hover { border-color: #c3fb68aa; color: var(--lime) }
+#guestbook { width: min(500px,94vw) }
+.guest-content { padding: 18px 22px 16px; font-size: 14px; line-height: 1.6 }
+.guest-content input, .guest-content textarea { background: #11131f; color: var(--ink); border: 1px solid #ffffff29; border-radius: 11px; width: 100%; padding: 10px 12px; font: inherit; display: block; min-width: 0 }
+.guest-content textarea { resize: vertical; min-height: 86px; max-height: 35dvh }
+.guest-content ::placeholder { color: #a1a6bc; opacity: 1 }
+.post-row, .guest-bar, #notes li > div { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.post-row { margin: 9px 0 }
+#note-send { min-height: 44px; flex: 0 0 90px }
+.guest-content button:disabled { cursor: wait; opacity: .66 }
+#sent-status, #read-status, .guest-credit, #notes time { color: #b6bdd4; font-size: 13px }
+#read-status:empty { display: none }
+.guest-bar { margin: 14px 0 9px; padding-top: 12px; border-top: 1px solid var(--line) }
+#read-notes { min-height: 32px; padding-inline: 6px; color: var(--lime) }
+#notes { margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere }
+#notes li { padding: 11px 13px; margin-bottom: 9px; border: 1px solid var(--line); background: #ffffff04; border-radius: 12px }
+#notes li b { color: #dde5ff; font-size: 13px }
+#notes time { flex: none; font-size: 12px }
+#notes p { white-space: pre-wrap; margin-top: 4px }
+.guest-credit { display: block; text-align: center; font-size: 12px; margin-top: 18px }
+.guest-credit:hover { color: var(--ink) }
+@media (max-width: 670px) {
+  #open-guestbook { min-height: 39px; padding-inline: 12px; gap: 6px; font-size: 13px }
+  .guest-content { padding: 14px 16px }
+  .guest-content input, .guest-content textarea { font-size: 16px }
+}
+@media (max-width: 500px) {
+  #open-share span, #random span span { display: none }
+  #open-share { padding: 0; width: 39px }
+  .hall-actions { gap: 7px }
+}
+@media (max-width: 365px) {
+  #open-guestbook { padding-inline: 9px }
+  #random svg { display: none }
+  .hall-actions { gap: 6px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }

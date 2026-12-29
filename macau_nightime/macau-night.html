@@ -1,0 +1,1027 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>澳門 · 海上花火</title>
+<meta name="description" content="拖动欣赏澳门半岛与路氹的微缩夜景，按 J 从老街出发，沿跨海大桥飞向烟花。">
+<meta name="theme-color" content="#05081a">
+<link rel="canonical" href="https://denyingmxd.github.io/random_game/macau_nightime/">
+<meta property="og:title" content="澳门夜景 · 海上花火">
+<meta property="og:description" content="老街、跨海大桥、路氹。一镜到底的澳门夜游。">
+<meta property="og:image" content="https://denyingmxd.github.io/random_game/macau_nightime/cover.png">
+<link rel="icon" href="data:,">
+<script>
+  // Anonymous counts on the published site only. Offline games have no network dependency.
+  if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
+    const counter = document.createElement('script')
+    counter.src = '/random_game/arcade/visits.js'
+    counter.async = true
+    document.head.appendChild(counter)
+  }
+</script>
+<style>*{margin:0}body{background:#05081a;display:grid;height:100dvh;place-items:center}canvas{width:min(100vw,200vh);height:auto}
+canvas{touch-action:none;display:block}body{overflow:hidden}
+#dock{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;text-align:center;transition:opacity .35s;user-select:none;font:13px system-ui,sans-serif;width:max-content;max-width:98vw}
+#dock.dim:not(:hover):not(:focus-within){opacity:0}
+#dock div{display:inline-flex;gap:4px;border:1px solid #bfdbff45;background:#07112ddd;padding:5px;border-radius:24px;box-shadow:0 5px 28px #0005;backdrop-filter:blur(14px)}
+#dock button{font:inherit;cursor:pointer;border:0;color:inherit;border-radius:24px;padding:7px 12px;background:transparent}
+#dock button:hover,#dock button:focus-visible{background:#406398}
+#dock button[aria-pressed=true]{background:#ffd590;color:#171d3b}
+#hint{display:block;text-shadow:0 1px 5px #000,0 1px 10px #000;margin:0 auto 8px;line-height:1.7;letter-spacing:.03em}
+@media(max-width:520px){#dock{font-size:12px}#dock button{padding:7px 6px}}
+#dock div{max-width:calc(98vw - 12px);flex-wrap:wrap;justify-content:center}
+#dock button{white-space:nowrap}
+#hint{pointer-events:none}
+#loading{position:fixed;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;background:#05081a;color:#dbe7ff;text-align:center;font:15px/1.6 system-ui,sans-serif;padding:16px}
+#loading h1{color:#ffdc97;font-size:25px}#loading a{color:#ffdc97;margin:0 6px}
+@media (max-width:380px){#dock button{padding-inline:4px}#dock div{gap:2px}}
+@media (max-height:480px){#dock{bottom:6px}#hint{font-size:11px;margin-bottom:3px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<body>
+<section id="loading" role="status">
+  <h1>澳门夜景 · 海上花火</h1>
+  <p id="message">正在点亮澳门的夜景…</p>
+  <p>也可以直接观看<a href="macau-crossing.mp4">32 秒穿城</a>或<a href="macau-night.mp4">12 秒环绕</a></p>
+</section>
+<script>
+  if (location.protocol === 'file:') {
+    for (const a of document.querySelectorAll('#loading a')) {
+      a.href = 'https://denyingmxd.github.io/random_game/macau_nightime/' + a.getAttribute('href')
+    }
+  }
+  function showFallback() {
+    const message = document.getElementById('message')
+    if (message) message.textContent = '3D 场景未能启动，请使用支持 WebGL 2 的浏览器，或联网播放下方视频。'
+  }
+  window.addEventListener('error', showFallback, { once: true })
+  setTimeout(showFallback, 20000)
+</script>
+<script type="module">
+import * as T from 'three'
+const Q=new URLSearchParams(location.search),manual=Q.has('render')
+const W=manual?Math.min(4096,Math.max(128,Math.round((Number(Q.get('w'))||1440)/2)*2)):Math.min(1440,Math.round(innerWidth*devicePixelRatio/2)*2),H=W/2
+const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:manual}), S=new T.Scene(), C=new T.OrthographicCamera(-42,42,21,-21,.1,220)
+R.setSize(W,H,false);document.body.append(R.domElement)
+const {sin,cos,abs,sqrt,floor,exp,pow,min,max,atan2,PI}=Math,tau=2*PI
+let seed=522,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[floor(rand()*a.length)]
+let time={value:0},geos=[new T.BoxGeometry(),new T.CylinderGeometry(.5,.5,1,12),new T.SphereGeometry(.5,12,8),new T.CylinderGeometry(.02,.5,1,8)],buckets=geos.map(()=>[]),moves=[],pools=[],obj=new T.Object3D()
+const gold=0xffa42e,honey=0xffdb72,red=0xff3021,ruby=0x9a1122,ink=0x132347,mint=0x35efef,ice=0x86dbff,pink=0xff2f93,cream=0xffefd6,roof=0xcb5011,stone=0x858698,leaf=0x107672
+function part(k,x,y,z,w,h,d,c,l=0,ry=0,rz=0,rx=0){
+let o={x,y,z,w,h,d,c,l,ry,rz,rx};buckets[k].push(o);return o}
+const B=(...v)=>part(0,...v),Y=(x,y,z,w,h,c,l=0)=>part(1,x,y,z,w,h,w,c,l),O=(x,y,z,w,c,l=0)=>part(2,x,y,z,w,w,w,c,l)
+function glow(x,y,z,c,r,f=1){pools.push([x,y,z,c,r,f])}
+function lamp(x,y,z,c=gold,r=.16){O(x,y,z,r,c,2.6);glow(x,y,z,c,r*6,.56)}
+function line(a,b,w,c,l=0){let [x,y,z]=a,dx=b[0]-x,dy=b[1]-y,dz=b[2]-z;return B(x+dx/2,y+dy/2,z+dz/2,w,Math.hypot(dx,dy,dz),w,c,l,atan2(dx,dz),0,atan2(Math.hypot(dx,dz),dy))}
+function animate(draw,pose){
+let n=buckets.map(v=>v.length);draw();let nodes=buckets.flatMap((v,i)=>v.slice(n[i])).map(o=>[o,{...o}])
+moves.push(t=>{let [x,y,z,a=0,s=1]=pose(t),u=cos(a),v=sin(a);for(let [o,b] of nodes){o.x=x+(b.x*u+b.z*v)*s;o.z=z+(b.z*u-b.x*v)*s;o.y=y+b.y*s;o.ry=b.ry+a;o.w=b.w*s;o.h=b.h*s;o.d=b.d*s;o.dynamic=true}})}
+function rgb(c){return [(c>>16)/255,((c>>8)&255)/255,(c&255)/255]}
+const vertex=`uniform float mirror;attribute vec3 wash;attribute float shine;varying vec3 v;varying vec3 pos;varying vec3 normalW;varying float e;uniform float t;
+void main(){
+vec4 p=instanceMatrix*vec4(position,1.);pos=p.xyz;
+vec3 n=normalize(mat3(instanceMatrix)*normal);
+normalW=n;float lit=.48+.28*n.y+.35*dot(n,vec3(-.62,.42,.59));
+vec3 base=instanceColor*(vec3(.42,.53,.95)*lit+vec3(.07,.05,.08));
+e=shine;
+if(e<0.){float f=pos.y*.47+pos.x*.22-t*2.;base=.65+.54*cos(f+vec3(0.,2.,4.));e=1.45;}
+v=base+instanceColor*max(0.,shine)*.75+wash*(.74+.26*n.y);
+v*=.88+.19*position.y;
+if(mirror>.5)p.y=-p.y;gl_Position=projectionMatrix*viewMatrix*p;}`
+const frag=`varying vec3 v;varying vec3 pos;varying vec3 normalW;varying float e;uniform float mirror;
+uniform sampler2D shadowTex;uniform mat4 lightPV;
+float moonVisibility(){
+vec3 q=(lightPV*vec4(pos+normalW*.055,1.)).xyz*.5+.5;
+float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+float z=texture2D(shadowTex,q.xy+vec2(float(i),float(j))*.00072).r;
+s+=step(q.z-.00031,z);}
+return s/9.;}
+void main(){if(mirror>.5&&pos.y<.03)discard;
+float sh=moonVisibility();
+vec3 a=v*mix(.57+.43*sh,1.,min(1.,e*.83))+vec3(.027,.042,.084);
+a+=vec3(.05,.09,.15)*max(0.,dot(normalW,normalize(vec3(-.7,.76,-.4))))*sh;a=mix(a,vec3(.125,.19,.44),clamp((-pos.z-3.)*.012,0.,.24));float west=(1.-smoothstep(-21.,-5.,pos.x))*(1.-smoothstep(11.,17.,pos.y));
+float lotus=1.-smoothstep(3.6,5.4,length((pos.xz-vec2(-14.64,-3.13))*vec2(1.,1.2)));
+west*=1.-lotus;
+a*=mix(vec3(1.),vec3(.55,.493,.477),west);
+a*=1.+.087*smoothstep(3.,16.,pos.x);
+float nearCable=(1.-smoothstep(1.,6.,distance(pos,cameraPosition)))*smoothstep(10.,12.,pos.z)*smoothstep(3.,5.,pos.y);
+a*=1.-nearCable*.37;
+gl_FragColor=vec4(a,1.);}`
+const moon=new T.OrthographicCamera(-43,43,26,-26,1,160);moon.position.set(-43,71,-31);moon.lookAt(0,1,0);moon.updateMatrixWorld()
+const mapRT=new T.WebGLRenderTarget(2048,2048);mapRT.depthTexture=new T.DepthTexture(2048,2048)
+let mirror={value:0},mat=new T.ShaderMaterial({uniforms:{t:time,mirror,shadowTex:{value:mapRT.depthTexture},lightPV:{value:new T.Matrix4().multiplyMatrices(moon.projectionMatrix,moon.matrixWorldInverse)}},vertexShader:vertex,fragmentShader:frag,side:T.DoubleSide})
+function arch(x,y,z,r,w){
+for(let i=-16;i<=16;i++){let a=i*PI/32;B(x+r*sin(a),y+r*cos(a),z,r*.109,.3,w,0xe5ba87,.24,0,-a);if(i%3==0)lamp(x+r*sin(a),y+r*cos(a)+.18,z+w*.5,gold,.11)}}
+function person(c){
+B(0,.22,0,.153,.24,.116,c,.49);O(0,.41,0,.148,0xffc89a,.42);B(0,.465,0,.145,.071,.14,ink)
+for(let s of [-1,1])B(.043*s,.069,0,.055,.14,.08,ink)}
+// Macau peninsula & Cotai
+const amber=0xff8926,peach=0xffc98b,teal=0x13cfbd,plum=0x883ddc,night=0x182045,sand=0xe7ae72
+function arc(x,y,z,r,c,l,w=.08,n=18){
+ for(let j=0;j<n;j++){let a=PI*j/n,b=PI*(j+1)/n;line([x+cos(a)*r,y+sin(a)*r,z],[x+cos(b)*r,y+sin(b)*r,z],w,c,l)}}
+function ring(x,y,z,r,c,l,w=.06,n=32){for(let j=0;j<n;j++){let a=tau*j/n,b=tau*(j+1)/n;line([x+cos(a)*r,y,z+sin(a)*r],[x+cos(b)*r,y,z+sin(b)*r],w,c,l)}}
+function palm(x,y,z,h=1.5){
+ let u=x+.14*h
+ line([x,y,z],[u,y+h,z],.096,0x905740,.22)
+ for(let i=0;i<8;i++){let a=i*tau/8,b=h*.23;let p=[u+b*cos(a),y+h+.23,z+b*sin(a)]
+ line([u,y+h,z],p,.118,0x42ac6f,.34)
+ line(p,[u+2*b*cos(a),y+h-.07,z+2*b*sin(a)],.182,0x0d775b,.43)}
+ lamp(x,y+.11,z,honey,.114)}
+for(let side of [-1,1]){
+ let cx=side*18.5
+ for(let x=-16;x<=16;x++)for(let z=-10;z<=10;z++){
+ let r=(x/16.7)**2+(z/10.8)**2;if(r>1)continue
+ B(cx+x,.19,z-2,1.02,.78,1.02,0x3e4355,.15)
+ if(r>.82){B(cx+x,.4,z-2,1.018,.082,1.018,side>0?teal:gold,side>0?1.15:.4)
+ if(rand()<.45)lamp(cx+x,.78,z-2,honey,.14)}
+ if(r>.66&&r<.81&&z>4&&rand()<.3)palm(cx+x,.59,z-2,(1+rand()*.88)*(side<0&&abs(x)<5?.38:1))}
+}
+function flats(x,y,z,w,d,h,c,accent){
+ B(x,y+h/2,z,w,h,d,c,.16)
+ for(let j=0;j<h/.39-1;j++){
+ let v=y+.32+j*.39;B(x,v-.16,z,w+.072,.056,d+.076,0x767099,.19)
+ for(let i=0;i<5;i++){
+ let a=(i-2)*.18,l=rand()<.53?.09:.68+rand()*.81
+ B(x+w*a,v,z+d*.51,w*.115,.175,.055,rand()<.3?ice:peach,l)
+ for(let s of [-1,1])B(x+s*w*.505,v,z+d*a,.053,.165,d*.12,peach,rand()<.5?.07:l)}}
+ B(x,y+h,z,w+.11,.11,d+.11,accent,1.17)
+ B(x,y+h+.17,z,w*.67,.3,d*.6,0x63576e,.17)
+ for(let s of [-1,1])B(x+w*.5*s,y+h/2,z+d*.516,.056,h,.057,accent,.84)
+}
+for(let s of [-1,1])for(let i=0;i<12;i++)for(let j=0;j<2;j++){
+ let x=s*(6.9+i*2.16),z=-9.69+j*2.09
+ if(Math.hypot((abs(x)-18.5)/16.5,(z+2)/10.6)>.93||s<0&&x<-25)continue
+ let sizes=buckets.map(v=>v.length);flats(x,.61,z,1.72+rand()*.38,1.84,2.43+rand()*(j?5.4:8.6),pick([0x304069,0x275279,0x635a79]),pick([gold,mint,pink,ice]));if(s<0)buckets.forEach((v,j)=>v.length=sizes[j])}
+// Guia Hill
+for(let i=0;i<10;i++){let r=8-i*.51;Y(-28,1+i*.54,-4,r,.59,0x125458,.16)
+ for(let j=0;j<17;j++){let a=rand()*tau;B(-28+r*.46*cos(a),1.32+i*.54,-4+r*.46*sin(a),.88,.79,.86,pick([0x236457,0x338b6e,0x185469]),.14)}}
+Y(-28,6.2,-4,3.13,.44,cream,.46)
+for(let i=0;i<12;i++)Y(-28,6.5+i*.24,-4,1.25-i*.031,.25,cream,.61)
+Y(-28,9.34,-4,1.51,.2,peach,1.03);Y(-28,9.88,-4,.89,.92,honey,1.53)
+part(3,-28,10.56,-4,1.32,.64,1.32,red,.68);Y(-28,11.02,-4,.06,.53,cream,.85)
+B(-29.4,6.86,-3.81,1.33,1.38,1.9,cream,.58)
+for(let s of [-1,1])B(-29.4+s*.42,7.7,-3.81,1,.15,2.12,0xac3124,.53,0,-s*.61)
+// Saint Paul's carved facade
+const sx=-23.7
+for(let i=0;i<16;i++)B(sx,.64+i*.108,4.54-i*.28,7.55-i*.09,.145,.315,0xffcf9e,.43)
+B(sx,1.41,-1.08,7.88,1.7,2.51,0xbe7d51,.46)
+for(let s of [-1,1])for(let i=0;i<8;i++){let x=sx+s*(3.78-i*.085);B(x,.81+i*.214,4.56-i*.55,.246,.29,.59,cream,.55);lamp(x,1+i*.214,4.56-i*.55,gold,.12)}
+for(let j=0;j<4;j++){
+ let y=2.32+j*1.57,w=[6.85,6.79,4.97,3.09][j],n=[3,3,3,1][j]
+ B(sx,y+.8,0,w,1.62,.53,0xc29977,.55)
+ for(let k=0;k<2;k++)B(sx,y+1.48+k*.17,0,w+.24-k*.14,.103,.73,k?honey:sand,k?.79:.38)
+ for(let s of [-1,1])for(let k=0;k<2;k++){
+ let x=sx+s*(w*.5-.17-k*.26)
+ Y(x,y+.76,.35,.175,1.48,peach,.67)
+ B(x,y+1.37,.36,.23,.18,.23,cream,.6)
+ O(x,y+1.85,.11,.21,peach,.79)}
+ for(let k=0;k<n;k++){
+ let x=sx+(k-(n-1)/2)*(j==2?1.28:1.86),r=j?.295:.45
+ B(x,y+.53,.296,2*r,.97,.086,0x371a2c,.082)
+ arc(x,y+.96,.36,r,peach,.98,.105)
+ for(let s of [-1,1]){Y(x+s*(r+.13),y+.66,.4,.15,1.26,cream,.64);B(x+s*(r+.13),y+.11,.41,.27,.28,.29,sand,.43)}
+ if(j){O(x,y+.82,.384,.22,0xbf8550,.7);B(x,y+.48,.404,.31,.49,.15,0xb28246,.4)}
+ }}
+for(let s of [-1,1]){
+ line([sx+s*1.79,8.62,.15],[sx,9.64,.15],.22,peach,.83)
+ for(let j=0;j<2;j++)line([sx+s*(3.5-j*.89),5.56+1.57*j,0],[sx+s*(2.35-j*.89),6.84+1.57*j,0],.21,sand,.67)}
+Y(sx,10.04,0,.115,1.1,cream,1);B(sx,10.2,0,.69,.12,.12,cream,1)
+glow(sx,3.3,1,gold,5,.78)
+// Portuguese street and wave mosaic
+for(let i=0;i<42;i++)for(let j=0;j<10;j++){
+ let x=-26.9+i*.34,z=4.55+j*.31
+ B(x,.61,z,.34,.055,.314,sin(j*1.54+1.94*sin(i*.56))>0?0xffdfb3:0x24243e,.52)}
+function house(x,z,w,h,c){
+ B(x,.61+h/2,z,w,h,2,c,.46)
+ for(let i=0;i<3;i++){
+ let u=x+(i-1)*w*.3;B(u,1.11,z+1.02,w*.215,1,.1,0x261a33,.08);arc(u,1.49,z+1.08,w*.124,peach,.68,.107)
+ for(let j=0;j<2;j++){let y=2.27+j*.85;if(y>h+.29)continue
+ B(u,y,z+1.035,w*.186,.56,.091,cream,.76);B(u,y,z+1.1,w*.14,.46,.071,0x163755,.35)
+ for(let s of [-1,1])B(u+s*w*.094,y,z+1.16,.067,.53,.066,teal,.29)}}
+ for(let s of [-1,1])B(x+s*w*.46,.67+h*.48,z+1.05,.132,h,.17,cream,.64)
+ B(x,h+.61,z,w+.24,.16,2.27,cream,.65)
+ for(let s of [-1,1])B(x,h+1.02,z+s*.56,w+.2,.13,1.37,0xcb401b,.56,0,0,s*.48)
+ lamp(x,1.81,z+1.23,gold,.16)}
+for(let i=0;i<5;i++)house(-19.21+i*2.05,2.74,2.02,2.64+rand()*.88,[0xe4b52f,0x4fbdac,0xf17163,0xffcb5d,0x4aa2b7][i])
+for(let i=0;i<3;i++)house(-32.25+i*1.94,.61,1.91,1.91+rand(),[0x4f98ba,0xfc8d41,0xd55c52][i])
+for(let i=0;i<63;i++){let z=4.7+rand()*1.69;animate(()=>person(pick([red,ice,cream,mint])),t=>[-26.47+(i*2.176+t*12.68/tau)%12.68,.66+.037*sin(i+12*t),z])}
+// Grand Lisboa – folded gilded lotus
+const lx=-14.64,lz=-3.13
+part(2,lx,3.25,lz,9,6.18,7.34,0xe19119,.59)
+for(let j=0;j<19;j++){
+ let a=(j-9)*.148
+ for(let i=0;i<46;i++){let b=tau*(i+j%2*.5)/46
+ B(lx+4.49*cos(a)*cos(b),3.25+3.1*sin(a),lz+3.68*cos(a)*sin(b),.32,.25,.29,pick([amber,honey,peach,0xff5212]),.49+rand()*.88,b,.69)}}
+function lotus(a,u,r=1){
+ let blade=pow(.5+.5*cos(10*a),.5),h=12.6+2.33*blade
+ let w=1.24+2.12*pow(u,1.54)+.87*(1-u)**5+.49*blade*u
+ return [lx+w*r*cos(a),4.67+h*u,lz+w*.67*r*sin(a)]}
+for(let i=0;i<70;i++){
+ let a=tau*i/70
+ for(let j=0;j<30;j++){
+ let [x,y,z]=lotus(a,j/30);B(x,y,z,.42,.56,.42,0xd48418,j%2?.56:.29)
+ if(j%2===0)line(lotus(a,j/30,1.127),lotus(a+tau/70,j/30,1.127),.079,gold,1.11)
+ if(i%7===0||i%7===3)line(lotus(a,j/30,1.14),lotus(a,(j+1)/30,1.14),i%7?.088:.14,i%7?amber:honey,1.43)
+ }
+ line(lotus(a,1,1.1),lotus(a+tau/70,1,1.1),.134,honey,1.61)}
+for(let j=0;j<6;j++){let w=3.85-.31*j;Y(lx,4.52+j*.201,lz,w*1.63,.14,gold,1.15)}
+glow(lx,5,lz+2,amber,7,1)
+// Macau Tower
+let tx=-5.91,tz=2.4
+Y(tx,.82,tz,4.26,.53,night,.46);ring(tx,1.12,tz,2,ice,1.36)
+for(let j=0;j<49;j++){
+ let r=1.28-.65*j/49,y=1.1+j*.297
+ Y(tx,y,tz,r,.31,0xbbccdb,.59)
+ for(let s of [-1,1])B(tx+s*r*.29,y,tz+r*.394,.058,.306,.07,j>27?ice:mint,1.34)}
+for(let [y,r,h,c,l] of [[15.61,1.47,.41,ice,.86],[15.97,2.17,.38,teal,.95],[16.28,2.78,.24,cream,1.03],[16.66,3.21,.56,night,.19],[17,3.36,.086,gold,1.48],[17.27,3.09,.44,night,.31],[17.62,2.79,.17,ice,1.56],[17.79,2.05,.24,teal,.92],[18.17,.91,.69,cream,.63]])Y(tx,y,tz,r,h,c,l)
+for(let i=0;i<27;i++){let a=i*tau/27;Y(tx+1.59*cos(a),16.72,tz+1.59*sin(a),.086,.34,honey,1.19)}
+for(let i=0;i<14;i++)Y(tx,18.62+.4*i,tz,.33-i*.018,.41,i%2?red:cream,1.09)
+lamp(tx,24.16,tz,red,.23)
+// Cotai strip: Eiffel lattice
+const ex=9.07,ez=-1.42
+function leg(s,k,y){let u=y/15.9,w=.136+3.35*(1-u)**3.47
+return [ex+s*w,y+.63,ez+k*w*.77]}
+for(let s of [-1,1])for(let k of [-1,1]){
+ for(let j=0;j<30;j++){
+ let y=j*.53,a=leg(s,k,y),b=leg(s,k,y+.53),w=.087+.25*(1-j/30)**3
+ line(a,b,w*1.47,0xff5ab7,.96)
+ for(let m of [-1,1]){
+ let p=[a[0]+m*w,a[1],a[2]],q=[b[0]+m*w,b[1],b[2]]
+ line(p,q,.079,peach,1.42);line(p,[b[0]-m*w,b[1],b[2]],.052,pink,1.06)}
+ if(j>6){line(a,leg(-s,k,y+.53),.062,j%2?plum:pink,1.15);line(a,leg(s,-k,y+.53),.061,plum,1.32)}
+ }
+ let a=leg(s,k,0);B(a[0],.78,a[2],1.21,.41,1,stone,.39)}
+for(let [y,w] of [[3.76,4.36],[7.42,2.48],[15.59,1.09]]){
+ B(ex,y,ez,w,.51,w*.85,0x9d2157,.72)
+ for(let s of [-1,1])B(ex,y+s*.25,ez,w+.23,.105,w*.85+.14,honey,1.47)}
+for(let s of [-1,1])arc(ex,1.05,ez+s*1.65,2.39,pink,1.12,.164)
+Y(ex,16.61,ez,.21,2.15,ice,1.2);lamp(ex,17.73,ez,pink,.24)
+glow(ex,2,ez+1,pink,6,1.22)
+// Venetian arcade
+function arcade(x,z,n,h){
+ B(x,.58+h/2,z,n*.94,h,2.34,0xba6545,.39)
+ for(let i=0;i<n;i++){
+ let u=x+.94*(i-(n-1)/2)
+ for(let j=0;j<floor(h/1.32);j++){
+ let y=.66+j*1.31
+ B(u,y+.48,z+1.19,.69,.91,.09,0x3d1738,.3)
+ Y(u-.439,y+.55,z+1.3,.144,1.11,cream,.59)
+ arc(u,y+.81,z+1.31,.419,honey,.93,.101,9)
+ B(u,y+1.28,z+1.23,.957,.075,.35,peach,.91)
+ if(!j)lamp(u,y+.59,z+1.28,gold,.132)}
+ B(u,h+.7,z+1.12,.28,.24,.31,cream,.65)}
+ B(x,h+.6,z,n*.94+.24,.13,2.66,gold,1.18)}
+arcade(16.81,.69,11,4.18)
+for(let i=0;i<3;i++){let x=16.4+i*2.41;O(x,4.8,-.24,2.23,0x388d9a,.51);Y(x,6.14,-.24,.18,.82,cream,.88);O(x,6.57,-.24,.23,honey,1.24)}
+let bx=14.98,bz=3
+B(bx,4.76,bz,1.73,8.41,1.72,0xbd5134,.44)
+for(let i=-2;i<=2;i++)B(bx+i*.32,4.56,bz+.88,.091,7.87,.097,peach,.62)
+for(let h of [8.68,9.02,10.58,11.16])B(bx,h,bz,2.11,.16,2.08,honey,1.03)
+B(bx,9.84,bz,1.85,1.58,1.84,0x421a35,.23)
+for(let s of [-1,1])for(let i=-2;i<=2;i++){
+ Y(bx+i*.412,9.81,bz+s*.95,.139,1.42,cream,.85);Y(bx+s*.95,9.81,bz+i*.412,.128,1.42,cream,.88)}
+B(bx,10.91,bz,1.76,.59,1.8,cream,.78)
+part(3,bx,12.67,bz,2.34,3.05,2.22,teal,.53)
+Y(bx,14.41,bz,.085,.81,gold,1.37);O(bx,14.83,bz,.171,honey,1.53)
+glow(bx,8,bz+1,gold,4,.68)
+// Studio City and golden reel
+let fx=24.25,fz=-2.03
+for(let s of [-1,1]){
+ let x=fx+s*3.84
+ flats(x,.6,fz,2.95,3,13.52,0x472651,honey)
+ for(let j=-2;j<=2;j++){
+ let h=15.67-abs(j)*.55
+ B(x+j*.57,h*.5+.41,fz+1.66,.45,h,.27,0x443461,.36)
+ B(x+j*.57,h*.5+.41,fz+1.82,.093,h,.08,amber,1.28)
+ B(x+j*.57,h+.53,fz+1.72,.43,.16,.32,honey,1.37)}
+}
+for(let y of [1.81,14.43]){
+ B(fx,y,fz,5.26,2.22,2.97,0x462953,.35)
+ for(let j=-2;j<=2;j++)B(fx,y+j*.41,fz+1.52,5.33,.08,.16,gold,.97)}
+function wheel(u,w=2.4){return [fx+w*sin(2*u),8.28+4.93*sin(u),fz+1.51]}
+for(let i=0;i<128;i++){
+ let a=i*tau/128,b=(i+1)*tau/128
+ for(let r of [2.17,2.56])line(wheel(a,r),wheel(b,r),.125,r>2.4?gold:honey,1.46)
+ line(wheel(a,2.17),wheel(b,2.56),.064,peach,.87)}
+for(let i=0;i<22;i++)animate(()=>{B(0,0,.22,.42,.36,.38,0x882225,.73);B(0,0,.43,.33,.19,.075,ice,1.39)},t=>wheel(t+tau*i/22))
+// perforated hotel with diagonal exoskeleton
+for(let i=0;i<13;i++)for(let j=0;j<30;j++){
+ let x=30.92+(i-6)*.398,y=.82+j*.365
+ if(Math.hypot((i-6+sin(j*.32))*.28,(j-10)*.19)<1||Math.hypot((i-6)*.26,(j-21)*.22)<1)continue
+ B(x,y,-.57,.404,.37,2.23,0x153369,.39)
+ B(x,y,.58,.55,.067,.061,i%2?mint:ice,.98,0,(j%2?-1:1)*.738)}
+arcade(25.49,2.68,9,2.72)
+// Water gardens
+for(let cx of [9,20.08]){
+ let z=cx===9?4.09:5.72,r=cx===9?2.76:1.81
+ Y(cx,.67,z,r*2,.19,0x174391,.64)
+ ring(cx,.81,z,r,teal,1.2)
+ for(let i=0;i<32;i++){
+ let a=i*tau/32
+ for(let j=0;j<5;j++){
+ let p=j*.2
+ animate(()=>O(0,0,0,.109,i%3?mint:pink,1.58),t=>{
+ let f=(p+t*6/tau)%1,h=1.44+.75*sin(t*3+a*4)+.48*sin(t*5)
+ return [cx+r*(.86-f*.33)*cos(a),.84+h*f*(1-f)*4,z+r*(.86-f*.33)*sin(a),0,.72+.39*sin(PI*f)]})}
+ }
+ glow(cx,1,z,mint,r*1.4,1)}
+// Curved sea bridge
+function road(u,d=0){let x=43*u-21.5
+ return [x,.78+3.12*sin(PI*u)**2,6.25+8.74*sin(PI*u)+d]}
+for(let i=0;i<156;i++){
+ let u=i/156,v=(i+1)/156,[x,y,z]=road(u)
+ for(let k of [-1,0,1]){
+ let p=road(u,k*.54),q=road(v,k*.54)
+ line(p,q,.54,0x514961,.19)
+ if(k){p[1]+=.297;q[1]+=.297;line(p,q,.086,gold,1.17)
+ if(i%6===0){Y(x,y+.68,p[2],.043,.87,stone,.47);lamp(x,y+1.15,p[2],honey,.099)}}}
+ if(i%8===0&&abs(x)>3.6){B(x,y*.5,z,.31,y,1.33,0x908aa2,.32);B(x,.19,z,.68,.39,1.76,0x515572,.45);B(x,y-.46,z,.82,.45,1.54,cream,.41);glow(x,y-.51,z+.75,amber,2,.64)}
+}
+for(let k of [-1,1]){
+ let u=.5+k*.157,[x,y,z]=road(u)
+ for(let s of [-1,1]){
+ let top=[x,y+5.37,z+s*.39]
+ line([x,.1,z+s*1.14],top,.241,peach,.56);lamp(...top,red,.19)
+ for(let j=1;j<=7;j++)for(let d of [-1,1]){
+ let p=road(u+d*j*.018,s*.68);p[1]+=.31;line([x,y+3.27+j*.28,top[2]],p,.043,j%2?ice:mint,.97)}}
+ B(x,y+4.63,z,.31,.24,1.21,honey,1.26)}
+for(let j=0;j<34;j++){let s=j%2?1:-1,c=pick([red,cream,0xffc526,teal,ice]),bus=j%7==0
+ animate(()=>{
+ B(0,.176,0,bus?.93:.57,bus?.33:.195,.29,c,.51);B(0,.267,0,bus?.922:.34,.11,.302,night,.38)
+ for(let s of [-1,1]){
+  for(let q of [-1,1]){O(q*(bus?.313:.166),.111,s*.137,.107,0x141522,.14);O(q*(bus?.313:.166),.111,s*.178,.046,stone,.28)}
+  B(s*(bus?.445:.278),.188,0,.018,.044,.131,0x17172a,.2)
+  B(s*(bus?.451:.283),.113,0,.016,.049,.073,honey,.49)
+  if(bus){B(s*.47,.292,0,.012,.106,.253,0x11213a,.64);B(s*.48,.302,0,.014,.013,.197,amber,.74)}
+  if(bus)for(let j=-3;j<=3;j++)B(.124*j,.247,s*.157,.09,.085,.017,ice,.42)
+ }
+ B(0,bus?.346:.324,0,bus?.93:.358,.037,.292,c,.68)
+ for(let k of [-1,1]){O(bus?.47:.29,.164,k*.11,.062,cream,2.11);O(bus?-.47:-.29,.148,k*.11,.065,red,1.9)}
+ },t=>{let u=(j*.38197+s*t/tau+1)%1,[x,y,z]=road(u,s*.34);return [x,y+.267,z,atan2(-s*27.46*cos(PI*u),s*43),min(1,u*22,(1-u)*22)]})}
+
+// Ferries, launches and foamy wakes
+function boat(u,i){
+ if(i===0)return [-.06+1.24*sin(u),.21+.062*sin(u*6),2.1+15.16*cos(u),atan2(15.16*sin(u),1.24*cos(u)),.87]
+ let s=i%2?1:-1,a=u+i*2.094
+ return [30*cos(a),.23+.06*sin(8*a),19.37+1.44*sin(a)+i*.66,atan2(-1.44*cos(a),-30*sin(a)),i==2?.98:.68]}
+for(let i=0;i<3;i++)animate(()=>{
+ B(0,.115,0,3.52,.36,1.07,i==2?red:cream,.58)
+ B(.16,.349,0,3.61,.127,1.11,red,1.02)
+ B(-.14,.58,0,2.67,.41,.91,night,.31)
+ for(let k=-4;k<=4;k++)B(k*.276-.17,.59,0,.164,.22,.94,ice,1.24)
+ if(i===2){B(-.71,1.16,0,1.92,.52,.92,night,.6);B(-.71,1.45,0,2.1,.153,1.04,honey,1.19);for(let k=-3;k<=3;k++)B(-.71+k*.241,1.19,0,.187,.233,.96,gold,1.34)}
+ B(-.17,.86,0,2.92,.132,.99,cream,.81);B(-.57,1,0,1.17,.24,.77,red,.89)
+ Y(-.32,1.35,0,.054,.73,cream,.71);O(-.32,1.77,0,.11,red,1.71)
+ for(let s of [-1,1])for(let j=0;j<34;j++)B(-1.31-j*.115,-.103,s*(.53+j*.034+rand()*.21),.088+rand()*.19,.057,.075+rand()*.164,ice,.73-j*.017)
+ },t=>boat(t,i))
+// Fireworks: rising flare and a ballistic shell
+for(let [x,y,z,r,delay,c] of [[-23,16,-8,4.91,.76,0xff5735],[1.1,17.76,-6,5.34,.25,honey],[17,17.59,-6,4.75,.55,pink],[-31,13,-6,3.42,.81,mint],[31,16.2,-3,4.08,.13,0xff9547]]){
+ for(let j=0;j<128;j++){
+ let a=j*2.39996,f=j/128,dy=2*f-1,q=sqrt(1-dy*dy),speed=r*(.65+.35*rand()),dx=cos(a)*q*speed,dz=sin(a)*q*speed
+ for(let k=0;k<3;k++)animate(()=>O(0,0,0,k?.133:.225,j%5?c:cream,k?1.78:2.74),t=>{
+ let u=(t*2/tau+1-delay)%1,v=min(1,max(0,(u-.091-k*.016)/.46)),p=1-(1-v)**2.8
+ return [x+dx*p,y+dy*speed*p-3.45*v*v,z+dz*p,0,.0001+sin(PI*v)**.41*(1.43-.69*v)*(1+.24*sin(t*31+j))]})}
+ for(let k=0;k<17;k++)animate(()=>O(0,0,0,.119,honey,2.24),t=>{
+ let u=((t*2/tau+1-delay)%1)*10.6
+ return [x,y*u-k*.29,z,0,u<1&&u>0?1-k*.052:.0001]})}
+// Red-sailed junk, moored outside the ferry route
+animate(()=>{
+for(let i=-13;i<=13;i++){
+ let u=i/13;B(u*2.66,.31+.5*u**4,0,.221,.53,1.31-.97*u*u,0x7d301a,.46)
+ B(u*2.66,.59+.5*u**4,0,.221,.086,1.34-.97*u*u,gold,1.16)
+ if(i%3===0)O(u*2.65,.53+.54*u**4,.65-.48*u*u,.103,red,1.64)}
+for(let j=-1;j<=1;j++){
+ let x=j*1.39,h=j==0?3.5:j<0?1.92:2.38
+ Y(x,.65+h*.5,0,.064,h+.42,peach,.72)
+ for(let k=0;k<10;k++){
+ let v=k/10,w=(1.24-.33*v)*(1-.43*v**6),y=.87+h*v,u=x-.19*v+.16*sin(PI*v)
+ B(u,y,.08,w,h*.108,.112,k%2?0xe21d1b:0xfb4e20,.84,0,.12)
+ B(u,y,.155,w+.07,.031,.048,0x690b1b,.59,0,.12)}
+ B(x+.19,h+.83,0,.42,.181,.06,red,1.17)}
+},t=>[-19.64+3.9*sin(t),.16+.066*sin(t*6),15.56+.59*cos(t),-.24+.11*cos(t),.91])
+// Jewel-like lamplit quays
+for(let side of [-1,1]){
+ for(let i=0;i<72;i++){
+ let a=PI*i/72;if(side<0&&i>=49)continue;let x=18.5*side+16*cos(a),z=-2+10.24*sin(a)
+ let p=[x,.679,z],q=[18.5*side+16*cos(a+PI/72),.679,-2+10.24*sin(a+PI/72)]
+ line(p,q,.077,side<0?gold:mint,1.24)
+ if(i%3==0){Y(x,1.11,z,.065,1.03,0x898185,.25);lamp(x,1.66,z,peach,.173)}
+ }
+}
+for(let [x,z] of [[-9,4],[-10,3],[-9,2],[-4,1],[-11,4.7],[12,4.66],[17.24,5.44],[28.67,4.43],[30.55,3.43],[7,1],[-28.96,3.87]]){
+ palm(x,.58,z,1.81);glow(x,.58,z,teal,2.51,.71)
+ for(let i=0;i<6;i++){let a=i*tau/6;B(x+.48*cos(a),.79,z+.48*sin(a),.53,.48,.53,pick([leaf,0x19624a,0x449455]),.31)}}
+for(let i=0;i<54;i++){
+ let x=-20.3+.183*i,z=4.12
+ if(i%9==0)Y(x,2.41,z,.049,3.84,night,.63)
+ let y=3.77+.43*cos(i*tau/9)
+ if(i<53)line([x,y,z],[x+.183,3.77+.43*cos((i+1)*tau/9),z],.028,peach,.75)
+ if(i%2==0){O(x,y-.17,z,.225,red,1.86);Y(x,y-.32,z,.045,.137,honey,1.22)}}
+// Fine golden ribs, jewel windows
+for(let i=0;i<32;i++){
+ let a=tau*i/32
+ for(let j=0;j<6;j++){
+ let b=(j-2.5)*.226,u=lx+4.58*cos(a)*cos(b),v=3.25+3.1*sin(b),w=lz+3.77*sin(a)*cos(b)
+ if((i+j)%2==0)B(u,v,w,.28,.242,.21,0xffeacc,1.25,a,.72)}}
+for(let i=0;i<15;i++){
+ let x=-29.52+i*1.24,z=-.6+sin(i*.76)
+ if(x>-27.4&&x<-20.02)continue
+ for(let j=0;j<4;j++)B(x+.48*sin(j*2),1+.73*rand(),z+.43*cos(j*2),1.1,1.27,1.04,leaf,.34)}
+for(let s of [-1,1])for(let i=0;i<13;i++){
+ let z=-1.36+i*.51
+ Y(tx+s*1.25,1.01,z,.066,.79,stone,.34);lamp(tx+s*1.25,1.48,z,ice,.109)}
+// Portico mosaics and square
+for(let i=0;i<31;i++)for(let k=0;k<6;k++){
+ let x=12.63+i*.48,z=4.46+k*.37
+ if(x>18&&x<22||x>25&&k>2)continue
+ B(x,.61,z,.46,.059,.35,(i+k)%2?0xc19960:0x724048,.39)}
+for(let i=0;i<56;i++){
+ let z=4.26+rand()*1.64
+ animate(()=>person(pick([amber,mint,ice,cream,pink])),t=>[12.61+(i*.7365+t*5.12/tau)%5.12,.64+.04*cos(i+12*t),z])}
+for(let i=0;i<28;i++){
+ let a=tau*i/28
+ B(bx+.87*cos(a),9.95,bz+.87*sin(a),.098,.13,.098,honey,1.11)}
+for(let k of [-1,1]){
+ B(fx+2.79*k,14.81,fz,1.28,2.71,2.74,0x9b4436,.56)
+ for(let j=0;j<4;j++)B(fx+2.78*k,15.44+j*.34,fz,1.47-j*.24,.141,2.78-j*.28,gold,1.36)}
+
+// Peninsula: compact residential slopes and a working waterfront
+seed=81284
+const plaster=[0xd49875,0xb59077,0xd7aa72,0xcf8067,0x88a695,0x80a0a8,0xd8bf96,0xc5b5a0,0xc37656,0xc3ad79]
+const shade=[0x157e6d,0xad292d,0xcd5b26,0x2c5987,0x198f91]
+let tenements=0,signs=[]
+function local(x,y,z,a,draw){
+ const counts=buckets.map(v=>v.length),k=pools.length,c=cos(a),s=sin(a)
+ draw()
+ for(let j=0;j<buckets.length;j++)for(let i=counts[j];i<buckets[j].length;i++){
+ let o=buckets[j][i],u=o.x,v=o.z;o.x=x+u*c+v*s;o.z=z-u*s+v*c;o.y+=y;o.ry+=a}
+ for(let i=k;i<pools.length;i++){let p=pools[i],u=p[0],v=p[2];p[0]=x+u*c+v*s;p[2]=z-u*s+v*c;p[1]+=y}
+}
+function oldBlock(x,y,z,w,d,n,a=0,detail=false){
+ tenements++;let signNo=tenements
+ local(x,y,z,a,()=>{
+ let front=d/2,h=n*.73+.97,wall=pick(plaster),accent=pick(shade),trim=pick([0x916558,0xd3b385,0xaeab8d]),rust=0x863925,roofChoice=rand(),L=detail?.45:.29
+ B(0,h/2,0,w,h,d,wall,L)
+ for(let s of [-1,1])B(s*w*.472,h/2,front+.02,.057,h,.052,trim,.25)
+ B(0,.42,front+.022,w*.84,.84,.088,0x201d30,.16)
+ for(let k=-2;k<=2;k++)B(k*w*.148,.41,front+.076,w*.112,.61,.042,k%2?0x3e484e:pick([gold,honey,0xff7930]),k%2?.12:.63)
+ B(0,.92,front+.21,w+.12,.094,.55,accent,.69,0,0,.22)
+ if(detail){
+ for(let k=0;k<7;k++)B((k-3)*w*.14,.87,front+.463,w*.137,.148,.033,k%2?cream:accent,.62)
+ lamp(-w*.33,.71,front+.27,amber,.112)
+ for(let k=0;k<3;k++)B(-w*.31+.19*k,.134,front+.176,.172,.26,.225,0x875438,.41)}
+ let count=w>1.94?3:2
+ for(let j=0;j<n;j++){
+ let y=1.35+j*.73,bal=(j%3!=2||detail)&&rand()<.68
+ let aw=rand()<.25
+ for(let i=0;i<count;i++){
+ let u=((i+.5)/count-.5)*w*.89,lit=rand()<.36,c=lit?pick([0xffb246,0xff942a,0xffeca9,0xffbe71,0xbadecc]):0x213343
+ B(u,y,front+.041,w/count*.67,.437,.057,0x33323a,.14)
+ B(u,y,front+.082,w/count*.53,.358,.039,c,lit?.7+rand()*.52:.22)
+ if(detail||rand()<.33)B(u,y,front+.112,.034,.389,.028,0x3b3535,.18)
+ if(rand()<.29){
+ B(u+.13,y-.187,front+.16,.246,.171,.166,0xb7b6a0,.31)
+ if(detail)B(u+.162,y-.187,front+.25,.113,.106,.019,0x444851,.29)}
+ }
+ if(bal){
+ B(0,y-.286,front+.162,w*.94,.076,.36,trim,.41)
+ B(0,y+.007,front+.331,w*.941,.043,.04,0x4c5b5b,.27)
+ for(let k=0;k<6;k++)B(w*(k-2.5)*.182,y-.134,front+.331,.022,.285,.021,0x32383a,.17)
+ if(rand()<.47)for(let k=0;k<3;k++)B((k-1)*w*.19,y-.118,front+.367,w*(.09+.063*rand()),.18+rand()*.194,.044,pick([cream,0x2273a8,0xcf3f49,0xf5ae27,0x36ae87]),.52,0,(rand()-.5)*.18)}
+ if(aw)B(0,y+.272,front+.14,w*.98,.058,.324,accent,.44,0,0,.27)
+ for(let s of [-1,1])for(let k=0;k<2;k++)B(s*(w/2+.01),y,(k-.5)*d*.48,.044,.33,.31,rand()<.3?peach:0x233948,.53)
+ }
+ B(0,h+.044,0,w+.123,.12,d+.09,trim,.4)
+ if(roofChoice<.31&&n<6){
+ for(let s of [-1,1])B(0,h+.26,s*d*.263,w+.15,.123,d*.61,pick([rust,0xc45124,0xa9391c]),.61,0,0,s*.35)
+ B(0,h+.455,0,w+.2,.126,.12,0xe57639,.59)
+ }else{
+ for(let s of [-1,1])B(0,h+.155,s*(d*.5-.045),w,.192,.075,wall,.37)
+ B(-.21*w,h+.314,-.16*d,w*.431,.49,d*.52,pick([0x766968,0x467874,0x834d42]),.33)
+ B(-.21*w,h+.59,-.16*d,w*.51,.079,d*.6,accent,.54)
+ if(rand()<.82){
+ let r=.285+rand()*.18;Y(w*.22,h+.414,.126,r,.603,0x989380,.32)
+ for(let k=0;k<3;k++)Y(w*.22,h+.19+k*.243,.126,r+.035,.045,cream,.53)}
+ if(rand()<.68){let u=w*.31;Y(u,h+.643,-d*.31,.028,1.19,stone,.54)
+ for(let k=0;k<3;k++)B(u,h+1.14-k*.148,-d*.31,.61-k*.104,.031,.035,stone,.47)}}
+ if(detail&&rand()<.88){
+ let u=(x>-26.86&&x<-26.01?-.445:.39)*w,c=pick([0xff472a,0x17d8b2,0xf96384,0xff9d11])
+ B(u,1.688,front+.58,.291,1.37,.188,c,1.12)
+ signs.push({x:x+u*cos(a)+(front+.696)*sin(a),y:y+1.688,z:z-u*sin(a)+(front+.696)*cos(a),a,c,label:['茶餐廳','餅家','海味','麵家','藥房','咖啡室','冰室','粥粉麵','花店','雜貨'][signNo%10]})
+ glow(u,1.4,front+.68,c,1.67,.68)}
+ })
+}
+// contour terraces, rear to front
+function terrace(x,z,w,d,y){
+ B(x,(y-.14)/2,z,w,y+.14,d,0x675651,.26)
+ B(x,y-.048,z,w+.05,.106,d+.06,0xb59c7d,.27)}
+for(let row=0;row<3;row++){
+ let z=-13.24+row*2.35
+ for(let i=0;i<12;i++){
+ let x=-29.62+i*2.095+(row%2)*.39
+ if(row>0&&x<-26||row===2&&x>-18&&x<-11)continue
+ let y=1+1.09*(2-row)+.81*sin(i*.45)+rand()*.64,h=2+floor(rand()*6)
+ if(i===3&&row===0)h=8
+ if(i===6&&row===0)h=3
+ if(i===11)h=min(h,4)
+ let offset=rand()*.43
+ terrace(x,z+offset,2.25,2.86,y)
+ oldBlock(x,y,z+offset,1.68+rand()*.28,1.679,h,(rand()-.5)*.224)}
+}
+for(let i=0;i<4;i++){
+ let x=-24.5+i*1.61,y=2.16+rand()*1.17
+ terrace(x,-5.86,1.87,4.16,y)
+ oldBlock(x,y,-6.11,1.46,1.49,3+floor(rand()*4),-.132)
+ oldBlock(x,y,-4.09,1.51,1.45,2+floor(rand()*4),.079)}
+for(let i=0;i<3;i++)for(let j=0;j<2;j++)oldBlock(-9.62+i*1.958,.6,-5.96+j*2.25,1.71,1.67,2+floor(rand()*6),-.11)
+for(let i=0;i<3;i++)oldBlock(-9.51+i*1.65,.59,-1.871,1.46,1.58,2+i,.06,true)
+// Western neighbourhood descends the hill to the inner harbour
+for(let i=0;i<4;i++){
+ let z=-8.34+i*2.15,y=3.56-.61*i
+ terrace(-32.54,z,4.83,2.55,y)
+ for(let j=0;j<2;j++)oldBlock(-33.53+j*2.17,y,z,1.96,1.65,2+floor(rand()*6),-.21+i*.047,true)}
+for(let i=0;i<7;i++){
+ let x=-35.16+1.473*i,y=.71+(.62-.09*i)
+ terrace(x,4.68,1.61,6.4,y)
+ oldBlock(x,y,3.41+.22*cos(i),1.34,1.76,[3,5,2,4,1,3,1][i],-.09+.028*i,true)}
+for(let i=0;i<5;i++){
+ let x=-35.13+i*1.73,y=.725
+ terrace(x,8.24,1.81,2.96+.36*cos(i*2),y)
+ oldBlock(x,y,7.39+.21*sin(i*2),1.59,1.62,[1,2,1,3,1][i],-.061,true)}
+for(let i=0;i<2;i++)oldBlock(-35.58,.63+i*.55,.53-i*2.03,1.76,1.71,4+i,.03,true)
+terrace(-35.51,-.54,2.23,4.36,.62)
+for(let i=0;i<20;i++){let x=-35.7+i*.498
+ B(x,1.286-i*.026,5.64,.505,.22,2.04,0x9e917f,.34)
+ if(i%3==0){lamp(x,1.87-i*.026,4.84,gold,.129);Y(x,1.53-i*.026,4.84,.042,.84,night,.41)}}
+for(let x of [-34.7,-31.2,-27.92]){
+ for(let i=0;i<(x<-33?21:x<-30?16:12);i++)B(x,.49,9.37+i*.166,1.36,.13,.154,0x986236,.46)
+ for(let s of [-1,1])for(let j=0;j<3;j++){Y(x+s*.623,.4,10+j, .147,.94,0x4f3c33,.31);if(j===2)lamp(x+s*.623,.94,12,amber,.113)}}
+for(let i=0;i<5;i++){
+ let x=[-35.89,-33.24,-32.49,-29.62,-26.66][i]
+ animate(()=>{B(0,.137,0,.769,.239,1.918,[0x86512c,0x186580,0xa84c32,0x182848,0x265d66][i],.46);B(0,.285,0,.796,.104,1.94,cream,.72);B(0,.515,.244,.716,.398,.858,0x305b56,.53);B(0,.776,.239,.84,.097,1.063,[red,teal,0xffb642,red,0x167499][i],.57);if(i%2==0){Y(.18,1.09,.12,.034,.78,stone,.76);B(.29,1.32,.12,.23,.146,.033,red,.91)};O(0,.53,.699,.14,gold,1.37)},t=>[x,.008+.056*sin(t*4+i),11.42+.5*sin(i*3.7)+.14*cos(t*3+i),.13*sin(t+i)+.13*cos(i*3),[.85,.68,.75,.95,.74][i]])}
+for(let i=0;i<32;i++){
+ let x=-35.86+i*.288,y=3.21+.42*cos(i*tau/10)
+ if(i%10===0)Y(x,2.2,9.11,.07,2.98,night,.39)
+ line([x,y,9.11],[x+.288,3.21+.42*cos((i+1)*tau/10),9.11],.027,0x514252,.33)
+ if(i%2===0){O(x,y-.168,9.11,.242,red,1.82);Y(x,y-.301,9.11,.073,.094,gold,1.4)}}
+console.info('old town buildings',tenements)
+// Hand-set vertical shop signs
+for(let {x,y,z,a,c,label} of signs){
+ let cv=document.createElement('canvas');cv.width=128;cv.height=512;let g=cv.getContext('2d')
+ g.fillStyle='#251323';g.fillRect(0,0,128,512)
+ g.strokeStyle='#'+c.toString(16).padStart(6,'0');g.lineWidth=10;g.strokeRect(4,4,120,504)
+ g.fillStyle='#fff1c7';g.textAlign='center';g.textBaseline='middle';g.font='bold 100px "Microsoft YaHei",sans-serif'
+ for(let j=0;j<label.length;j++)g.fillText(label[j],64,260+(j-(label.length-1)*.5)*132)
+ let tex=new T.CanvasTexture(cv)
+ let panel=new T.Mesh(new T.PlaneGeometry(.32,1.31),new T.MeshBasicMaterial({map:tex,color:0xb8afa1}))
+ panel.position.set(x,y,z);panel.rotation.y=a;S.add(panel)
+}
+// Cargo, fish market, street stairs and laundry
+for(let i=0;i<13;i++){
+ let x=-35.56+.68*i
+ for(let k=0;k<=(i%2);k++){
+ let y=.86+.184*k,c=pick([0xb65823,0x1c8c88,0xb38a54,0x285980])
+ B(x,y,9.23,.361,.184,.277,c,.47)
+ B(x,y+.04,9.23,.372,.026,.298,cream,.54)}
+ if(i%4===0){Y(x,1.34,8.83,.045,1.24,stone,.34);lamp(x,2,8.83,honey,.141);glow(x,1,8.79,amber,1.71,1.04)}}
+for(let i=0;i<19;i++){
+ let x=-35.51+i*.411
+ B(x,.5,9.49+.14*cos(i*.54),.411,.53,.5,stone,.28)
+ if(i%3===0)B(x,.81,9.57,.121,.24,.13,ink,.26)}
+// A narrow quay bends around the foot of the stairs
+for(let j=0;j<12;j++){
+ let x=-27.61+.293*j
+ B(x,.337,8.29-j*.081,.308,.641,1.82,0x98735a,.35)
+ B(x,.69,8.99-j*.081,.305,.105,.106,peach,.69)
+ if(j%4==0)lamp(x,.886,8.99-j*.081,amber,.151)}
+for(let i=0;i<29;i++){
+ let color=pick([cream,teal,ruby,gold,ice]),z=8.71+rand()*.33
+ animate(()=>person(color),t=>[-35.79+(i*.673+8.42*t/tau)%8.42,.762+.035*sin(11*t+i),z,1.52,.98])}
+for(let i=0;i<6;i++){
+ let u=-35.39+i*1.74
+ if(i%2==0){
+ B(u,1.39,6.22,.673,.678,.29,0x584532,.28);Y(u,1.77,6.23,.048,1.47,stone,.36)
+ part(3,u,2.54,6.23,.94,.41,.93,i%4?amber:red,.48);lamp(u,1.91,6.08,peach,.156)}
+}
+for(let i=0;i<4;i++){
+ let x=-35.27+i*2.16
+ let p0=[x,3.64,4.42],p1=[x+.533,3.1,5.62],p2=[x+1.103,3.38,6.6]
+ line(p0,p1,.025,ink,.38);line(p1,p2,.025,ink,.38)
+ for(let k=0;k<6;k++){
+ let f=(k+1)/7,xx=x+f*1.1,z=4.42+f*2.17,y=3.64-.26*f-.41*sin(PI*f)
+ animate(()=>B(0,0,0,.063,.33,.224,pick([cream,ice,0xb93f32,0xdda051]),.52),t=>[xx+.061*sin(3*t+k),y-.148,z,.19*sin(t*3+i)])}}
+for(let j=0;j<8;j++){let x=-26.48+j*.441;B(x,.67,6.8,.343,.172,.171,ink,.37)
+ for(let k of [-1,1])O(x,.74,6.8+k*.172,.159,ink,.52)
+ B(x,.947,6.91,.162,.283,.142,pick([cream,red,0x257b89]),.58,0,0,.291)}
+// Small hillside trees and pools of amber stair light
+function banyan(x,y,z,h){
+ Y(x,y+.36*h,z,.136,.74*h,0x74422b,.24)
+ for(let j=0;j<8;j++)B(x+.22*h*cos(j*2.4),y+h*(.7+.27*rand()),z+.23*h*sin(j*2.4),h*.416,h*.34,h*.413,pick([0x396642,0x2d725e,0x518452]),.28)
+ lamp(x,y+.23,z+.34,amber,.15);glow(x,y+.73,z+.34,honey,1.66,.74)}
+for(let [x,y,z,h] of [[-28.6,1.42,-.81,2.33],[-26.2,2.8,-2.42,1.46],[-22.07,2.84,-2.72,1.87],[-19.5,.62,.93,2.19],[-10.2,.62,.42,1.8],[-6.1,.61,-.64,1.28],[-29.64,1.47,2,1.86],[-27.52,.66,3.36,1.14],[-19.44,.64,4.22,1.1]])banyan(x,y,z,h)
+for(let i=0;i<6;i++){let x=-33.56+i*1.73
+ glow(x,2.51,4.82,amber,3.6,.94);glow(x,1.49,8.48,amber,2.96,.73)}
+for(let i=0;i<17;i++)glow(-31+1.43*i,4+sin(i),-5.03,gold,3.14,.88)
+for(let k=0;k<3;k++){
+ let x=-8.85+k*1.41
+ local(x,.6,.19,-.12,()=>{B(0,.74,0,1.26,1.5,1.38,pick(plaster),.45)
+ B(0,.48,.72,.88,.73,.1,0x332314,.18)
+ B(0,.94,.74,1.33,.152,.61,pick(shade),.71,0,0,.214)
+ for(let i=-1;i<2;i++)lamp(i*.35,.788,.978,red,.12)
+ for(let s of [-1,1])B(0,1.67,s*.374,1.38,.113,.84,0xd54b27,.57,0,0,s*.4)})}
+// Derelict pier posts
+for(let i=0;i<7;i++)Y(-36.46,.296,8.16+i*.46,.196,.91-.34*rand(),0x885031,.37)
+
+// granite retaining wall, ochre street lights and waterside steps
+for(let i=0;i<29;i++){
+ let z=-12.9+i*.749,x=-36.53+max(0,-z-3)*.294+max(0,z-2)*.06,y=.82+max(0,-z-1)*.161
+ B(x+.89,y*.5-.05,z,2.51,y,.806,0x6c5748,.38)
+ B(x+.89,y-.05,z,2.57,.093,.811,sand,.53)
+ for(let j=0;j<floor(y*3);j++)B(x-.39,j*.32+.113,z,.079,.282,.73,j%2?0x634b45:0x71594e,.41)
+ if(i%3===0){
+ Y(x-.23,y+.426,z,.056,.91,0x372638,.64)
+ O(x-.23,y+.914,z,.185,honey,1.73)
+ glow(x-.23,y+.91,z,amber,2.78,.85)}
+}
+for(let i=0;i<12;i++){
+ let x=-34.79+i*.613
+ glow(x,.54,9.73,gold,1.34,.83)
+ B(x,.423,9.86,.33,.23,.219,0x664633,.34)}
+for(let i=0;i<5;i++){
+ let z=-10.93+i*1.81; banyan(-36.21+max(0,-z-3)*.294,.78+max(0,-z-1)*.161,z,1.25)}
+for(let i=0;i<39;i++){
+ let x=-30.9+rand()*20,z=-10.5+rand()*6
+ glow(x,4+rand()*3.38,z,0xff9333,3.42,.75)}
+
+// Street-level detail, kept clear of the travelling camera.
+function shopBoard(x,y,z,a,w,h,name,bg,fg){
+ const cv=document.createElement('canvas');cv.width=640;cv.height=144
+ let ctx=cv.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,640,144)
+ ctx.strokeStyle=fg;ctx.lineWidth=3;ctx.strokeRect(7,7,626,130)
+ ctx.font='bold 86px "Microsoft YaHei",sans-serif';ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,320,76,587)
+ let o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),color:0xd5c5ae}))
+ o.position.set(x,y,z);o.rotation.y=a;S.add(o)}
+for(let i=0;i<5;i++){
+ let x=-35.13+i*1.73,z=7.39+.21*sin(i*2)-.84,h=1.42-i*.081
+ B(x,h+.3,z,1.42,1.25,.13,0x534b42,.34,-.061)
+ for(let k=-3;k<=3;k++)B(x+k*.181,h+.131,z-.091,.149,.72,.076,k%3?0x516968:peach,k%3?.37:.95)
+ B(x,h+.57,z-.068,1.5,.077,.44,0x5a3025,.55)
+ shopBoard(x,h+.782,z-.13,PI-.061,1.46,.31,['永安辦館','生記粥麵','福興茶檔','南街餅家','海味雜貨'][i],'#4f2318','#ffe6ac')
+ for(let j=0;j<5;j++)B(x-.57+j*.286,h-.22,z-.165,.26,.19,.21,j%2?0x855534:0x5b3625,.37)
+}
+for(let i=0;i<7;i++){
+ let x=-35.16+1.473*i,y=2.479-.09*i,z=4.49+.22*cos(i)
+ shopBoard(x,y,z,-.09+.028*i,1.22,.26,['明記車房','祥和藥房','街坊麵館','永隆餅家','成記冰室','榮華茶樓','海灣小食'][i],i%2?'#6d2716':'#153a38','#ffdfa1')
+ B(x,y+.174,z,.106,.091,.44,0x364340,.21)
+ if(i%2)glow(x,y-.27,z+.18,amber,1.48,.54)}
+for(let i=0;i<64;i++){
+ let x=-35.83+i*.156,y=1.403-floor((x+35.95)/.498)*.026
+ for(let s of [-1,1])B(x,y+.003,5.523+s*.55,.144,.022,.142,0x53525a,.24)
+ if(i%2===0)B(x,y,5.51,.021,.018,1.06,0x686461,.21)}
+for(let i=0;i<4;i++){
+ let x=-34.88+i*2.31,y=2.68-i*.119
+ line([x,y+.42,4.32],[x,y+.1,5.25],.019,ink,.21)
+ line([x,y+.1,5.25],[x,y+.45,6.88],.019,ink,.21)
+ O(x,y,5.25,.209,amber,1.24);Y(x,y+.11,5.25,.312,.05,0x2d373a,.21)
+ glow(x,y-.48,5.28,amber,1.91,.41)}
+// Road marking tape, pavement kerbs and handrails
+for(let i=0;i<216;i++){
+ let u=i/216,v=(i+1)/216
+ for(let s of [-1,1]){
+ let a=road(u,.727*s),b=road(v,.727*s)
+ for(let h of [.286,.49]){
+ let p=a.slice(),q=b.slice();p[1]+=h;q[1]+=h
+ line(p,q,h>.3?.028:.049,h>.3?0xbdaf91:stone,.4)}
+ if(i%2===0)Y(a[0],a[1]+.382,a[2],.034,.214,stone,.42)}
+ if(i%4<2){let a=road(u),b=road(v);a[1]+=.285;b[1]+=.285;line(a,b,.029,honey,.83)}}
+
+// Down the lane: door jambs, dim sum steamers, shutters and street lamps
+for(let i=0;i<5;i++){
+ let x=-35.13+i*1.73,z=6.423+.21*sin(i*2),y=1.38-i*.082
+ for(let j=0;j<9;j++)B(x+.41,y+j*.078,z,.409,.026,.07,0x7f765b,.37)
+ for(let s of [-1,1])B(x+s*.684,y+.369,z,.046,.91,.046,0xa06542,.34)
+ B(x,y+.084,z-.03,1.24,.07,.213,0xd5a468,.49)
+ for(let j=0;j<4;j++)Y(x-.29,y+.149+j*.064,z-.08,.196,.061,0xd5a16b,.53)
+ for(let j=0;j<3;j++)O(x+.29+j*.093,y+.178,z-.054,.094,amber,.63)
+ if(i%2===1){
+ for(let k=0;k<10;k++)animate(()=>O(0,0,0,.041,0xd0d0cc,.36),t=>{
+ let v=(k*.197+t*5/tau)%1;return [x-.28+.055*sin(3*t+k),y+.4+.31*v,z-.13,0,sin(PI*v)*.78]})}
+}
+for(let i=0;i<7;i++){
+ let x=-35.16+1.473*i,y=1.381-.085*i,z=4.49+.22*cos(i)
+ B(x,y+.077,z+.001,1.24,.077,.288,0x8d7056,.49)
+ for(let k of [-1,1]){
+ B(x+k*.544,y+.49,z+.071,.062,.946,.053,0x894025,.42)
+ for(let j=0;j<5;j++)B(x+k*.39,y+.2+j*.126,z+.052,.152,.038,.108,0xa65f4a,.45)}
+ if(i%2==0){
+ Y(x+.341,y+.36,z+.223,.245,.34,0xab5536,.51)
+ for(let j=0;j<6;j++)B(x+.344+.123*cos(j),y+.614+.035*sin(j),z+.224+.101*sin(j),.111,.262,.094,0x6aaf64,.49,0,cos(j)*.51)}
+ else{
+ B(x,y+.44,z+.256,.397,.094,.26,0x8e5132,.49)
+ for(let k of [-1,1])B(x+.16*k,y+.195,z+.267,.06,.39,.077,0x674130,.42)
+ Y(x,y+.581,z+.24,.134,.18,cream,.57)}}
+for(let j=0;j<14;j++){
+ let x=-33.91+.644*j,z=5.84+.09*sin(j*2),h=2.87+.21*cos(j*1.1)
+ if(j<13)line([x,h,z],[x+.644,2.87+.21*cos((j+1)*1.1),5.84+.09*sin((j+1)*2)],.014,ink,.26)
+ if(j%2===0){O(x,h-.141,z,.236,red,1.31);Y(x,h-.278,z,.048,.137,gold,.92);Y(x,h-.03,z,.131,.042,amber,1.01)}}
+
+// Dressed lane and illuminated arcade windows
+for(let i=0;i<60;i++){
+ let x=-35.82+i*.156,y=1.399-floor((x+35.95)/.498)*.026
+ for(let k=0;k<4;k++)B(x,y+(i%2)*.001,5.14+k*.248,.148,.026,.239,pick([0xb19a80,0x9f8877,0xa3907b,0x928275]),.32)
+}
+for(let i=0;i<3;i++){
+ let x=-35.39+i*3.48
+ for(let j=0;j<5;j++){
+ let u=x-.257+j*.128
+ Y(u,1.741,6.22,.112,.055,0xe5b278,.54)
+ for(let k=0;k<3;k++)O(u+.02*k,1.821+.028*sin(j*4+k),6.22+.05*cos(k),.076,[amber,red,0xb8ba47][i],.82)}
+ B(x,1.462,6.063,.59,.241,.041,0xa94018,.44)
+ shopBoard(x,1.466,6.035,PI,.58,.184,['糖水','魚蛋','蛋撻'][i],'#9d3519','#ffe9bc')
+}
+for(let [x,z,n,h] of [[16.81,.69,11,3],[25.49,2.68,9,2]]){
+ for(let i=0;i<n;i++)for(let j=0;j<h;j++){
+ let u=x+.94*(i-(n-1)/2),y=.66+j*1.31
+ for(let k=-1;k<=1;k++)B(u+k*.17,y+.47,z+1.252,.139,.779,.021,(j+i)%4?honey:teal,.33+.43*rand())
+ B(u,y+.72,z+1.29,.574,.049,.028,night,.44)
+ B(u,y+.22,z+1.29,.574,.049,.028,night,.44)
+ }}
+
+// MACAU
+// BUILD
+moves.forEach(m=>m(0))
+let changes=[]
+for(let [k,all] of buckets.entries())for(let dynamic of [true,false]){
+let V=all.filter(o=>!!o.dynamic==dynamic),n=V.length;if(!n)continue
+let geom=geos[k].clone(),mesh=new T.InstancedMesh(geom,mat,n),wash=new Float32Array(3*n),shine=new Float32Array(n)
+let col=new T.Color()
+for(let i=0;i<n;i++){
+let o=V[i],a=rgb(o.c);mesh.setColorAt(i,col.setRGB(...a));shine[i]=o.l
+if(!dynamic&&o.l<.75)for(let [x,y,z,c,r,f] of pools){
+let d=(x-o.x)**2+(y-o.y)**2+(z-o.z)**2;if(d>=r*r)continue
+let v=f*(1-sqrt(d)/r)**2*.29,b=rgb(c)
+for(let j=0;j<3;j++)wash[i*3+j]+=b[j]*v}
+}
+geom.setAttribute('wash',new T.InstancedBufferAttribute(wash,3));geom.setAttribute('shine',new T.InstancedBufferAttribute(shine,1))
+function update(){for(let i=0;i<n;i++){let o=V[i];obj.position.set(o.x,o.y,o.z);obj.scale.set(o.w,o.h,o.d);obj.rotation.set(o.rx,o.ry,o.rz,'YXZ');obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix)}mesh.instanceMatrix.needsUpdate=true}
+update();if(dynamic)changes.push(update);mesh.frustumCulled=false;S.add(mesh)}
+function rt(w,h){return new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType})}
+let reflection=rt(W/2,H/2),main=rt(W,H),blur1=rt(W/4,H/4),blur2=rt(W/4,H/4)
+const water=new T.Mesh(new T.PlaneGeometry(260,260),new T.ShaderMaterial({
+uniforms:{map:{value:reflection.texture},t:time,res:{value:new T.Vector2(W,H)},autoSky:{value:1}},
+vertexShader:`varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+fragmentShader:`varying vec3 p;uniform sampler2D map;uniform vec2 res;uniform float autoSky;uniform float t;
+void main(){float sea=1.-smoothstep(21.,39.,length(p.xz*vec2(.41,1.))+min(0.,-p.z));sea=mix(1.-smoothstep(38.,96.,length(p.xz)),1.-smoothstep(.557,.69,gl_FragCoord.y/res.y),autoSky);if(sea<.001)discard;
+vec2 uv=gl_FragCoord.xy/res;float s=sin(p.z*14.+t*5.+sin(p.x*3.+t)*2.)+.6*cos(p.z*16.+p.x*1.5-t*3.)+.27*sin(29.*p.z+t*8.);
+float farSea=1.-smoothstep(17.,60.,length(p.xz-cameraPosition.xz));s*=mix(.37,1.,farSea);
+vec3 c=texture2D(map,uv+vec2(.0014,.009)*s).rgb;
+float moonLane=autoSky*exp(-36.*abs(uv.x-.105+.008*s))*smoothstep(.16,1.4,s);
+c+=vec3(.32,.42,.49)*moonLane;
+c+=vec3(.18,.097,.25)*smoothstep(.405,.685,uv.y);
+gl_FragColor=vec4((vec3(.035,.208,.32)+vec3(.01,.034,.055)*sin(uv.x*10.+uv.y*5.)+c*vec3(.76,.715,.89)*(.85+.13*s)+vec3(.068,.183,.269)*smoothstep(1.34,1.83,s))*sea,sea);}`}))
+water.rotation.x=-PI/2;S.add(water)
+// Translucent moonlit mist and lantern halos
+let air=new T.Scene(),sprites=[]
+function puff(x,y,z,w,h,c,a,drift=0){sprites.push(x,y,z,w,h,...rgb(c),a,drift)}
+for(let [x,y,z,c,r] of pools)if(r<2.1)puff(x,y,z,r*1.56,r*1.56,c,x<-8?.069:.136)
+for(let [x,y,z,w,h,c,a] of [[-14,10,1,14,19,gold,.16],[-23,4,2,13,8,peach,.11],[9,8,2,9,13,pink,.1],[24,8,1,14,15,gold,.14],[31,7,1,8,12,ice,.13],[0,2,14,19,4,teal,.09]])puff(x,y,z,w,h,c,a)
+const fogGeo=new T.InstancedBufferGeometry().copy(new T.PlaneGeometry()),arr=new T.InstancedInterleavedBuffer(new Float32Array(sprites),10)
+fogGeo.instanceCount=sprites.length/10
+for(let [key,n,offset] of [['centerP',3,0],['sizeP',2,3],['tint',4,5],['drift',1,9]])fogGeo.setAttribute(key,new T.InterleavedBufferAttribute(arr,n,offset))
+let mist=new T.Mesh(fogGeo,new T.ShaderMaterial({uniforms:{t:time},transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`attribute vec3 centerP;attribute vec2 sizeP;attribute vec4 tint;attribute float drift;uniform float t;varying vec2 st;varying vec4 rgba;void main(){vec4 p=viewMatrix*vec4(centerP,1.);p.xy+=position.xy*sizeP+drift*vec2(sin(t+centerP.x),.18*cos(2.*t+centerP.z));rgba=tint;st=position.xy;gl_Position=projectionMatrix*p;}`,fragmentShader:`varying vec2 st;varying vec4 rgba;void main(){gl_FragColor=vec4(rgba.rgb,rgba.a*pow(max(0.,1.-dot(st,st)*4.),3.));}`}))
+mist.frustumCulled=false;air.add(mist)
+let screen=new T.Scene(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),cam=new T.Camera();screen.add(quad);quad.frustumCulled=false
+main.depthTexture=new T.DepthTexture(W,H)
+const depthMat=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide})
+function pass(fragmentShader,uniforms){return new T.ShaderMaterial({uniforms,vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:'varying vec2 v;uniform float t;'+fragmentShader})}
+let blur=pass(`uniform sampler2D src;uniform vec2 dir;uniform float thresh;
+void main(){vec3 c=vec3(0.);for(int i=-6;i<=6;i++){float j=float(i);vec3 a=texture2D(src,v+dir*j).rgb;c+=max(vec3(0.),a-thresh)*exp(-j*j*.072);}gl_FragColor=vec4(c*.153,1.);}`,{src:{value:null},dir:{value:new T.Vector2()},thresh:{value:0}})
+let final=pass(`uniform sampler2D src,bloom,depth;uniform vec3 eye;uniform float grade;
+float ambient(){
+float z=texture2D(depth,v).r;float occ=0.;
+for(int i=0;i<12;i++){float a=float(i)*2.4;float r=(1.+float(i))*.00067;
+float dz=(z-texture2D(depth,v+r*vec2(cos(a)*.5,sin(a))).r)*220.;
+occ+=smoothstep(.055,.24,dz)*(1.-smoothstep(.47,1.91,dz));}
+return 1.-occ*.052;}
+float hash(vec2 f){vec3 p=fract(f.xyx*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+vec3 sky(vec2 p){
+ vec2 screenUV=p;
+ if(eye.z>0.){
+ vec2 a=(p-.5)*vec2(4.,2.)*eye.z;
+ float h=eye.y+atan(a.y/sqrt(1.+a.x*a.x));
+ p=vec2(.5+(-eye.x+atan(a.x))/3.14,.621+h*.71);
+ }
+vec3 a=mix(vec3(.063,.063,.23),vec3(.36,.105,.293),exp(-12.*pow(abs(p.y-.39),2.)));
+float b=noise(p*vec2(8,13)+vec2(.08*sin(t),0.))+.47*noise(p*vec2(21,37))+.26*noise(p*vec2(45,76));
+a+=vec3(.035,.075,.135)*b*b*(.24+.56*abs(sin(p.x*5.+p.y*2.)));
+vec2 f=p*vec2(157,78);float q=hash(floor(f));
+a+=vec3(.72,.84,1.)*smoothstep(.95,1.,q)*exp(-length(fract(f)-.5)*18.)*(1.4+.6*sin(t*2.+q*789.));
+float d=length((p-vec2(.105,.884))*vec2(2.,1.));if(eye.z>0.){float az=eye.x+1.06;vec2 mc=vec2(.5+tan(az)/(4.*eye.z),.5+tan(.29-eye.y)/(2.*eye.z));d=abs(az)>1.48?6.:length((screenUV-mc)*vec2(2.,1.));}a+=vec3(.68,.56,.34)*exp(-d*13.)+vec3(1.4,1.33,1.08)*(1.-smoothstep(.036,.037,d))*(.43+.12*noise(p*97.)+.12*noise(p*165.));
+float cloud=noise(p*vec2(5.,19.)+vec2(.1*cos(t),.1))*.55+noise(p*vec2(16.,48.))*.26+noise(p*vec2(28.,89.))*.13+noise(p*vec2(52.,121.))*.06;
+a+=vec3(.24,.11,.18)*exp(-9.*abs(p.y-.38))*(.4+1.2*cloud);
+a+=vec3(.145,.195,.36)*smoothstep(.38,.81,cloud)*(1.-smoothstep(.1,.56,p.y));
+a+=vec3(.111,.16,.28)*exp(-4.*abs(p.x-.65)-6.*abs(p.y-.72));
+float u=p.x+(eye.z>0.?0.:.038*cos(t));
+float strip=floor(u*171.);
+float arch=(eye.z>0.?.607:.668)+.036*noise(vec2(u*14.,6.))+.023*hash(vec2(strip,19.));
+float win=hash(vec2(strip*3.+floor(fract(u*171.)*3.),floor(p.y*358.)));
+float k=smoothstep(.56,.699,p.y);
+a+=vec3(.27,.10,.09)*exp(-23.*abs(p.y-(eye.z>0.?.619:.67)));
+if(p.y<arch&&eye.z==0.)a=mix(a,vec3(.126,.103,.258)+vec3(.36,.25,.17)*step(.899,win)*k,eye.z>0.?.42*smoothstep(.527,.653,p.y):.42);
+return a;}
+void main(){vec4 m=texture2D(src,v);vec3 c=m.rgb*ambient()+(1.-m.a)*sky(v)+texture2D(bloom,v).rgb*.84;
+c*=mix(vec3(1.),vec3(.806,.783,.835),grade);c*=1.-(.24+.4*grade)*dot(v-.5,v-.5);c=pow(max(c,vec3(0.)),vec3(2.2))*.81;
+c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+gl_FragColor=vec4(pow(c,vec3(.4545)),1.);}`,{grade:{value:0},eye:{value:new T.Vector3()},depth:{value:main.depthTexture},src:{value:main.texture},bloom:{value:blur2.texture},t:time})
+function draw(m,target){quad.material=m;R.setRenderTarget(target);R.render(screen,cam)}
+R.setClearColor(0,0)
+const orbitCam=C
+function renderFrame(sec,view){
+let C=view||orbitCam
+final.uniforms.grade.value=view===journey?1-T.MathUtils.smoothstep(sec,7.4,15):0;final.uniforms.eye.value.set(C.rotation.y,C.rotation.x,C.isPerspectiveCamera?Math.tan(C.fov*PI/360):0)
+let t=((sec%12)+12)%12*tau/12;time.value=t
+let ang=-.311*cos(t)-.025,el=.438+.036*sin(t)
+if(!view){C.position.set(95*sin(ang)*cos(el),6.78+95*sin(el),95*cos(ang)*cos(el));C.lookAt(0,6.78,0);C.zoom= .947+.019*(1-cos(t));C.updateProjectionMatrix()}
+for(let m of moves)m(t);for(let f of changes)f()
+water.material.uniforms.autoSky.value=C.isOrthographicCamera?1:0;water.visible=false;S.overrideMaterial=depthMat;R.setRenderTarget(mapRT);R.render(S,moon);S.overrideMaterial=null
+mirror.value=1;R.setRenderTarget(reflection);R.render(S,C)
+mirror.value=0;water.visible=true;R.setRenderTarget(main);R.render(S,C);R.autoClear=false;R.render(air,C);R.autoClear=true
+let u=blur.uniforms;u.src.value=main.texture;u.dir.value.set(3/W,0);u.thresh.value=.74;draw(blur,blur1)
+u.src.value=blur1.texture;u.dir.value.set(0,3/H);u.thresh.value=0;draw(blur,blur2);draw(final,null)}
+console.info('parts',buckets.map(a=>a.length).join('/'),'animations',moves.length,'lights',pools.length)
+// Continuous camera track. Timed Hermite knots: seconds, x,y,z, heading, elevation, vertical FOV.
+const journey=new T.PerspectiveCamera(59,2,.033,210)
+const script=[
+ [0,-35.41,1.969,5.53,7,4,59],
+ [2,-33.69,1.876,5.498,3,5,59],
+ [4.6,-30.96,1.767,5.53,-4,3,61],
+ [6.7,-28.48,1.655,5.51,3,2,60],
+ [8,-26.73,1.859,5.71,12,9,62],
+ [9.6,-24.81,2.98,6.38,63,20,67],
+ [10.72,-23.36,3.79,6.57,46,18,66],
+ [11.85,-21.41,3.9,6.66,1,8,65],
+ [13,-18.88,3.56,7.92,-23,2,63],
+ [14.7,-14.34,3.11,10.62,-23,6,63],
+ [17.3,-6.75,4.6,13.95,-9,6,62],
+ [19.5,.24,5.44,15,8,4,62],
+ [21.5,6.75,4.6,13.94,17,4,61],
+ [22.45,9.7,4.11,12.91,21,5,62],
+ [23.5,12.8,3.51,11.45,37,9,64],
+ [25.5,16.72,3.41,9.41,72,11,63],
+ [27.1,18.04,5.42,9.66,94,10,61],
+ [29.5,17.59,10.16,16.34,95,-4,56],
+ [31.4,16.42,12.92,22.83,85,-12,54],
+ [32,16.34,13.09,23.36,84,-12.75,54]]
+function interpolate(sec){
+ let i=0;while(i<script.length-2&&sec>script[i+1][0])i++
+ let a=script[i],b=script[i+1],p=script[i-1]||a,n=script[i+2]||b,d=b[0]-a[0],u=(sec-a[0])/d
+ return a.map((v,j)=>v+(b[j]-v)*u*u*(3-2*u)+d*u*(1-u)*((1-u)*(b[j]-p[j])/(b[0]-p[0])-u*(n[j]-v)/(n[0]-a[0])))
+}
+window.renderJourney=sec=>{
+ let [,x,y,z,heading,elevation,fov]=interpolate(T.MathUtils.clamp(sec,0,32))
+ let u=(x+21.5)/43,k=T.MathUtils.smoothstep(sec,13.2,15.9)*(1-T.MathUtils.smoothstep(sec,21.8,25))
+ let b=road(u)
+ y+=k*(b[1]+1.469-y);z+=k*(b[2]-z)
+ journey.position.set(x,y,z);journey.fov=fov;journey.updateProjectionMatrix()
+ journey.rotation.set(elevation*PI/180,(heading-90)*PI/180,0,'YXZ')
+ renderFrame(sec,journey)
+}
+document.getElementById('loading').remove()
+window.removeEventListener('error',showFallback)
+window.ready=true
+window.renderAt=sec=>renderFrame(sec,null)
+if(!manual){
+const canvas=R.domElement, target=new T.Vector3(0,6.78,0),orbit=orbitCam.clone(),fly=new T.PerspectiveCamera(52,2,.075,240)
+const dock=document.createElement('section')
+dock.id='dock'
+dock.innerHTML='<span id="hint"></span><div><button id="auto" title="恢复自动镜头 (R)">自动</button><button id="ride" title="从老街穿过大桥前往路氹 (J)">一镜到底</button><button id="turn" title="旋转、缩放、平移">环绕</button><button id="fly" title="自由飞行 (F)">漫游</button><button id="spot" title="1 大三巴 · 2 新葡京 · 3 旅游塔 · 4 路氹 · 5 旧街">地标</button><button id="stop" title="空格键">暂停</button><button id="reset" title="回到开头并播放 (Home)">重置</button></div>'
+document.body.append(dock)
+const $=id=>document.getElementById(id),keys=new Set(),touches=new Map(),clamp=T.MathUtils.clamp
+let mode='auto',paused=false,clock=0,prev=0,yaw=0,pitch=0,timer,dirty=true
+function show(){
+ dock.classList.remove('dim');clearTimeout(timer)
+ timer=setTimeout(()=>dock.classList.add('dim'),3400)
+}
+function ui(){
+ for(let id of ['auto','ride','turn','fly'])$(id).setAttribute('aria-pressed',mode===id)
+ $('stop').textContent=paused?'继续':'暂停'
+ $('hint').textContent=mode==='ride'?'老街 · 跨海大桥 · 路氹　｜　空格暂停 · J 重播 · R 自动':mode==='fly'?'拖动看向 · WASD 移动 · Q/E 升降 · Shift 加速 · R 自动':'拖动旋转 · 滚轮缩放 · 右键或双指平移 · 空格暂停 · 1–5 地标 · J 一镜到底 · R 自动'
+ canvas.style.cursor=mode==='fly'?'crosshair':'grab'
+ dirty=true;show()
+}
+function select(m){
+ if(m===mode)return
+ if(mode==='ride'&&rideTime>=32)paused=false
+ if(mode==='auto'||mode==='ride'){
+  yaw=-.311*cos(clock*tau/12)-.025; pitch=.438+.036*sin(clock*tau/12)
+  target.set(0,6.78,0);orbit.zoom=orbitCam.zoom
+ }
+ if(m==='fly'){
+  fly.position.set(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)).multiplyScalar(43/orbit.zoom).add(target)
+  fly.position.y=max(.6,fly.position.y);fly.rotation.set(-pitch,yaw,0,'YXZ')
+ }else if(mode==='fly'&&m==='turn'){
+  pitch=clamp(pitch,.03,1.51)
+  target.copy(fly.position).addScaledVector(fly.getWorldDirection(new T.Vector3()),min(43/orbit.zoom,fly.position.y/max(.1,sin(pitch))))
+ }
+ mode=m;ui()
+}
+function changeView(){if(mode==='auto'||mode==='ride')select('turn');dirty=true}
+function pan(x,y){
+ const k=mode==='fly'?.027:84/canvas.clientWidth/orbit.zoom
+ const v=mode==='fly'?fly.position:target
+ v.addScaledVector(new T.Vector3(cos(yaw),0,-sin(yaw)),-x*k)
+ v.addScaledVector(new T.Vector3(-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)),y*k)
+}
+function zoom(f){
+ changeView()
+ if(mode==='fly')fly.position.addScaledVector(fly.getWorldDirection(new T.Vector3()),Math.log(f)*11)
+ else orbit.zoom=clamp(orbit.zoom*f,.55,18)
+}
+let place=-1
+function focusSpot(i){
+ place=i
+ const [x,y,z,ang,el,zoom,name]=[
+ [-23.7,4.96,.72,-.048,.284,3.05,'大三巴 · 葡式街巷'],
+ [-14.6,10.12,-2.47,.212,.264,1.73,'新葡京 · 金色莲花'],
+ [-5.92,12,2.27,-.285,.226,1.46,'澳门旅游塔 · 海湾'],
+ [19.7,8.34,.51,.13,.265,1.76,'路氹 · 影汇之星'],
+ [-30.92,3.01,6.39,-.49,.516,3.14,'本岛 · 老街与内港']
+ ][i]
+ select('turn');target.set(x,y,z);yaw=ang;pitch=el;orbit.zoom=zoom;ui()
+ $('hint').textContent=name+'　｜　1–5 切换 · R 自动'
+}
+$('spot').onclick=()=>focusSpot((place+1)%5)
+let rideTime=0
+function playRide(){mode='ride';rideTime=0;paused=false;keys.clear();ui()}
+$('ride').onclick=playRide
+function pause(){if(mode==='ride'&&rideTime>=32){playRide();return}paused=!paused;ui()}
+function reset(){keys.clear();clock=0;paused=false;mode='auto';ui()}
+for(let id of ['auto','turn','fly'])$(id).onclick=()=>select(id)
+$('reset').onclick=reset;$('stop').onclick=pause
+dock.addEventListener('click',e=>{if(e.detail)e.target.blur();show()})
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onwheel=e=>{e.preventDefault();zoom(exp(-clamp(e.deltaY*(e.deltaMode?16:1),-200,200)*.0018));show()}
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId)
+ touches.set(e.pointerId,[e.clientX,e.clientY]);show()
+}
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>touches.delete(e.pointerId)
+addEventListener('pointermove',show)
+canvas.onpointermove=e=>{
+ const p=touches.get(e.pointerId);if(!p)return
+ let dx=e.clientX-p[0],dy=e.clientY-p[1]
+ if(!dx&&!dy)return
+ changeView()
+ if(touches.size===2){
+  let q=[...touches.values()].find(v=>v!==p)
+  zoom(max(1,Math.hypot(e.clientX-q[0],e.clientY-q[1]))/max(1,Math.hypot(p[0]-q[0],p[1]-q[1])))
+  pan(dx/2,dy/2)
+ }else if(e.buttons&6||e.shiftKey)pan(dx,dy)
+ else{
+  yaw-=dx*.006;pitch=clamp(pitch+dy*(mode==='fly'?.006:.005),mode==='fly'?-1.51:.03,1.51)
+ }
+ p[0]=e.clientX;p[1]=e.clientY
+}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.code==='Space'&&e.target.tagName==='BUTTON')return
+ if(e.code==='KeyJ'){if(!e.repeat)playRide();return}
+ if(/^Digit[1-5]$/.test(e.code)){focusSpot(+e.code.slice(-1)-1);return}
+ if(!['Space','Home','KeyR','KeyF','KeyW','KeyA','KeyS','KeyD','KeyE','KeyQ','ShiftLeft','ShiftRight'].includes(e.code))return
+ e.preventDefault();if(e.repeat)return
+ if(e.code==='Space')pause()
+ else if(e.code==='Home')reset()
+ else if(e.code==='KeyR')select('auto')
+ else if(e.code==='KeyF')select(mode==='fly'?'turn':'fly')
+ else {if(e.code.startsWith('Key'))select('fly');keys.add(e.code)}
+})
+addEventListener('keyup',e=>keys.delete(e.code))
+addEventListener('blur',()=>{keys.clear();touches.clear()})
+ui()
+if(Q.has("journey"))playRide()
+document.addEventListener('visibilitychange',()=>{prev=0;keys.clear()})
+R.setAnimationLoop(ms=>{
+ let dt=prev?(ms-prev)/1000:0;prev=ms
+ if(!paused)clock=(clock+dt)%12
+ if(mode==='ride'){
+  if(paused&&!dirty)return
+  if(!paused)rideTime=Math.min(32,rideTime+dt)
+  renderJourney(rideTime)
+  if(rideTime>=32&&!paused){paused=true;ui();$('stop').textContent='重播'}
+  dirty=false;return
+ }
+ if(paused&&!dirty&&!keys.size)return
+ dirty=false
+ if(mode==='auto'){renderAt(clock);return}
+ let dir=new T.Vector3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch))
+ if(mode==='turn'){
+  orbit.position.copy(target).addScaledVector(dir,95);orbit.lookAt(target);orbit.updateProjectionMatrix()
+  renderFrame(clock,orbit)
+ }else{
+  let step=min(.1,dt)*(keys.has('ShiftLeft')||keys.has('ShiftRight')?28:8)
+  const axis=(a,b)=>step*(Number(keys.has('Key'+a))-Number(keys.has('Key'+b)))
+  fly.rotation.set(-pitch,yaw,0,'YXZ')
+  fly.position.addScaledVector(dir,axis('S','W')).addScaledVector(new T.Vector3(cos(yaw),0,-sin(yaw)),axis('D','A'))
+  fly.position.y=clamp(fly.position.y+axis('E','Q'),.35,85)
+  renderFrame(clock,fly)
+ }
+})
+}
+</script></body></html>

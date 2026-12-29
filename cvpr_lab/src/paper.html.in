@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>截稿前夜 · CVPR 科研模拟</title>
+<script>
+  // Anonymous counts on the published site only. Offline games have no network dependency.
+  if (location.protocol === 'https:' && location.host === 'denyingmxd.github.io' && location.pathname.startsWith('/random_game/')) {
+    const counter = document.createElement('script')
+    counter.src = '/random_game/arcade/visits.js'
+    counter.async = true
+    document.head.appendChild(counter)
+  }
+</script>
 <link rel="icon" href="data:,">
 <style>/*STYLE*/</style>
 </head>

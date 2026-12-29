@@ -1,9 +1,10 @@
 # Random Game · 游戏厅
 
-**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　六个独立的单人游戏。点游戏名直接玩，推荐使用电脑 Chrome。
+**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　六款独立游戏和一个互动夜景。点作品名直接体验，推荐使用电脑 Chrome。
 
 | 游戏 | 玩法 | 项目目录 |
 | --- | --- | --- |
+| [澳门夜景 · 海上花火](https://denyingmxd.github.io/random_game/macau_nightime/) | 在老街和路氹间自由飞行，或看[穿城](https://denyingmxd.github.io/random_game/macau_nightime/macau-crossing.mp4)和[环绕](https://denyingmxd.github.io/random_game/macau_nightime/macau-night.mp4)视频 | [macau_nightime](./macau_nightime/) |
 | [武汉漫游](https://denyingmxd.github.io/random_game/武汉漫游/) | 武大到黄鹤楼，或去南湖泛舟 | [武汉漫游](./武汉漫游/) |
 | [泡泡大作战](https://denyingmxd.github.io/random_game/bubble_shoot/) | 五张地图，每张五关，可切换视角 | [bubble_shoot](./bubble_shoot/) |
 | [截稿前夜](https://denyingmxd.github.io/random_game/cvpr_lab/) | 做实验、管经费，挑战 50 天投稿 CVPR | [cvpr_lab](./cvpr_lab/) |
@@ -11,13 +12,19 @@
 | [湾区夜巡](https://denyingmxd.github.io/random_game/baoan_shoot/) | 在宝安中心和港中深探索、驾驶与作战 | [baoan_shoot](./baoan_shoot/) |
 | [雷电 · 破晓航线](https://denyingmxd.github.io/random_game/雷电/) | 选择战机，穿过五关弹幕，击败空中首领 | [雷电](./雷电/) |
 
-在大厅点「分享」，可以发送整个游戏厅或任一游戏的链接。也可以点[请我喝杯咖啡](https://denyingmxd.github.io/random_game/#support)自愿支持这个项目。所有游戏均可免费游玩。
+[留言板](https://denyingmxd.github.io/random_game/#guestbook)可以直接写，昵称可留空。留言由 [FeedPulse](https://feed-pulse.com/free-comments-widget) 保存并公开展示。请勿留下个人隐私。
+
+在大厅点「分享」，可以发送整个游戏厅或任一作品的链接。也可点[请我喝杯咖啡](https://denyingmxd.github.io/random_game/#support)自愿支持。所有作品均可免费体验。
 
 ## 离线玩
 
 - 只想玩一款，在[游戏厅](https://denyingmxd.github.io/random_game/)点对应封面上的下载按钮，用 Chrome 打开下载的 HTML。每款游戏的代码、画面和声音都包含在自己的文件里。
 - 想保留全部游戏，点本仓库的 **Code → Download ZIP**，解压后打开根目录的 `index.html`。也能直接打开某个游戏目录里的 `index.html`。
 - 进度由浏览器在本机保存。换设备、清除站点数据或从网页版切到本地文件时，进度可能不会跟随。
+
+## 访问统计
+
+[查看近 30 天统计](https://librecounter.org/denyingmxd.github.io/show?days=30)。网页版使用 [LibreCounter](https://librecounter.org/) 记录页面打开次数、来源类别、设备和大致国家或地区。汇总数据公开，站长看不到访客的原始 IP。离线打开不计数，网页版可在大厅底部「统计与隐私」中关闭统计。
 
 ## 开发
 
