@@ -11,7 +11,7 @@
 | [湾区夜巡](https://denyingmxd.github.io/random_game/baoan_shoot/) | 在宝安中心和港中深探索、驾驶与作战 | [baoan_shoot](./baoan_shoot/) |
 | [雷电 · 破晓航线](https://denyingmxd.github.io/random_game/雷电/) | 选择战机，穿过五关弹幕，击败空中首领 | [雷电](./雷电/) |
 
-在大厅点「分享」，可以发送整个游戏厅或任一游戏的链接。也可以通过[支持作者](https://denyingmxd.github.io/random_game/#support)鼓励这个项目。所有游戏均可免费游玩。
+在大厅点「分享」，可以发送整个游戏厅或任一游戏的链接。也可以点[请我喝杯咖啡](https://denyingmxd.github.io/random_game/#support)自愿支持这个项目。所有游戏均可免费游玩。
 
 ## 离线玩
 

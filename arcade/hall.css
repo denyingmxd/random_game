@@ -156,8 +156,30 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
 }
 [hidden] { display: none !important }
 #support-title { display: inline-flex; align-items: center; gap: 7px }
-#open-support { color: #ffd9df }
-#open-support svg, #support-title svg { color: #ff92aa; fill: #ff829e33 }
+#open-support {
+  min-height: 34px; padding: 0 12px; gap: 6px; border-radius: 999px;
+  color: #ffda89; background: #ffc24c0e; border: 1px solid #ffc24c4a;
+}
+@media (max-width: 375px) {
+  .navigation nav .help svg { display: block; width: 19px; height: 19px }
+  .navigation nav .help span { display: none }
+  .navigation nav .help { min-width: 28px }
+}
+#open-support svg, #support-title svg { color: #ffd16a }
+#show-code { display: inline-block; max-width: 100%; vertical-align: top; cursor: zoom-in; border-radius: 12px }
+#support-title { color: #fff1cf }
+#code-loading, #code-error { color: #e3decc; margin: 10px auto }
+@media (max-width: 430px) {
+  #open-support { padding-inline: 9px; font-size: 12px; white-space: nowrap }
+  #open-support svg { width: 16px }
+  #open-support { gap: 5px }
+}
+@media (max-width: 370px) {
+  #open-support { padding-inline: 7px }
+  .navigation .brand { font-size: 16px; letter-spacing: -.7px }
+  .navigation .brand img { width: 25px; margin-right: 4px }
+  .navigation .brand span { margin-left: 3px }
+}
 .hall-actions { display: flex; align-items: center; gap: 12px }
 #open-share, .send, .save-code {
   min-height: 41px; border-radius: 12px; padding: 0 16px;
@@ -189,7 +211,7 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
 .support-body figure { margin: 14px auto 10px }
 #wechat-image {
   display: block; background: white; padding: 7px; box-sizing: border-box; border-radius: 12px; object-fit: contain;
-  max-width: min(100%, 284px); max-height: max(230px, 43dvh);
+  max-width: min(100%, 310px); max-height: max(292px, 47dvh);
   margin-inline: auto; -webkit-touch-callout: default;
 }
 .support-body figcaption { margin-top: 9px }
@@ -204,8 +226,7 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
   flex-shrink: 0; font-size: 13px; padding: 0 10px; min-height: 37px; margin-top: 0;
 }
 @media (hover:hover) {
-  #open-support:hover { color: white }
-  #open-support:hover svg { fill: currentColor }
+  #open-support:hover { color: #fff3ce; background: #ffc24c1a; border-color: #ffcc6eab }
   #open-share:hover, .send:not(.primary):hover, .save-code:hover { border-color: #c3fb68aa; color: var(--lime) }
   .send.primary:hover { background: #d7ff97 }
 }

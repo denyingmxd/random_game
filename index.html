@@ -17,11 +17,11 @@
   <meta property="og:url" content="https://denyingmxd.github.io/random_game/">
   <meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/science.webp">
   <link rel="icon" type="image/svg+xml" href="./arcade/pad.svg">
-  <link rel="stylesheet" href="./arcade/hall.css?v=2">
+  <link rel="stylesheet" href="./arcade/hall.css?v=3">
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
-    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.3 4.16 12.8C-1.2 7.35 5.95-.6 12 6.02 18.05-.6 25.2 7.35 19.84 12.8Z"/></symbol>
+    <symbol id="coffee" viewBox="0 0 24 24"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Zm13 1h2a3 3 0 1 1 0 6h-2M3 22h16M7 5c1.6-1.6-1.6-2.4 0-4m4 4c1.6-1.6-1.6-2.4 0-4m4 4c1.6-1.6-1.6-2.4 0-4"/></symbol>
     <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.7 10.55 7.6-4.1m-7.6 7.1 7.6 4.1"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h.6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
@@ -36,8 +36,8 @@
     <div class="wrap navigation">
       <div class="brand"><img src="./arcade/pad.svg" width="41" height="34" alt="">Random<span>Game</span></div>
       <nav aria-label="关于游戏厅">
-        <button type="button" id="open-support" class="interactive" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true" width="18" height="18"><use href="#heart"/></svg>支持作者</button>
-        <button type="button" class="help interactive" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true" width="18" height="18"><use href="#help"/></svg>游玩说明</button>
+        <button type="button" id="open-support" aria-label="请我喝杯咖啡，微信赞赏" class="interactive" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true" width="18" height="18"><use href="#coffee"/></svg>请我喝杯咖啡</button>
+        <button type="button" class="help interactive" aria-label="游玩说明" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true" width="18" height="18"><use href="#help"/></svg><span>游玩说明</span></button>
         <a href="https://github.com/denyingmxd/random_game" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="15" height="15"><use href="#external"/></svg></a>
       </nav>
     </div>
@@ -170,17 +170,20 @@
     </div>
   </dialog>
   <dialog id="support" aria-labelledby="support-title" class="small-dialog">
-    <div class="dialog-head"><h2 id="support-title"><svg aria-hidden="true" width="21" height="21"><use href="#heart"/></svg>支持作者</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
+    <div class="dialog-head"><h2 id="support-title"><svg aria-hidden="true" width="21" height="21"><use href="#coffee"/></svg>请我喝杯咖啡</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
     <div class="support-body">
+      <p id="code-loading" role="status" hidden>正在加载微信收款码…</p>
       <div id="wechat" hidden>
-        <p>喜欢这些游戏的话，可以用微信请我喝杯咖啡。</p>
-        <p class="subline">金额随意，所有游戏都免费。谢谢你的支持！</p>
+        <p>喜欢这些游戏？欢迎用微信赞赏。</p>
+        <p class="subline">金额随意，六款游戏始终免费。</p>
         <figure>
-          <img id="wechat-image" data-src="" alt="作者的微信收款二维码">
-          <figcaption>用微信扫一扫，确认收款人后再付款。</figcaption>
+          <a id="show-code" target="_blank" rel="noopener noreferrer" aria-label="查看微信收款码原图">
+            <img id="wechat-image" data-src="./arcade/wechat.jpg" alt="作者的微信收款二维码">
+          </a>
+          <figcaption>微信扫码前可点图放大，付款前请核对收款人。</figcaption>
         </figure>
-        <a class="save-code" id="save-code" download="Random-Game-微信支持.png"><svg aria-hidden="true" width="17" height="17"><use href="#download"/></svg>保存收款码</a>
-        <p class="subline">手机上可长按保存，再用微信扫一扫从相册识别。</p>
+        <a class="save-code" id="save-code" download="Random-Game-微信支持.jpg"><svg aria-hidden="true" width="17" height="17"><use href="#download"/></svg>保存收款码</a>
+        <p class="subline">也可保存图片，用微信扫一扫从相册识别。</p>
       </div>
       <p id="code-error" hidden role="status">图片暂时没加载出来，请稍后再试。</p>
       <div class="support-note">
@@ -261,12 +264,17 @@
 
     function openSupport() {
       if (code.dataset.src && !code.getAttribute('src')) {
+        byId('code-loading').hidden = false;
+        byId('code-error').hidden = true;
         code.onload = () => {
           byId('code-error').hidden = true;
+          byId('code-loading').hidden = true;
+          byId('show-code').href = code.src;
           byId('save-code').href = code.src;
           byId('wechat').hidden = false;
         };
         code.onerror = () => {
+          byId('code-loading').hidden = true;
           byId('code-error').hidden = false;
           code.removeAttribute('src');
         };
