@@ -48,13 +48,15 @@
     const target = new URL('https://librecounter.org/count')
     target.searchParams.set('url', metric)
     fetch(target, {
-      mode: 'no-cors', method: 'GET', cache: 'no-store', redirect: 'error',
+      mode: 'no-cors', method: 'GET', cache: 'no-store', redirect: 'follow',
       referrerPolicy: 'no-referrer', credentials: 'omit', keepalive: true
     }).catch(() => {})
   }
 
+  let handled = false
   function visible() {
-    if (document.visibilityState !== 'visible' || document.prerendering) return
+    if (handled || document.visibilityState !== 'visible' || document.prerendering) return
+    handled = true
     document.removeEventListener('visibilitychange', visible)
     document.removeEventListener('prerenderingchange', visible)
     if (blocked()) return
