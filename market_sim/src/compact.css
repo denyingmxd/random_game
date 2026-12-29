@@ -1,0 +1,63 @@
+/* Keep the position, order and ledger summaries readable without sideways panning. */
+@media(max-width:605px){
+  .ledger .data-grid,.ledger .data-grid tbody {display:block;width:100%}
+  .ledger .data-grid thead {position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;margin:-1px;overflow:hidden}
+  .ledger .data-grid tr {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:11px 8px;padding:13px 14px;border-bottom:1px solid var(--edge)}
+  .ledger .data-grid tr>*:first-child,.ledger .data-grid tr>*:last-child,.ledger .data-grid tr td {
+    position:static;display:flex;flex-direction:column;justify-content:center;align-items:start;
+    padding:0;height:auto;max-width:100%;min-width:0;border:0;background:transparent;text-align:left;font-size:13px;
+  }
+  .ledger .data-grid td small {font-size:12px}
+  .ledger .data-grid tr td:nth-child(2) {flex-direction:row;align-items:center;gap:5px;justify-content:flex-start;font-size:12px}
+  .ledger .data-grid tr td:nth-child(2) small {margin:0}
+  .ledger .holdings tr td:nth-child(2) {font-weight:600}
+  .ledger .holdings tr td:nth-child(2) small {display:none}
+  .ledger .holdings tr td:nth-child(2) span:before {content:"持有 ";font-size:11px;color:var(--mute);font-weight:500}
+  .ledger .data-grid tr td:first-child {grid-column:1}
+  .ledger .data-grid tr td:last-child:not(:nth-child(5)) {grid-area:1/3;align-items:flex-end;justify-self:end}
+  .ledger .data-grid .asset-label {font-size:14px;gap:3px;max-width:33vw}
+  .ledger .data-grid .asset-label small {font-size:10px}
+  .ledger .data-grid .order-link {padding:5px 12px;min-height:29px}
+  .ledger .data-grid tr td:nth-child(4) {align-items:center}
+  .ledger .data-grid tr td:nth-child(5) {align-items:flex-end;text-align:right}
+  .ledger .data-grid tr td:nth-child(n+3):before {display:block;color:var(--mute);font:500 11px var(--font);margin-bottom:4px}
+  .ledger .holdings td:nth-child(3):before {content:"均价 / 现价"}
+  .ledger .holdings td:nth-child(4):before {content:"市值 / 仓位"}
+  .ledger .holdings td:nth-child(5):before {content:"浮动盈亏"}
+  .ledger .orders-table td:nth-child(3):before {content:"价格 / 金额"}
+  .ledger .orders-table td:nth-child(4):before {content:"数量 / 周期"}
+  .ledger .orders-table td:nth-child(5):before {content:"有效期"}
+  .ledger .fills-table td:nth-child(3):before {content:"成交价 / 数量"}
+  .ledger .fills-table td:nth-child(4):before {content:"收付 / 费用"}
+  .ledger .fills-table td:nth-child(5):before {content:"已实现盈亏"}
+  .ledger .fills-table tr td:nth-child(2) {grid-column:2/-1;justify-content:flex-end}
+  .ledger .data-grid td>* {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .ledger .data-grid td button {white-space:nowrap;overflow:hidden}
+  .ledger #ledger-body {scrollbar-gutter:auto}
+  .modal .report-table {max-height:none;border:none}
+  .report-table .data-grid,.report-table tbody {display:block;width:100%}
+  .report-table thead {display:none}
+  .report-table tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-top:1px solid var(--edge)}
+  .report-table .data-grid td,.report-table .data-grid tr td:last-child {display:flex;gap:5px;align-items:center;justify-content:space-between;padding:0;height:auto;border:0;font-size:11px}
+  .report-table .data-grid tr td:last-child {grid-area:1/2;justify-content:end;font-size:13px;font-weight:650}
+  .report-table .data-grid tr td:first-child {padding:0}
+  .report-table .data-grid td:not(:first-child):before {color:var(--mute);font-size:10px}
+  .report-table .data-grid td:nth-child(2):before {content:"市值"}
+  .report-table .data-grid td:nth-child(3):before {content:"浮动"}
+  .report-table .data-grid td:nth-child(4):before {content:"已实现"}
+  .report-table .data-grid td:nth-child(5):before {content:"分红"}
+  .story {gap:3px}
+  .story p {min-width:100%}
+  .brief-head {gap:6px}
+  .brief-head .link-btn {font-size:11px}
+  .form-dialog .datebox input {font-size:16px}
+  .desk input,.form-dialog input,#search {font-size:16px}
+  .account .asset-stat.oversize>strong {font-size:12px;letter-spacing:-.035em}
+  .account .asset-stat.oversize:not(.total-stat)>strong {font-size:11px}
+}
+@media(max-width:375px){
+  .ledger .data-grid tr {padding:11px 10px;gap:9px 5px}
+  .ledger .data-grid tr td {font-size:12px}
+  .ledger .data-grid td small {font-size:11px}
+  .ledger .data-grid tr td:nth-child(2) {font-size:11px;white-space:normal}
+}

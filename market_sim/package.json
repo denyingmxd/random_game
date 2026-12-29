@@ -1,0 +1,14 @@
+{
+  "name": "market-replay",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test qa/*.test.mjs",
+    "test:browser": "node qa/browser.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "puppeteer-core": "24.35.0"
+  }
+}

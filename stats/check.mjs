@@ -74,7 +74,7 @@ openPage('index.html',{from:'https://github.com/denyingmxd?foo=bar'})
 expect('hall/repeat/github')
 for (const [path, label] of [
   ['武汉漫游','wuhan'],['雷电','flight'],['2D割草','orchard'],['cvpr_lab','cvpr'],
-  ['bubble_shoot','bubble'],['baoan_shoot','baoan'],['macau_nightime','macau']
+  ['bubble_shoot','bubble'],['baoan_shoot','baoan'],['macau_nightime','macau'],['market_sim','market']
 ]) {
   openPage(path+'/index.html?token=hidden#fragment',{from:site+'?private', noLocks:true})
   expect(label+'/repeat/inside')
@@ -87,7 +87,7 @@ expect('macau/first/social')
 openPage('',{private:true,from:'https://unrelated.example/file?code=x'})
 expect('hall/unknown/other')
 assert.equal(storage.size,1)
-console.log('OK · 8 pages, allowed fields only, privacy controls, hidden tabs and offline mode')
+console.log('OK · 9 pages, allowed fields only, privacy controls, hidden tabs and offline mode')
 
 const sample = {
   total:13,
@@ -95,7 +95,8 @@ const sample = {
     '/random_game/v1/hall/first/direct':2,
     '/random_game/v1/cvpr/repeat/inside':3,
     '/random_game/v1/macau/unknown/github':1,
-    '/random_game/v1/unlisted/first/direct':2,
+    '/random_game/v1/market/repeat/direct':1,
+    '/random_game/v1/unlisted/first/direct':1,
     '/elsewhere':5
   },
   byDay:[{day:'2026-01-01',value:13}],
@@ -103,10 +104,11 @@ const sample = {
   byBrowser:{'<img onerror="alert(1)">':13}
 }
 const metrics = collect(sample)
-assert.equal(metrics.hits,6)
+assert.equal(metrics.hits,7)
 assert.equal(metrics.visitors,2)
 assert.equal(metrics.unknown,1)
 assert.equal(metrics.games.get('macau'),1)
+assert.equal(metrics.games.get('market'),1)
 assert.equal(metrics.sources.get('inside'),3)
 const markup = section(sample,7,new Date('2026-01-01T12:00:00Z'))
 assert.ok(!markup.includes('<img') && markup.includes('&lt;img'))

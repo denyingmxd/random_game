@@ -265,32 +265,25 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
   footer { display: grid; grid-template-columns: auto auto; justify-items: center; gap: 4px 14px }
   footer i, footer svg { display: none }
 }
-.macau { grid-column: 1 / -1; background: radial-gradient(ellipse at 85% 40%, #32244377, transparent 75%), #1b1e32 }
+.macau { background: radial-gradient(ellipse at 85% 40%, #32244377, transparent 75%), #1b1e32 }
+.market { background: radial-gradient(ellipse at 15% 55%, #71502035, transparent 75%), #1e202e }
 .films { display: flex; align-items: center; gap: 10px; position: relative; width: max-content; margin: 0 16px 18px }
 .films a { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; font-weight: 600; font-size: 13px; color: #e3dff9; border: 1px solid #dbc4ff38; background: #b997ff0b; border-radius: 20px }
 .films a:hover { color: #fff; border-color: #dacaffaa; background: #b997ff19 }
-.macau .launch { height: auto }
-.macau .art { object-position: center 53% }
-.macau .scene { aspect-ratio: 2 }
-@media (min-width: 671px) {
-  .macau { display: grid; grid-template-columns: 49% 1fr; align-content: center; min-height: clamp(182px, 21.4vw, 255px); --inset: clamp(18px, 3.15vw, 44px) }
-  .macau .launch { grid-column: 2 }
-  .macau .scene { position: absolute; inset: 0 51% 0 0; aspect-ratio: auto; border-radius: 19px 0 0 19px }
-  .macau .scene::after { background: linear-gradient(180deg,#05072233,transparent 32%),linear-gradient(90deg,transparent 90%,#1c1f322a) }
-  .macau .caption { min-height: 0; padding: 24px var(--inset) 0 }
-  .macau .launch::after { content: ""; position: absolute; inset: 0; border-radius: inherit }
-  .macau .launch:focus-visible { outline: none }
-  .macau .launch:focus-visible::after { outline: 3px solid var(--lime); outline-offset: 3px }
-  .macau .download { right: calc(51% + 13px) }
-  .macau h2 { font-size: clamp(21px,2.25vw,30px) }
-  .macau p { font-size: clamp(13px,1.2vw,15px); margin-top: 9px }
-  .macau .films { grid-column: 2; margin: 20px var(--inset) 24px }
-  .macau .films a { min-height: 38px; padding-inline: 15px }
-}
-@media (min-width: 671px) and (max-width: 810px) {
-  .macau .caption { padding-top: 18px }
-  .macau .films { margin: 12px var(--inset) 18px; gap: 7px }
-  .macau .films a { padding-inline: 10px; font-size: 12px }
+.market .films a { color: #ffdb9d; border-color: #fed49642; background: #ffcf7f09 }
+.market .films a:hover { color: #fff; border-color: #ffcf7fa0; background: #ffcf7f14 }
+.market, .macau { display: flex; flex-direction: column }
+.market .launch, .macau .launch { height: auto; flex: 1 }
+.market .scene, .macau .scene { aspect-ratio: 2 }
+.market .caption, .macau .caption { padding-bottom: 14px }
+@media (min-width: 960px) {
+  .shelf { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .game { grid-column: span 2 }
+  .market, .macau { grid-column: span 3 }
+  .market h2, .macau h2 { font-size: 23px }
+  .market .caption p, .macau .caption p { font-size: 14px }
+  .films { margin: 0 20px 20px }
+  .films a { padding-inline: 16px }
 }
 @media (max-width: 370px) {
   .films { margin-inline: 13px; gap: 6px }

@@ -1,9 +1,10 @@
 # Random Game · 游戏厅
 
-**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　六款独立游戏和一个互动夜景。点作品名直接体验，推荐使用电脑 Chrome。
+**[打开游戏厅 ↗](https://denyingmxd.github.io/random_game/)**　七款独立游戏和一个互动夜景。点作品名直接体验，推荐使用电脑 Chrome。
 
 | 游戏 | 玩法 | 项目目录 |
 | --- | --- | --- |
+| [时光交易所](https://denyingmxd.github.io/random_game/market_sim/) | 自选日期回放真实历史行情，或从今天模拟未来。A 股、美股、加密货币共用一笔本金 | [market_sim](./market_sim/) |
 | [澳门夜景 · 海上花火](https://denyingmxd.github.io/random_game/macau_nightime/) | 在老街和路氹间自由飞行，或看[穿城](https://denyingmxd.github.io/random_game/macau_nightime/macau-crossing.mp4)和[环绕](https://denyingmxd.github.io/random_game/macau_nightime/macau-night.mp4)视频 | [macau_nightime](./macau_nightime/) |
 | [武汉漫游](https://denyingmxd.github.io/random_game/武汉漫游/) | 武大到黄鹤楼，或去南湖泛舟 | [武汉漫游](./武汉漫游/) |
 | [泡泡大作战](https://denyingmxd.github.io/random_game/bubble_shoot/) | 五张地图，每张五关，可切换视角 | [bubble_shoot](./bubble_shoot/) |
@@ -34,4 +35,4 @@
 
 每个游戏独立构建。在对应目录安装 Node.js 依赖后执行 `npm run build` 生成单文件，`npm test` 运行该游戏的基础测试。直接游玩无需安装依赖。 在根目录运行 `node stats/check.mjs` 可离线检查统计逻辑与报表。
 
-[武汉漫游的地图数据与署名](./武汉漫游/README.md) · [还原范围和精度说明](./武汉漫游/地图核对.md)。第三方库、字体及数据保留各自的授权说明。
+[时光交易所的行情来源与模拟规则](./market_sim/data/README.md) · [武汉漫游的地图数据与署名](./武汉漫游/README.md) · [还原范围和精度说明](./武汉漫游/地图核对.md)。第三方库、字体及数据保留各自的授权说明。

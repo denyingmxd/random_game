@@ -1,0 +1,170 @@
+.home {
+  width:100%;min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:max(24px,env(safe-area-inset-top)) max(2.8vw,18px) max(24px,env(safe-area-inset-bottom));
+  isolation:isolate;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 28% 22%,#183861 0%,transparent 58%),radial-gradient(ellipse at 90% 80%,#1b2e45 0%,transparent 55%),#070f1b;
+}
+.home:before {content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(#bacfff08 1px,transparent 1px),linear-gradient(90deg,#bacfff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(135deg,#000,transparent 52%,#000)}
+.opening {
+  width:min(100%,1210px);display:grid;grid-template-columns:1.23fr 1fr;
+  border-radius:24px;box-shadow:0 28px 74px #01071266,0 5px 20px #01081130,0 0 0 1px #a8c5ff29;
+  overflow:hidden;background:var(--panel);animation:rise .35s ease-out both;
+}
+.cover {position:relative;isolation:isolate;background:#101931 url('../art/clock.webp') center 46%/cover no-repeat;min-height:100%;border-right:1px solid #ffffff0f}
+.cover:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050e24af,transparent 22%),radial-gradient(ellipse 76% 36% at 7% 93%,#06122cdb 0%,#06122ca6 47%,transparent 99%);z-index:-1}
+.cover-title {position:absolute;left:7.6%;bottom:7.6%;color:#fff5df;max-width:88%;text-shadow:0 3px 14px #09112080}
+.wordmark {display:flex;align-items:center;gap:11px;color:#ffce81;font:bold 12.5px/1.3 Georgia,serif;letter-spacing:.28em}
+.wordmark span {width:32px;height:1px;background:linear-gradient(90deg,#f9c06dc9,#fddca5);position:relative}
+.wordmark span:after {content:"";position:absolute;width:5px;height:5px;top:-2px;right:-3px;background:#ffcf85;transform:rotate(45deg)}
+.wordmark span:last-child {transform:rotate(180deg)}
+.cover h1 {font:900 clamp(42px,4.4vw,61px)/1.28 "Songti SC","STSong","SimSun","Noto Serif CJK SC",var(--font);letter-spacing:.052em;margin:13px 0 19px;-webkit-text-stroke:.55px #fff4d8}
+.cover-tag,.resume-btn,.to-hall {display:inline-flex;align-items:center;gap:10px;color:#d0deef;font-size:14px;letter-spacing:.055em}
+.cover-tag b {display:inline-block;height:3px;width:3px;border-radius:100%;background:var(--gold);margin:0 4px}
+.cover-tag svg {color:var(--gold)}
+.resume-btn,.to-hall {height:40px;font-size:13px;letter-spacing:0;gap:11px;background:#122038c9;color:var(--pale);backdrop-filter:blur(10px);padding:0 14px;border:1px solid #ffdb913d;border-radius:9px}
+.resume-btn small {font-weight:500;color:var(--text);font-family:var(--digits)}
+.to-hall {position:absolute;left:5%;top:4.5%;height:34px;border-radius:18px;color:#fbfdff;border-color:#ffffff30;font-weight:500;background:#0c1b2b91;gap:6px}
+.settings {display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:36px clamp(32px,3.5vw,52px) 29px;background:linear-gradient(155deg,#152238,#101b2c 70%)}
+.setup-head,.form-head,.cost-line {display:flex;justify-content:space-between;align-items:center;min-width:0;gap:6px}
+.setup-head h2 {font-size:24px;letter-spacing:.05em;font-weight:700}
+.setup-head .tools {gap:4px}
+.setup-head .tools .ico {color:var(--soft)}
+.mode-tabs {height:50px;flex:none;background:#091422;border:1px solid #25344a;border-radius:12px}
+.mode-tabs button {font-size:15px;font-weight:600;gap:9px;border:1px solid transparent}
+.mode-tabs button.on {color:var(--gold);background:#302c29;border-color:#89683f}
+.setup-group {display:grid;gap:10px}
+.form-head {height:24px;font-size:14px;letter-spacing:.015em}
+.form-head label,.form-head b {font-weight:600}
+.range-actions {display:flex;align-items:center;gap:11px}
+.range-actions button+button:before {content:'';display:block;width:1px;height:12px;margin-right:5px;background:var(--edge)}
+#chooseSeed {font-variant-numeric:tabular-nums;font-size:12px}
+.episodes {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.episodes button {display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:6px;white-space:normal;
+  color:var(--mute);font-size:12px;line-height:1.65;background:#142338;border:1px solid var(--edge);border-radius:10px;padding:13px 14px}
+.episodes button.current {border-color:var(--gold);background:#28252a}
+.episodes .episode-title {display:flex;align-items:center;gap:8px;width:100%;font-size:15px;color:var(--text)}
+.episode-title strong {font-weight:600}
+.episode-title svg {color:var(--gold)}
+.episode-title svg:last-child {margin-left:auto;color:var(--weak)}
+.episodes small {color:var(--gold);font:500 12px/1.5 var(--digits)}
+@media(hover:hover) {.episodes button:hover {border-color:#cc9d62;background:#192b41}}
+@media(max-width:550px) {
+  .episodes {grid-template-columns:1fr;gap:8px}
+  .episodes button {padding:10px 13px;gap:4px}
+}
+@media(max-width:365px) {
+  .range-actions {gap:7px}
+  .range-actions button+button:before {margin-right:1px}
+  #chooseSeed .ico {display:none}
+  #futureRange .form-head>span {font-size:10px}
+}
+.form-head>span {font-size:12px;color:var(--mute);letter-spacing:0}
+.date-pair {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;color:var(--weak)}
+.datebox,.capital-box {background:#0a1423;border:1px solid #2d4058;border-radius:8px;display:flex;align-items:center;gap:10px;position:relative;height:43px;padding:0 15px;color:var(--soft);min-width:0}
+.datebox>svg {color:var(--mute)}
+.datebox input {font:550 14px/1.5 var(--digits);color:var(--text);min-width:0;width:100%;min-height:28px;cursor:pointer}
+.datebox input::-webkit-calendar-picker-indicator {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;padding:0}
+#futureRange {gap:10px}
+.scenes .chip {height:43px;font-size:13px}
+.same-size {justify-content:space-between}
+.same-size .chips {flex:1;margin-left:8px}
+.markets {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.market-pick {display:flex;position:relative;align-items:center;gap:9px;height:60px;font-size:14px;color:var(--mute);background:#142237;border:1px solid #35445a;border-radius:9px;overflow:hidden}
+.market-pick>i {position:absolute;right:4px;top:4px;display:flex;align-items:center;justify-content:center;width:12px;height:12px;border-radius:50%;background:transparent;border:1px solid #445770;color:transparent}
+.market-pick.on {color:#f9d399;background:linear-gradient(110deg,#393027,#2c2826);border-color:#bc9052}
+.market-pick.on i {background:var(--gold);color:#493117;border-color:transparent}
+.market-pick.on i svg {stroke-width:3}
+.capital-presets {gap:5px}
+.capital-presets button {height:25px;padding:0 10px}
+.capital-box {height:46px}
+.capital-box input {font:600 19px/1.5 var(--digits);letter-spacing:.03em;color:var(--text)}
+.capital-box span {font-size:13px;color:var(--mute)}
+.capital-box span:first-child {font-size:17px;color:var(--soft)}
+.cost-line {margin-top:-5px}
+.cost-line .row {gap:4px;font-size:13px;color:var(--soft)}
+.cost-line label {cursor:pointer}
+.start-area {display:grid;gap:13px}
+.mode-note {font-size:12px;line-height:1.5;text-align:center;color:var(--mute)}
+@media(hover:hover) {
+  .resume-btn:hover,.to-hall:hover {background:#12243def;color:#ffe3aa;border-color:#fdd69a87;text-decoration:none}
+  .market-pick:hover {border-color:var(--gold)}
+  .datebox:hover {border-color:#677992}
+}
+@media(min-width:1350px) and (min-height:850px) {
+  .opening {width:min(88vw,1320px)}
+  .settings {padding:43px 55px 34px;gap:25px}
+  .cover h1 {font-size:64px}
+  .market-pick {height:68px}
+}
+@media(max-height:780px) and (min-width:861px) {
+  .home {padding-top:16px;padding-bottom:16px}
+  .opening {width:min(100%,1160px)}
+  .settings {padding:26px 38px 22px;gap:17px}
+}
+@media(max-height:694px) and (min-width:861px) {
+  .settings {gap:12px;padding:19px 32px 17px}
+  .setup-group,.start-area {gap:8px}
+  .market-pick {height:48px}
+  .mode-tabs {height:44px}
+  .home {padding:10px 22px}
+  .opening {width:min(100%,1050px)}
+}
+@media(min-width:861px) and (max-width:1080px) {
+  .opening {grid-template-columns:minmax(0,1.1fr) minmax(420px,1fr)}
+  .settings {padding-left:27px;padding-right:27px}
+  .market-pick {gap:6px;font-size:13px}
+  .cover {background-position:54% center}
+  .cover h1 {font-size:41px}
+  .cover-title {left:6%}
+  .cover-tag {font-size:12px}
+}
+@media(max-width:860px) {
+  .home {padding:24px}
+  .opening {width:min(100%,555px);grid-template-columns:100%;border-radius:19px}
+  .cover {background-image:url('../art/banner.webp');background-position:50% 50%;min-height:257px;border-right:0}
+  .cover:after {background:linear-gradient(0deg,#0e1c32b8,transparent 42%),linear-gradient(90deg,#06132cba,transparent 76%)}
+  .cover-title {left:6%;bottom:10%}
+  .cover h1 {font-size:38px;letter-spacing:.02em;margin:7px 0 4px}
+  .wordmark {font-size:9px;gap:9px}
+  .wordmark span {width:14px}
+  .cover-tag {font-size:11px;gap:6px}
+  .resume-btn {height:32px;font-size:12px;gap:6px;padding:0 10px}
+  .settings {padding:22px 7% 23px;gap:18px}
+  .setup-head h2 {font-size:21px}
+  .setup-group {gap:9px}
+  .market-pick {height:52px}
+  .to-hall {left:auto;right:4%;top:7%;font-size:12px;height:30px}
+}
+@media(max-width:560px) {
+  .home {display:block;padding:0;background:var(--panel)}
+  .opening {width:100%;border-radius:0;min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr}
+  .cover {min-height:clamp(158px,50vw,252px);background-position:50% 50%}
+  .cover h1 {font-size:clamp(30px,8.7vw,39px)}
+  .cover-title {bottom:10%}
+  .settings {padding:16px 5% max(16px,env(safe-area-inset-bottom));gap:16px}
+  .setup-head h2 {font-size:20px}
+  .mode-tabs {height:45px}
+  .mode-tabs button {font-size:14px;gap:7px}
+  .market-pick {font-size:13px;gap:5px;height:51px}
+  .market-pick>svg {width:22px;height:22px}
+  .market-pick>i {width:10px;height:10px;top:3px;right:3px}
+  .date-pair,.markets {gap:7px}
+  .datebox {height:40px;padding:0 9px;gap:6px}
+  .datebox input {font-size:14px}
+  .datebox input::-webkit-date-and-time-value {text-align:left}
+  .capital-box {height:43px}
+  .setup-group {gap:8px}
+  .start-area {gap:10px}
+  .mode-note {font-size:11px}
+  .capital-presets button {padding:0 8px}
+  .scenes .chip {font-size:12px;height:40px}
+}
+@media(max-width:365px) {
+  .market-pick {gap:3px;font-size:12px}
+  .market-pick>svg {width:18px}
+  .datebox {padding:0 5px}
+  .datebox .ico {display:none}
+  .settings {gap:12px}
+  .chips {gap:4px}
+  .scenes .chip {font-size:11px}
+}

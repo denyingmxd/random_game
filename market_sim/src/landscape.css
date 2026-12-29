@@ -1,0 +1,98 @@
+/* Let the grid consume exactly one viewport even if the desktop window is short. */
+@media(min-width:980px) and (max-height:679px) {
+  .desk {min-height:580px;--header:47px;--stats:65px;--ledger:145px;--gutter:6px}
+  .ticket-heading {display:none}
+  .ticket-content {gap:8px}
+  .watch-tabs,.ledger-header {height:35px}
+  .ticket-extra button {height:30px}
+  .account .total-stat {gap:1px}
+  .account .asset-stat {gap:1px}
+  .account .total-stat>strong {font-size:20px}
+  .account .asset-stat:not(.total-stat)>strong {font-size:15px}
+  .account .asset-stat>span:first-child,.account .asset-stat>small {font-size:11px}
+  .review-box {gap:2px}
+}
+@media(max-width:979px) {
+  .mobile-nav {margin-inline:calc(-1 * var(--gutter))}
+  .desk {min-height:min(565px,100dvh)}
+}
+@media(max-width:605px) and (max-height:610px) {
+  .desk {min-height:535px;--stats:54px;--header:77px;--nav:44px;--gutter:4px}
+  .desk-header {grid-template-rows:36px 39px}
+  .quote-fields {display:none}
+  .phone-trade {padding:4px 9px 7px}
+  .mobile-nav button {gap:2px}
+  .desk:not(.large-chart) .quote-top {display:flex;justify-content:space-between}
+}
+@media(max-width:332px){
+  .desk-brand .home-btn {font-size:13px;gap:3px}
+  .mode-label {padding-inline:3px}
+  .desk-tools .icon-btn {width:26px}
+  .finish-btn {padding-inline:6px}
+  .clock-date i {display:none}
+  .desk-header {padding-inline:5px}
+}
+/* Move the balances to the left of the plot when height is scarce. */
+@media(min-width:545px) and (max-width:979px) and (max-height:550px) {
+  .desk {--stats:53px;--header:42px;--gutter:5px;--nav:calc(37px + env(safe-area-inset-bottom));min-height:318px}
+  .desk-header {display:flex;justify-content:space-between;gap:5px;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+  .desk-tools,.desk-brand,.transport {gap:4px;flex:none}
+  .home-btn span,.desk-tools .help-btn,.transport .week-btn,.quote-more {display:none}
+  .home-btn {height:30px;padding:0 3px}
+  .desk-brand .mode-label {font-size:10px;padding:0 4px}
+  .desk-tools .icon-btn {width:27px;height:28px}
+  .transport {border:none;padding:0}
+  .transport .date-nav {flex:none;margin:0 6px 0 0;height:30px;font-size:14px}
+  .clock-date {gap:4px}
+  .clock-date i {font-size:11px}
+  .transport>button:not(.date-nav) {font-size:12px;height:29px;padding:0 9px}
+  .transport .rate select {height:29px;width:52px;padding-left:5px;font-size:12px}
+  .mobile-nav button {flex-direction:row;gap:6px;font-size:12px}
+  .mobile-nav svg {height:16px}
+  .account {padding-inline:10px}
+  .account .asset-stat,.account .total-stat {gap:0}
+  .account .asset-stat>span:first-child,.account .asset-stat>small {font-size:10px}
+  .account .asset-stat>strong {font-size:13px}
+  .account .total-stat>strong {font-size:16px}
+  .desk[data-page=chart]:not(.large-chart) {
+    grid-template-columns:minmax(132px,18%) minmax(0,1fr);
+    grid-template-rows:var(--header) minmax(0,1fr) var(--nav)}
+  .desk[data-page=chart] .desk-header,.desk[data-page=chart] .mobile-nav {grid-column:1/-1}
+  .desk[data-page=chart]:not(.large-chart) .account {
+    display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:4px;
+    padding:5px 9px 5px max(9px,env(safe-area-inset-left));overflow:auto}
+  .desk[data-page=chart] .equity-head {flex:none;height:auto;padding:0;border:none;justify-content:space-between}
+  .desk[data-page=chart] .equity-head>svg {display:none}
+  .desk[data-page=chart] .account .asset-stat {min-height:40px;flex-shrink:0}
+  .desk[data-page=chart] .account .oversize>strong {font-size:12px;letter-spacing:-.03em}
+  .desk[data-page=chart] .account .free-cash {display:flex}
+  .desk .quote-top,.desk.large-chart .quote-top {display:flex;justify-content:flex-start;padding:5px 10px;gap:12px}
+  .desk:not(.large-chart):not(.settled) .quote-top {padding-right:150px}
+  .desk .quote-fields,.desk.large-chart .quote-fields {display:grid;grid-template-columns:repeat(2,minmax(82px,1fr));gap:2px 10px}
+  .desk .quote-fields span {display:flex;font-size:10px;gap:5px;justify-content:space-between}
+  .desk .quote-fields b {font-size:11px}
+  .ticker-title {font-size:15px}
+  .ticker-sub,.quote-price {font-size:10px}
+  .quote-price strong {font-size:18px}
+  .chart-toolbar {min-height:30px;padding:2px 9px}
+  .chart-toolbar button,.select-small select {height:24px;font-size:11px}
+  .phone-trade {position:absolute;top:11px;right:max(9px,env(safe-area-inset-right));width:127px;gap:6px;padding:0}
+  .phone-trade button {height:30px;font-size:12px}
+  .watch-tabs {height:32px}
+  .watch-tabs button {font-size:12px}
+  .watch-head {height:24px}
+  .quick-search {margin-block:5px}
+  .watch-row {height:43px}
+  .market-pulse {padding:5px 14px}
+}
+@media(min-width:545px) and (max-width:748px) and (max-height:550px) {
+  .desk-tools .save-slot,.transport .play-btn span,.transport .jump-btn span,.clock-date svg,
+  .desk:not(.large-chart) .quote-fields {display:none}
+  .desk-tools .finish-btn {padding-inline:7px}
+  .transport>button:not(.date-nav) {padding-inline:7px}
+  .desk:not(.large-chart) .quote-name {min-width:70px}
+  .phone-trade {width:109px}
+  .desk:not(.large-chart):not(.settled) .quote-top {padding-right:125px}
+  .quote-price {white-space:nowrap}
+  .ticker-title {max-width:100px}
+}

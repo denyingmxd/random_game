@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 
 const base = 'https://librecounter.org/denyingmxd.github.io/'
 const pages = new Map(Object.entries({
-  hall:'游戏大厅', macau:'澳门夜景', wuhan:'武汉漫游', bubble:'泡泡大作战', cvpr:'截稿前夜',
+  hall:'游戏大厅', market:'时光交易所', macau:'澳门夜景', wuhan:'武汉漫游', bubble:'泡泡大作战', cvpr:'截稿前夜',
   orchard:'果园守卫战', baoan:'湾区夜巡', flight:'雷电 · 破晓航线'
 }))
 const channels = new Map(Object.entries({

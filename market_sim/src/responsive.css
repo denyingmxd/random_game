@@ -1,0 +1,324 @@
+@media(min-width:1550px) {
+  .desk {--watch:clamp(332px,21vw,424px);--ticket:clamp(320px,20vw,398px);--gutter:12px}
+  .watch-head,.watch-row {grid-template-columns:minmax(0,1fr) .65fr .9fr 66px;gap:8px}
+  .wl-mini {display:flex;justify-content:center;color:var(--mute)}
+  .wl-mini svg {width:92%;height:22px}
+  .watch-row {height:56px}
+  .ticket-content {padding:20px 23px;gap:18px}
+  .asset-label strong,.last-px {font-size:14px}
+  .data-grid,.data-grid .asset-label {font-size:13px}
+  .data-grid td {height:54px}
+  .ledger-header,.watch-tabs {height:47px}
+  .quote-fields {max-width:380px}
+  .quote-top {padding:16px 21px}
+  .account {gap:3vw}
+}
+@media(min-width:1800px) {
+  .desk {--header:65px;--stats:102px;--gutter:14px;font-size:14px}
+  .ticket-content {gap:21px}
+  .watch-head,.watch-row {gap:12px;padding:0 18px}
+  .watch-row {height:59px}
+  .watch-tabs button,.order-types button,.ledger-header button[data-tab] {font-size:14px}
+  .ledger-header,.watch-tabs {height:51px}
+  .quick-search {height:38px}
+  .quick-search input,.asset-stat>span:first-child,.asset-stat small,.quote-fields span,.quote-fields b,.chart-toolbar button,.select-small select,.ticket-input,#estimate,.this-position,#estimate b,.asset-label strong,.execution-hint {font-size:14px}
+  .quote-price strong {font-size:26px}
+  .quote-fields {display:flex;gap:25px;max-width:none;justify-content:flex-end}
+  .quote-fields span {gap:11px}
+  .chart-toolbar {height:43px}
+  .plot-controls,.chart-options {gap:9px}
+  .submit-order {height:48px}
+}
+@media(max-height:855px) and (min-width:980px) {
+  .desk {--stats:80px;--header:54px;--gutter:8px;--ledger:clamp(173px,25vh,230px)}
+  .ticket-content {gap:12px;padding:14px 15px}
+  .ticket-input {height:40px}
+  #estimate {gap:6px}
+  .this-position {padding-top:9px}
+  .side-tabs {height:39px}
+  .ticket-extra {gap:6px}
+  .ticket-extra button {height:32px}
+  .submit-order {height:40px}
+  .order-types button {padding-bottom:9px}
+  .quote-top {padding-top:11px;padding-bottom:10px}
+  .watch-row {height:50px}
+}
+@media(max-height:760px) and (min-width:980px) {
+  .desk {--stats:75px;--header:51px;--gutter:7px;--ledger:clamp(155px,24vh,187px)}
+  .ticket-content {gap:10px;padding:12px 14px}
+  .ticket-heading h3 {font-size:14px}
+  .ticket-input {height:37px}
+  .ticket-rule {display:none}
+  .this-position:has(.ticket-rule) {display:none}
+  .confirm-order {gap:6px}
+  .execution-hint {font-size:11px}
+  .order-fields {gap:7px}
+  .submit-order {height:38px}
+  .watch-tabs,.ledger-header {height:38px}
+  .quote-top {padding:8px 16px}
+  .quote-price strong {font-size:20px}
+  .ticker-title {font-size:16px}
+  .watch-row {height:48px}
+  .market-pulse {padding:9px 13px}
+  .chart-toolbar {min-height:35px}
+  .data-grid td {height:45px}
+}
+@media(min-width:980px) and (max-width:1220px) {
+  .desk {--watch:217px;--ticket:255px;--gutter:7px}
+  .desk-header {padding:0 12px;gap:5px}
+  .transport {gap:5px}
+  .desk-brand {gap:8px}
+  .home-btn {font-size:16px;gap:6px}
+  .transport .date-nav {margin-right:5px}
+  .transport>button:not(.date-nav),.finish-btn {font-size:12px;padding:0 9px}
+  .desk-tools {gap:0}
+  .desk-tools .icon-btn {width:29px}
+  .account {gap:15px;padding:0 15px}
+  .total-stat>strong {font-size:21px}
+  .asset-stat:not(.total-stat)>strong {font-size:15px}
+  .equity-head {padding-right:11px;gap:8px}
+  .equity-head>svg:last-child {display:none}
+  .review-box button {font-size:12px;padding:0 8px;height:29px}
+  .quote-top {gap:13px;padding-left:12px;padding-right:10px}
+  .quote-name {min-width:80px}
+  .ticker-title {font-size:16px;max-width:112px}
+  .quote-fields {gap:6px 10px;grid-template-columns:repeat(2,minmax(90px,1fr))}
+  .quote-fields span,.ticker-sub,.quote-price {font-size:11px}
+  .quote-fields b {font-size:12px}
+  .quote-price strong {font-size:20px}
+  .watch-head,.watch-row {padding:0 9px;gap:6px;grid-template-columns:minmax(0,1fr) minmax(52px,.8fr) 57px}
+  .asset-label strong,.last-px {font-size:12px}
+  .day-pct {font-size:11px;min-width:54px}
+  .ticket-content {padding-left:12px;padding-right:12px}
+  .ticket-input {padding:0 9px}
+  .order-types {gap:3px}
+  .order-types button {font-size:11px}
+  .chart-toolbar {padding-left:9px;padding-right:8px}
+  .chart-toolbar button {padding-left:6px;padding-right:6px}
+  .chart-toolbar .icon-btn {padding:0}
+  .ledger-header {padding:0 8px 0 12px}
+  .ledger-header button[data-tab] {font-size:12px}
+  #ledger-tabs {gap:13px}
+  .ledger-tools {gap:0}
+  .ledger-tools .icon-btn {width:27px}
+  .data-grid th,.data-grid td {padding-left:5px;padding-right:5px}
+  .data-grid tr>*:first-child {padding-left:10px}
+  .data-grid tr>*:last-child {padding-right:10px}
+  .ticket-extra button {font-size:11px}
+  .data-grid {font-size:11px}
+}
+@media(min-width:980px) and (max-width:1070px) {
+  .desk {--watch:210px;--ticket:247px}
+  .review-box {display:none}
+  .account {grid-template-columns:1.58fr 1fr 1fr 1.25fr .65fr}
+  .quote-more {display:none}
+  .ticker-title {max-width:92px}
+  .quote-fields {grid-template-columns:repeat(2,minmax(83px,1fr))}
+  .quote-fields span {gap:3px}
+  .chart-options,.plot-controls {gap:3px}
+  .desk-tools .help-btn {display:none}
+  .quote-top {gap:9px}
+}
+@media(max-width:979px) {
+  .desk {--gutter:8px;--header:94px;--stats:70px;--nav:calc(58px + env(safe-area-inset-bottom));
+    min-height:635px;grid-template-rows:var(--header) var(--stats) minmax(0,1fr) var(--nav);padding-bottom:0}
+  .desk-header {display:grid;grid-template-columns:auto 1fr;grid-template-rows:45px 46px;gap:0 4px;padding:0 13px;align-content:center}
+  .desk-tools {justify-self:end;gap:2px}
+  .desk-brand {gap:10px}
+  .home-btn {font-size:16px;gap:7px}
+  .mode-label {font-size:11px;height:22px;padding:0 6px}
+  .transport {grid-row:2;grid-column:1/-1;justify-content:center;gap:8px;border-top:1px solid var(--hair);padding-top:3px}
+  .transport .date-nav {flex:1;max-width:185px}
+  .transport>button:not(.date-nav) {flex:auto;max-width:104px}
+  .desk-tools button {height:29px}
+  .finish-btn {font-size:12px;padding:0 10px}
+  .account {padding:0 14px;gap:18px;grid-template-columns:1.25fr 1fr 1fr 1fr .62fr}
+  .account .asset-stat>strong {font-size:15px}
+  .account .total-stat>strong {font-size:19px}
+  .account .asset-stat>span:first-child,.account .asset-stat>small {font-size:11px}
+  .account .review-box,.equity-head .spark {display:none}
+  .equity-head {gap:8px;padding-right:8px}
+  .workspace {display:block;position:relative}
+  .desk .workspace>.panel {height:100%;width:100%;display:none}
+  .desk[data-page=chart] .market-chart,.desk[data-page=book] .ledger,.desk[data-page=watch] .watch {display:flex}
+  .desk[data-page=trade] .ticket {display:block}
+  .mobile-nav {display:flex;align-items:stretch;justify-content:space-around;background:var(--panel);border-top:1px solid var(--edge);margin:0 -8px;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+  .mobile-nav button {display:flex;flex-direction:column;color:var(--mute);font-size:11px;gap:4px;flex:1}
+  .mobile-nav button.on {color:var(--gold)}
+  .phone-trade {display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px 13px 13px}
+  .phone-trade button {height:41px;color:#0c1626;border-radius:8px;font-weight:700;font-size:15px}
+  .trade-buy {background:var(--pos)}
+  .trade-sell {background:var(--neg)}
+  .watch-head,.watch-row {grid-template-columns:1.05fr .8fr 1fr minmax(75px,.65fr);gap:14px;padding:0 22px}
+  .wl-mini {display:flex;justify-content:center;color:var(--mute)}
+  .wl-mini svg {width:100%;max-width:98px;height:23px}
+  .watch-row {height:58px;border-bottom:1px solid var(--hair)}
+  .watch-tabs {justify-content:flex-start;gap:16px}
+  .watch-tabs button {font-size:14px;max-width:120px}
+  .market-pulse {padding:13px 21px}
+  .ticket-content {max-width:515px;margin:auto;padding:17px 20px}
+  .ticket-heading h3 {font-size:18px}
+  .ticket-name {font-size:14px;color:var(--gold)}
+  .order-types button {font-size:13px}
+  .quote-fields {max-width:340px}
+  .plot-area .plot-zoom {opacity:.72;bottom:auto;top:0;left:auto;right:1px;transform:none}
+  .plot-area .plot-zoom:has(+ .plot-back:not([hidden])) {opacity:.95}
+  .plot-area .plot-zoom .icon-btn {width:26px;height:22px}
+  [data-do=ledgerSize] {display:none}
+  .desk.large-chart {grid-template-rows:var(--header) minmax(0,1fr)}
+  .large-chart .mobile-nav,.large-chart .account,.large-chart .phone-trade {display:none}
+  .large-chart .quote-fields {display:grid;gap:6px 12px}
+  .large-chart .quote-top {gap:15px}
+  .settled .phone-trade {display:none}
+  .settled .transport>button:not(.date-nav) {display:none}
+  .settled .transport .date-nav {max-width:100%}
+  .settled .rate {display:none}
+}
+@media(max-width:749px) {
+  .account {grid-template-columns:1.2fr 1fr 1fr 1fr;gap:9px;padding:0 12px}
+  .position-stat {display:none}
+  .quote-more {display:none}
+  .account .total-stat>strong {font-size:17px}
+  .account .asset-stat:not(.total-stat)>strong {font-size:14px}
+  .quote-top {gap:16px;padding:13px}
+  .quote-fields {gap:4px 9px;grid-template-columns:repeat(2,minmax(85px,1fr))}
+  .quote-fields b {font-size:12px}
+  .quote-fields span {font-size:11px}
+  .ticker-sub {font-size:11px}
+  .heatmap {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .report-summary {align-items:flex-start}
+  .large-chart .quote-fields {display:grid;gap:6px}
+}
+@media(max-width:605px) {
+  .desk {--stats:68px;--header:92px;--gutter:6px;--nav:calc(53px + env(safe-area-inset-bottom));min-height:600px}
+  .desk-header {grid-template-rows:42px 47px;padding:0 10px}
+  .desk-header .icon-btn {width:29px;height:29px}
+  .home-btn {font-size:15px;gap:6px}
+  .desk-brand,.desk-tools {gap:4px}
+  .mode-label {font-size:10px;padding:0 5px;margin-left:4px}
+  .finish-btn {padding:0 8px;margin-left:2px;gap:4px}
+  .transport {gap:6px;justify-content:space-between;padding-top:4px}
+  .transport .date-nav {font-size:14px;max-width:none;flex:0 0 auto;margin:0 3px 0 0}
+  .clock-date {gap:4px}
+  .clock-date i {font-size:10px}
+  .transport>button:not(.date-nav) {flex:auto;padding:0 8px;font-size:12px;min-width:31px;height:32px}
+  .transport .play-btn span,.transport .jump-btn span,.transport .week-btn {display:none}
+  .transport .step-btn {gap:4px}
+  .rate select {width:54px;height:32px;font-size:13px;padding:0 16px 0 5px}
+  .rate svg {right:5px}
+  .account {grid-template-columns:1.2fr 1fr 1fr;gap:9px;padding:0 11px}
+  .account .free-cash {display:none}
+  .account .total-stat>strong {font-size:clamp(15px,4vw,18px)}
+  .account .asset-stat:not(.total-stat)>strong {font-size:clamp(12px,3.5vw,15px)}
+  .equity-head {gap:2px;overflow:hidden;padding:0 2px 0 0;height:auto}
+  .equity-head>svg:last-child {display:none}
+  .total-stat .num {white-space:nowrap}
+  .account .asset-stat>span:first-child,.account .asset-stat>small {font-size:10px}
+  .total-stat span:first-child:after {content:" ›";color:var(--gold)}
+  .panel,.account {border-radius:9px}
+  .quote-top,.large-chart .quote-top {display:grid;grid-template-columns:1fr auto;gap:10px 18px;padding:12px 13px 10px}
+  .quote-name,.quote-price {gap:2px}
+  .ticker-title {font-size:17px}
+  .quote-price {font-size:12px;text-align:right}
+  .quote-price strong {font-size:21px}
+  .quote-fields,.large-chart .quote-fields {display:flex;gap:8px;grid-column:1/3;justify-content:space-between;max-width:100%;margin:0}
+  .quote-fields span,.large-chart .quote-fields span {gap:4px;display:grid;font-size:10px}
+  .quote-fields span:last-child {text-align:right}
+  .quote-fields b {font-size:12px}
+  .chart-toolbar {padding:4px 7px;gap:2px;min-height:37px}
+  .plot-controls,.chart-options {gap:2px}
+  .chart-toolbar button,.select-small select {font-size:11px;padding:0 5px;height:26px}
+  .chart-toolbar .icon-btn {width:24px;padding:0}
+  .chart-toolbar select {padding-right:16px}
+  .watch-head,.watch-row {grid-template-columns:1.05fr .7fr 1fr 68px;padding:0 13px;gap:8px}
+  .watch-tabs {gap:5px}
+  .watch-tabs button {font-size:13px}
+  .watch-row {height:53px}
+  .last-px {font-size:13px}
+  .watch-row .day-pct {font-size:13px}
+  .watch-head button {font-size:11px}
+  .ticket-content {gap:13px;padding:14px 16px}
+  .ticket-extra {margin-top:0}
+  .ledger-header {padding:0 6px 0 12px}
+  #ledger-tabs {gap:14px}
+  #ledger-tabs button {font-size:12px;gap:3px}
+  .ledger-tools .icon-btn {width:26px}
+  .data-grid td,.data-grid th {padding-left:7px;padding-right:7px}
+  .data-grid tr>*:first-child {padding-left:11px}
+  .data-grid tr>*:last-child {padding-right:11px}
+  .ledger .data-grid tr>*:first-child {position:sticky;left:0;background:#101b2c;z-index:1}
+  .ledger .data-grid tr>th:first-child {z-index:2}
+  .ledger .data-grid th {font-size:10px}
+  .ledger .data-grid td {font-size:12px;height:54px}
+  .log-row {display:grid;grid-template-columns:auto auto 1fr;gap:5px 8px;padding:11px 14px}
+  .log-row .log-name {justify-self:start}
+  .log-row>span {grid-column:1/-1}
+  .brief-list {padding:3px 14px}
+  .brief-line {padding:8px 0;gap:6px}
+  .brief-line>div {width:100%;gap:14px}
+  .mobile-nav {margin:0 -6px}
+  .modal {border-radius:13px;max-height:94vh;max-height:94dvh}
+  .modal-head,.modal-foot {padding:11px 15px;gap:7px}
+  .modal-head h2 {font-size:16px}
+  .modal-head button {margin-right:-5px}
+  .modal-main {padding:14px 15px}
+  .help-tabs,.overview-head {top:-14px}
+  .modal-foot button {height:35px;font-size:12px;padding:0 11px}
+  .modal-foot .icon-btn {width:27px;padding:0}
+  .settings-links button {padding:0 5px}
+  .report-summary {display:block}
+  .round-meta {font-size:11px}
+  .final-score {font-size:17px}
+  .benchmark-result {display:flex;gap:8px;align-items:center;font-size:13px}
+  .benchmark-result strong {margin:0}
+  .nav-frame {padding:4px 8px}
+  .nav-labels {gap:5px}
+  .nav-readout {font-size:10px;gap:3px 10px}
+  .nav-readout time {width:100%}
+  .nav-labels button {font-size:10px}
+  .score-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .score-grid span,.period-perf span {font-size:11px}
+  .score-grid strong {font-size:14px}
+  .period-perf {gap:4px;grid-template-columns:repeat(3,1fr)}
+  .period-perf strong {font-size:12px}
+  .heatmap {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .heat-item {font-size:11px}
+  .heat-item b {font-size:12px}
+  .overview-head {gap:6px}
+  .overview-head select {font-size:11px;padding:6px}
+  .overview-head .chips {gap:3px}
+  .overview-head .chip {font-size:11px;min-width:33px}
+  .heat-sub {font-size:11px;gap:8px}
+  .slot {padding:10px;gap:8px}
+  .slot p {font-size:11px}
+  .slot div {font-size:12px}
+  .slot>b {font-size:16px}
+}
+@media(max-width:380px) {
+  .desk-header {padding:0 8px}
+  .desk-brand {gap:0}
+  .desk-tools {gap:1px}
+  .desk-tools .help-btn {display:none}
+  .transport {gap:4px}
+  .clock-date svg {display:none}
+  .chart-options .ma-btn {display:none}
+  .transport>button:not(.date-nav) {padding:0 5px}
+  .account {gap:5px;padding:0 6px}
+  .account .asset-stat:not(.total-stat)>strong {font-size:11px}
+  .account .total-stat>strong {font-size:14px}
+  .quote-top {padding-left:10px;padding-right:10px}
+  .watch-row,.watch-head {gap:4px;padding:0 10px;grid-template-columns:1fr .55fr 1fr 65px}
+  #ledger-tabs {gap:10px}
+  #ledger-tabs button {font-size:11px}
+  .modal-foot button {padding:0 7px}
+  .heatmap {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .form-dialog .chips {gap:4px}
+}
+@media(max-width:979px) and (max-height:700px) {
+  .desk {--header:83px;--stats:61px;--nav:50px}
+  .desk-header {grid-template-rows:38px 42px}
+  .phone-trade {padding:5px 10px 9px}
+  .phone-trade button {height:35px}
+  .quote-top {gap:5px 9px;padding:8px 12px}
+  .chart-toolbar {min-height:33px;padding-top:2px;padding-bottom:2px}
+}

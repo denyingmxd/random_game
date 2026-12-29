@@ -10,6 +10,7 @@
   const names = new Map([
     ['', 'hall'], ['武汉漫游', 'wuhan'], ['bubble_shoot', 'bubble'], ['cvpr_lab', 'cvpr'],
     ['2D割草', 'orchard'], ['baoan_shoot', 'baoan'], ['雷电', 'flight'], ['macau_nightime', 'macau'],
+    ['market_sim', 'market'],
   ])
   let path
   try { path = decodeURIComponent(location.pathname.slice(prefix.length)) } catch { return }

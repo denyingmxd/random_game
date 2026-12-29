@@ -1,0 +1,59 @@
+.day-link {text-align:left;padding:0;gap:2px;white-space:normal;min-width:0;justify-content:flex-start}
+.day-link>span {display:flex;align-items:center;gap:6px}
+.day-link svg {color:var(--gold)}
+@media(hover:hover) {.day-link:hover>span {color:var(--pale)}}
+.modal.calendar {width:min(630px,96vw)}
+.cal-controls {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.cal-controls>.row {gap:3px}
+#monthKey {height:34px;background:var(--base);color:var(--text);border-radius:7px;font-size:15px;font-weight:600;padding:0 8px;border:1px solid var(--edge)}
+#monthScore {text-align:right;font-size:14px}
+#monthScore small,.cal-key {color:var(--mute);font-size:12px}
+#pnlDays {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:stretch;text-align:center;margin:15px 0}
+#pnlDays>small {color:var(--mute);font-size:12px;padding:2px 0 4px}
+#pnlDays button,.cal-inactive {display:flex;flex-direction:column;align-items:center;justify-content:center;height:49px;gap:1px;padding:0;
+  border:1px solid transparent;background:#1a2a3e;border-radius:7px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cal-inactive {font-size:11px;background:#101a29;color:var(--weak)}
+#pnlDays button.pos {background:var(--posbg);color:var(--pos)}
+#pnlDays button.neg {background:var(--negbg);color:var(--neg)}
+#pnlDays button[aria-pressed=true] {border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#pnlDays button span {position:relative;color:var(--soft)}
+#pnlDays button[aria-pressed=true] span {color:var(--pale)}
+#pnlDays i,.cal-key i {background:var(--gold);display:inline-block;height:4px;width:4px;border-radius:100%}
+#pnlDays i {position:absolute;top:40%;left:calc(100% + 4px)}
+.cal-key {margin-right:auto;display:flex;align-items:center;gap:6px}
+@media(hover:hover) {#pnlDays button:hover {border-color:var(--goldline);filter:brightness(1.25)}}
+.cal-statement {color:var(--soft);font-size:13px;padding:15px 17px 9px;background:var(--base);border-radius:10px}
+.cal-statement .between {flex-wrap:wrap;gap:4px}
+.cal-statement .between time {color:var(--text);font-weight:600;font-size:14px}
+.cal-summary,.cal-story,.cal-idle,.cal-log,.cal-footnote {font-size:12px;color:var(--mute);margin:5px 0;line-height:1.7}
+.cal-summary span {color:var(--soft)}
+.cal-story {color:var(--pale);display:flex;gap:6px;align-items:center;margin:12px 0}
+.cal-idle {text-align:center;padding:16px 0}
+.cal-statement h3 {font-size:12px;color:var(--mute);font-weight:500;border-top:1px solid var(--edge);margin:10px 0 4px;padding-top:10px}
+.cal-entry {display:flex;justify-content:space-between;align-items:center;padding:4px 0;gap:7px}
+.cal-entry small {color:var(--mute);font-size:11px}
+.cal-retry {margin-top:10px}
+.cal-log span {font-weight:600;color:var(--soft);margin-right:5px}
+.cal-footnote {font-size:11px;margin-top:12px}
+@media(max-width:545px) {
+  .calendar .modal-main {padding:12px}
+  .cal-controls {gap:6px}
+  .cal-controls>.row {gap:0}
+  .cal-controls .icon-btn {width:29px;height:33px}
+  #monthKey {font-size:13px;padding:0 4px}
+  #monthScore {font-size:11px;flex:1;min-width:118px}
+  #monthScore small {font-size:10px}
+  #pnlDays {gap:4px}
+  #pnlDays button,.cal-inactive {font-size:11px;height:43px;border-radius:5px}
+  #pnlDays button b {font-size:clamp(8px,2.48vw,11px);letter-spacing:-.02em}
+  .cal-statement {padding:11px 10px 7px;font-size:12px}
+  .cal-statement .between time {font-size:12px}
+  .cal-entry small {font-size:10px}
+}
+@media(max-width:365px) {
+  .calendar .modal-main {padding-inline:9px}
+  #pnlDays {gap:3px}
+  #monthScore {min-width:108px}
+  .cal-key {font-size:10px}
+  .cal-statement .between time {font-size:11px}
+}
