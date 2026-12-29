@@ -1,0 +1,17 @@
+{
+  "name": "baoan-after-rain",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node qa/rules.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.10"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

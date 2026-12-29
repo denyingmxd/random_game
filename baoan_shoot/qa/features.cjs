@@ -1,0 +1,100 @@
+const test = require('./browser.cjs')
+const assert = require('node:assert/strict')
+test(
+  async (p, shot, wait) => {
+    const step = async (n = 1) => p.evaluate((n) => demo.advance(n), n)
+    const key = async (k) => {
+      await p.keyboard.press(k)
+      return step()
+    }
+    await p.evaluate(() => {
+      // Inspect generated PNG in memory; no system download.
+      HTMLAnchorElement.prototype.click = async function () {
+        if (!this.download.endsWith('.png')) return
+        const img = new Image()
+        img.src = this.href
+        await img.decode()
+        const c = document.createElement('canvas')
+        c.width = c.height = 8
+        const ctx = c.getContext('2d')
+        ctx.drawImage(img, 0, 0, 8, 8)
+        const pixels = ctx.getImageData(0, 0, 8, 8).data
+        window.snapshot = [img.width, img.height, new Set(pixels).size]
+      }
+    })
+    await p.click('[data-action="free"]')
+    await step(2)
+    await p.evaluate(() => {
+      demo.g.ui.hint('')
+    })
+    await shot('tour')
+    assert.equal(await key('g'), 'photo')
+    const time = await p.evaluate(() => demo.sim.time)
+    await p.click('[data-look="1"]')
+    await p.mouse.click(672, 306)
+    await p.mouse.wheel({ deltaY: -18 })
+    await step()
+    await p.mouse.move(704, 388)
+    await p.mouse.down()
+    await p.mouse.move(642, 414, { steps: 5 })
+    await p.mouse.up()
+    await step()
+    await shot('photo')
+    const snap = async () => {
+      await p.evaluate(() => (window.snapshot = null))
+      await p.click('[data-cmd="snap"]')
+      await p.waitForFunction(() => window.snapshot)
+      const result = await p.evaluate(() => window.snapshot)
+      console.log('Saved photo', result)
+      assert(result[2] > 50)
+      await wait(400)
+    }
+    await snap()
+    assert.equal(await p.evaluate(() => demo.sim.time), time)
+    assert.equal(await key('Escape'), 'pause')
+    await p.click('[data-action="settings"]')
+    await p.click('[data-quality="2"]')
+    await p.click('[data-opt="first"]')
+    await p.click('[data-action="close"]')
+    await p.click('[data-action="resume"]')
+    await step(13)
+    await p.evaluate(() => demo.g.ui.hint(''))
+    await shot('ultra')
+    await key('g')
+    await step()
+    await snap()
+    await key('g')
+    await step()
+    await key('Escape')
+    await p.click('[data-action="settings"]')
+    await p.click('[data-action="restore"]')
+    await p.click('[data-quality="0"]')
+    await p.click('[data-opt="rain"]')
+    await p.click('[data-action="close"]')
+    await p.click('[data-action="resume"]')
+    await step(16)
+    await shot('lite')
+    await p.keyboard.down('d')
+    await step(77)
+    await p.keyboard.up('d')
+    await key('e')
+    await step()
+    console.log('Car', await p.evaluate(() => [demo.sim.p.driving, demo.sim.p.x, demo.sim.p.z]))
+    await key('t')
+    await p.keyboard.down('w')
+    await step(120)
+    await p.keyboard.up('w')
+    assert.equal(await p.evaluate(() => demo.g.circuit.started), true)
+    await p.keyboard.down('Space')
+    await step(60)
+    await p.keyboard.up('Space')
+    await key('e')
+    assert.equal(await p.evaluate(() => demo.g.circuit.running || demo.sim.p.driving), false)
+    await key('Escape')
+    await p.click('[data-action="menu"]')
+    await step()
+    console.log('Features OK')
+  },
+  1280,
+  720,
+)

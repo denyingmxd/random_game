@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#08101a">
+<title>湾区夜巡 · AFTER RAIN | 宝安中心与港中深</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23091621' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffc463' d='M10 10H5L2 26h5zm9-6h-5L9 26h5zm6 4h5l-5 18h-8z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
+<symbol id="mark" viewBox="0 0 44 36"><path d="M0 28 6 10l8-3-6 18zM11 24l7-21 9-3-8 23zM22 23l6-16 7 3-5 14zM33 24l3.5-9 6.8 2-3.6 10zM0 33q20-13 43-2l-7 4Q22 27 0 33Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M9.9 3h4.2l.6 2.4 1.8 1 2.4-.6 2.2 3.7-1.8 1.8v1.6l1.8 1.8-2.2 3.7-2.4-.6-1.8 1-.6 2.4H9.9l-.6-2.4-1.8-1-2.4.6-2.2-3.7 1.8-1.8v-1.6L2.9 9.5l2.2-3.7 2.4.6 1.8-1z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="1.5"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8.5 15.3h7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="path" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10q0 4.3-7.5 12Q4.5 14.3 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path d="M17.7 15a4.5 4.5 0 1 0 .3-9A6.3 6.3 0 0 0 6 7.6a3.9 3.9 0 0 0-.3 7.6M8 13l-3 7m8-7-3 7m8-7-3 7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M2 18h20M5 22h14M6.5 15a5.5 5.5 0 1 1 11 0M12 1v4M2 6l3 3M22 6l-3 3M1 14h2m18 0h2"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><path d="M6 3h12c0 9-1 12-6 12S6 11 6 3ZM6 5H2q0 6 5.5 6M18 5h4q0 6-5.5 6M12 15v5m-5 1h10"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 4v16m6-16v16" stroke-width="3.8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9h4M5 12h4m6-3h4m-4 3h4"/></symbol>
+<symbol id="drone" viewBox="0 0 24 24"><path d="M2 6h6m8 0h6M5 6v5l4 2m10-7v5l-4 2M8 10h8l-1 6H9l-1-6ZM9 14l-4 4m10-4 4 4"/><circle cx="12" cy="18" r="2"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></symbol>
+</defs></svg>
+<canvas id="view" aria-label="深圳街区与校园 3D 场景"></canvas>
+<canvas id="hud" hidden></canvas>
+<div id="ui" hidden>
+ <div id="home" hidden>
+  <div class="brand"><svg class="logo"><use href="#mark"/></svg><div><b>深圳 · 宝安中心</b><small>SHENZHEN &nbsp; / &nbsp; BAO'AN</small></div></div>
+  <section class="home-copy">
+   <div class="wordmark">
+    <h1>湾区夜巡</h1>
+    <div class="ename"><i></i><span>AFTER RAIN</span><i></i></div>
+   </div>
+   <div class="mapline"><b>选择地图</b><i></i><span id="routeTag"></span></div>
+   <div class="atlas" role="group" aria-label="选择地图">
+    <button data-map="baoan" aria-pressed="true" aria-label="宝安中心，壹方城与欢乐港湾">
+      <img data-postcard="baoan" alt=""><small>01</small><strong>宝安中心</strong><svg><use href="#check"/></svg>
+    </button>
+    <button data-map="campus" aria-pressed="false" aria-label="香港中文大学（深圳），下园与上园">
+      <img data-postcard="campus" alt=""><small>02</small><strong>香港中文大学（深圳）</strong><svg><use href="#check"/></svg>
+    </button>
+   </div>
+   <div class="actions">
+    <div class="mode" role="group" aria-label="行动难度">
+      <b>难度</b><button data-diff="0">轻松</button><button data-diff="1" aria-pressed="true">标准</button><button data-diff="2">硬核</button>
+    </div>
+    <button class="bar main" data-action="mission"><svg><use href="#target"/></svg>开始行动<span class="tag" id="missionName"></span><svg class="right"><use href="#arrow"/></svg></button>
+    <button class="bar" data-action="job"><svg><use id="jobIcon" href="#drone"/></svg><span id="jobTitle"></span><span class="tag" id="jobInfo"></span></button>
+    <button class="bar" data-action="endless"><svg><use href="#pulse"/></svg>极限增援<span class="tag" id="endlessInfo">无尽波次 · 每三波首领</span></button>
+    <button class="bar" data-action="free"><svg><use href="#path"/></svg>自由巡游<span class="tag" id="freeInfo">街景摄影  /  计时赛</span></button>
+   </div>
+  </section>
+  <div class="foot">
+    <div><button class="text" data-action="help"><svg><use href="#keys"/></svg>操作指南</button><i></i><button class="text" data-action="album"><svg><use href="#camera"/></svg><span id="stampTally">街景图鉴</span></button><i></i><button class="text" data-action="records"><svg><use href="#medal"/></svg><span id="best">挑战与纪录</span></button></div>
+    <div class="weather"><svg><use href="#rain"/></svg>小雨 <i></i> 20:47 <i></i> 壹方城广场</div>
+  </div>
+ </div>
+ <nav id="nav" hidden>
+   <button class="ic" data-action="mute" title="静音" aria-label="静音"><svg><use href="#sound"/></svg></button>
+   <button class="ic" data-action="settings" title="设置" aria-label="设置"><svg><use href="#cog"/></svg></button>
+   <button class="ic" data-action="full" title="全屏 (F)" aria-label="全屏"><svg><use href="#full"/></svg></button>
+ </nav>
+ <div id="dialog" hidden></div>
+ <div id="sheet" hidden></div>
+ <div id="toast" hidden role="status"></div>
+ <div id="fps" hidden></div>
+</div>
+<div id="load">
+ <svg class="logo"><use href="#mark"/></svg>
+ <strong>湾区夜巡</strong>
+ <div class="line"><i></i></div><p id="loading">正在载入深圳街景</p>
+ <noscript>请允许本地页面运行 JavaScript，再用 Chrome 打开游戏。</noscript>
+</div>
+<script type="application/json" id="media">/*MEDIA*/</script>
+<script>/*GAME*/</script><!--NOTICES-->
+</body></html>
