@@ -15,6 +15,7 @@
 *.mp3 binary
 *.wav binary
 *.mp4 binary
+*.cmd text eol=crlf
 *.gz binary
 *.zip binary
 /*/index.html linguist-generated=true

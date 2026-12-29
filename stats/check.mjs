@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
+import {collect, section} from './report.mjs'
 
 const source = readFileSync(new URL('../arcade/visits.js', import.meta.url), 'utf8')
 const site = 'https://denyingmxd.github.io/random_game/'
@@ -87,3 +88,29 @@ openPage('',{private:true,from:'https://unrelated.example/file?code=x'})
 expect('hall/unknown/other')
 assert.equal(storage.size,1)
 console.log('OK · 8 pages, allowed fields only, privacy controls, hidden tabs and offline mode')
+
+const sample = {
+  total:13,
+  byPage:{
+    '/random_game/v1/hall/first/direct':2,
+    '/random_game/v1/cvpr/repeat/inside':3,
+    '/random_game/v1/macau/unknown/github':1,
+    '/random_game/v1/unlisted/first/direct':2,
+    '/elsewhere':5
+  },
+  byDay:[{day:'2026-01-01',value:13}],
+  byCountry:{CN:10,XX:3},
+  byBrowser:{'<img onerror="alert(1)">':13}
+}
+const metrics = collect(sample)
+assert.equal(metrics.hits,6)
+assert.equal(metrics.visitors,2)
+assert.equal(metrics.unknown,1)
+assert.equal(metrics.games.get('macau'),1)
+assert.equal(metrics.sources.get('inside'),3)
+const markup = section(sample,7,new Date('2026-01-01T12:00:00Z'))
+assert.ok(!markup.includes('<img') && markup.includes('&lt;img'))
+assert.ok(markup.includes('2025-12-26') && markup.includes('2026-01-01'))
+assert.equal(collect({total:0,byDay:[]}).hits,0)
+assert.throws(()=>collect({error:'not available'}))
+console.log('OK · reporting scope, unrecognized paths, escaped labels and UTC dates')
