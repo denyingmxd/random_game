@@ -1,0 +1,20 @@
+# Keep the standalone HTML files byte-identical to their packaged copies.
+* text=auto
+**/index.html -text
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.html.in text eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.gz binary
+*.zip binary
+/*/index.html linguist-generated=true

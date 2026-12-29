@@ -1,0 +1,27 @@
+# Local dependencies and build caches
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+.npmrc
+.netrc
+
+# Intermediate audio-generation data. The playable audio is already included.
+/baoan_shoot/assets/original/music-*.dat

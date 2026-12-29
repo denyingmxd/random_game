@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <title>Random Game · 游戏大厅</title>
+  <meta name="description" content="六个打开浏览器就能玩的单人游戏。漫游武汉，探索深圳，保卫果园，或是用 50 天完成一篇 CVPR 投稿。可下载单个 HTML 离线游玩。">
+  <meta property="og:title" content="Random Game · 游戏大厅">
+  <meta property="og:description" content="挑一款直接开玩，也可以下载 HTML 离线玩。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://denyingmxd.github.io/random_game/">
+  <meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/science.webp">
+  <link rel="icon" type="image/svg+xml" href="./arcade/pad.svg">
+  <link rel="stylesheet" href="./arcade/hall.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5c0-1.6 1.42-2.32 2.7-1.58l11.66 7a1.81 1.81 0 0 1 0 3.16l-11.66 7C7.42 21.32 6 20.6 6 19Z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.1 8.9c.47-3.34 6.1-3.32 5.94.16-.13 2.66-3.04 2.52-3.04 4.62M12 17h.01"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8h.01m4 4h.01m4 4h.01M16 8h.01M8 16h.01" stroke-width="2.65"/></g></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap navigation">
+      <div class="brand"><img src="./arcade/pad.svg" width="41" height="34" alt="">Random<span>Game</span></div>
+      <nav aria-label="关于游戏厅">
+        <button type="button" class="help interactive" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true" width="18" height="18"><use href="#help"/></svg>游玩说明</button>
+        <a href="https://github.com/denyingmxd/random_game" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="15" height="15"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>游戏大厅</h1>
+      <button type="button" id="random" class="interactive"><svg aria-hidden="true" width="21" height="21"><use href="#dice"/></svg>随机玩一个</button>
+    </div>
+    <section class="shelf" aria-label="六款独立游戏">
+      <article class="game wuhan">
+        <a class="launch" href="./武汉漫游/index.html" aria-label="开始游戏　武汉漫游" aria-describedby="about0">
+          <div class="scene">
+            <img class="art" src="./arcade/wuhan.webp" alt="" width="800" height="450" fetchpriority="high">
+            <span class="category">城市漫游</span>
+          </div>
+          <div class="caption"><div><h2>武汉漫游</h2><p id="about0">沿长江开车、乘船，飞越武汉三镇。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./武汉漫游/index.html" download="武汉漫游.html" aria-label="下载武汉漫游的离线 HTML，26.4 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 26.4 MB</span>
+        </a>
+      </article>
+      <article class="game bubble">
+        <a class="launch" href="./bubble_shoot/index.html" aria-label="开始游戏　泡泡大作战" aria-describedby="about1">
+          <div class="scene">
+            <img class="art" src="./arcade/bubble.webp" alt="" width="800" height="450" fetchpriority="high">
+            <span class="category">卡通射击</span>
+          </div>
+          <div class="caption"><div><h2>泡泡大作战</h2><p id="about1">带上水枪，挑战五张地图里的首领。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./bubble_shoot/index.html" download="泡泡大作战.html" aria-label="下载泡泡大作战的离线 HTML，3.8 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 3.8 MB</span>
+        </a>
+      </article>
+      <article class="game science">
+        <a class="launch" href="./cvpr_lab/index.html" aria-label="开始游戏　截稿前夜" aria-describedby="about2">
+          <div class="scene">
+            <img class="art" src="./arcade/science.webp" alt="" width="800" height="450" fetchpriority="high">
+            <span class="category">科研模拟</span>
+          </div>
+          <div class="caption"><div><h2>截稿前夜</h2><p id="about2">用 50 天从 CNN 新手走到 CVPR 投稿。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./cvpr_lab/index.html" download="截稿前夜.html" aria-label="下载截稿前夜的离线 HTML，5.9 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 5.9 MB</span>
+        </a>
+      </article>
+      <article class="game orchard">
+        <a class="launch" href="./2D割草/index.html" aria-label="开始游戏　果园守卫战" aria-describedby="about3">
+          <div class="scene">
+            <img class="art" src="./arcade/orchard.webp" alt="" width="800" height="450">
+            <img class="actors" src="./arcade/party.webp" alt="" width="720" height="240">
+            <span class="category">生存割草</span>
+          </div>
+          <div class="caption"><div><h2>果园守卫战</h2><p id="about3">选职业、配技能，闯过 20 关保卫果园。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./2D割草/index.html" download="果园守卫战.html" aria-label="下载果园守卫战的离线 HTML，2.3 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 2.3 MB</span>
+        </a>
+      </article>
+      <article class="game night">
+        <a class="launch" href="./baoan_shoot/index.html" aria-label="开始游戏　湾区夜巡" aria-describedby="about4">
+          <div class="scene">
+            <img class="art" src="./arcade/night.webp" alt="" width="800" height="450">
+            <span class="category">战术射击</span>
+          </div>
+          <div class="caption"><div><h2>湾区夜巡</h2><p id="about4">在宝安中心和港中深巡游，追击无人机。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./baoan_shoot/index.html" download="湾区夜巡.html" aria-label="下载湾区夜巡的离线 HTML，11.5 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 11.5 MB</span>
+        </a>
+      </article>
+      <article class="game flight">
+        <a class="launch" href="./雷电/index.html" aria-label="开始游戏　雷电 · 破晓航线" aria-describedby="about5">
+          <div class="scene">
+            <img class="art" src="./arcade/flight.webp" alt="" width="800" height="450">
+            <span class="category">弹幕飞行</span>
+          </div>
+          <div class="caption"><div><h2>雷电 · 破晓航线</h2><p id="about5">驾驶战机穿过弹幕，迎战烬日天凰。</p></div>
+            <span class="enter"><svg aria-hidden="true" width="20" height="20"><use href="#play"/></svg></span>
+          </div>
+        </a>
+        <a class="download" href="./雷电/index.html" download="雷电-破晓航线.html" aria-label="下载雷电 · 破晓航线的离线 HTML，5.1 MB">
+          <svg aria-hidden="true" width="18" height="18"><use href="#download"/></svg><span aria-hidden="true">下载 HTML · 5.1 MB</span>
+        </a>
+      </article>
+    </section>
+    <footer><svg aria-hidden="true" width="17" height="17"><use href="#monitor"/></svg><span>推荐使用电脑 Chrome</span><i></i><span>进度保存在当前浏览器</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="dialog-head"><h2 id="guideTitle">游玩说明</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
+    <div class="manual">
+      <p>点封面直接玩，想换游戏时用浏览器返回。两款射击游戏如锁定了鼠标，可先按 <kbd>Esc</kbd> 释放。</p>
+      <dl>
+        <div><dt>武汉漫游</dt><dd>按 M 规划路线，按 G 选观光行程。</dd></div>
+        <div><dt>泡泡大作战</dt><dd>选场景和难度，按 WASD 移动，鼠标瞄准。</dd></div>
+        <div><dt>截稿前夜</dt><dd>每天做一个选择，审稿后回复并查看最终决定。</dd></div>
+        <div><dt>果园守卫战</dt><dd>点击地面或按 WASD 移动，自动攻击，空格冲刺。</dd></div>
+        <div><dt>湾区夜巡</dt><dd>需要键盘和鼠标。按 M 看地图，靠近目标按 E 互动。</dd></div>
+        <div><dt>雷电 · 破晓航线</dt><dd>拖动或按方向键移动，自动开火，空格释放雷暴。</dd></div>
+      </dl>
+      <p id="offline-tip"><b>离线游玩</b>　点封面右上角 <svg aria-hidden="true" width="16" height="16"><use href="#download"/></svg> 下载 HTML。用电脑 Chrome 直接打开，网页和下载版的进度各自保存。</p>
+      <p><b>设备建议</b>　《湾区夜巡》需要键盘和鼠标。三款 3D 游戏需要 WebGL 2，《武汉漫游》首次加载需要一点时间。手机可以先试《截稿前夜》或《雷电》。 </p>
+    </div>
+  </dialog>
+  <script>
+    const guide = document.getElementById('guide');
+    const entries = Array.from(document.querySelectorAll('.launch'));
+    document.querySelector('.help').addEventListener('click', () => guide.showModal());
+    guide.addEventListener('click', event => {
+      if (event.target === guide) {
+        const r = guide.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) guide.close();
+      }
+    });
+    document.getElementById('random').addEventListener('click', () => {
+      const selected = entries[Math.floor(Math.random() * entries.length)];
+      selected.click();
+    });
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('a.download').forEach(link => link.remove());
+      document.getElementById('offline-tip').textContent = '你正在使用离线版。每个游戏都在自己的文件夹里，单独复制其中的 index.html 就能分享。';
+    }
+    document.body.classList.add('ready');
+  </script>
+</body>
+</html>
