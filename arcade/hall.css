@@ -154,6 +154,88 @@ kbd { background: #33374b; border-radius: 5px; padding: 2px 5px }
   .caption { padding-inline: 13px }
   footer svg { display: none }
 }
+[hidden] { display: none !important }
+#support-title { display: inline-flex; align-items: center; gap: 7px }
+#open-support { color: #ffd9df }
+#open-support svg, #support-title svg { color: #ff92aa; fill: #ff829e33 }
+.hall-actions { display: flex; align-items: center; gap: 12px }
+#open-share, .send, .save-code {
+  min-height: 41px; border-radius: 12px; padding: 0 16px;
+  align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid #ffffff26; background: #ffffff08; font-size: 14px; font-weight: 600;
+}
+.mobile-repo { display: none }
+.small-dialog { width: min(430px,92vw); overscroll-behavior: contain; max-height: min(92vh,92dvh) }
+.small-dialog .dialog-head { z-index: 1; padding: 12px 18px 12px 22px }
+.small-dialog h2 { font-size: 19px }
+.share-contents, .support-body { padding: 18px 22px 22px; font-size: 14px; line-height: 1.55 }
+.share-contents label { display: block; margin-bottom: 6px; color: #c4c9da }
+.share-contents select, .share-contents textarea {
+  border: 1px solid #ffffff28; border-radius: 10px; font: inherit; color: var(--ink);
+  width: 100%; padding: 10px; background: #11131f; margin-bottom: 16px; height: 46px;
+}
+.share-contents textarea {
+  display: block; font: 14px/1.45 Consolas, "Microsoft YaHei UI", monospace; color: #dce1ff;
+  resize: none; min-height: 46px; overflow-wrap: anywhere; word-break: break-all; cursor: text;
+}
+.share-actions { display: flex; gap: 10px }
+.send, .save-code { display: inline-flex }
+.share-actions .send { flex: 1; min-height: 44px; padding-inline: 5px }
+.send.primary { background: var(--lime); color: #182116 }
+.feedback, .subline, .support-body figcaption { color: #bbbfd3; font-size: 13px }
+.feedback { margin-top: 13px; text-align: center }
+.support-body { text-align: center }
+.support-body p + p { margin-top: 4px }
+.support-body figure { margin: 14px auto 10px }
+#wechat-image {
+  display: block; background: white; padding: 7px; box-sizing: border-box; border-radius: 12px; object-fit: contain;
+  max-width: min(100%, 284px); max-height: max(230px, 43dvh);
+  margin-inline: auto; -webkit-touch-callout: default;
+}
+.support-body figcaption { margin-top: 9px }
+.save-code { color: var(--lime); min-height: 37px; margin-bottom: 7px; border-color: #c3fb683b }
+.support-note { color: #d1d6e7 }
+.support-note button { margin-top: 13px }
+#wechat:not([hidden]) ~ .support-note, #code-error:not([hidden]) ~ .support-note {
+  display: flex; gap: 10px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line);
+  text-align: left; align-items: center; justify-content: space-between; font-size: 13px;
+}
+#wechat:not([hidden]) ~ .support-note button, #code-error:not([hidden]) ~ .support-note button {
+  flex-shrink: 0; font-size: 13px; padding: 0 10px; min-height: 37px; margin-top: 0;
+}
+@media (hover:hover) {
+  #open-support:hover { color: white }
+  #open-support:hover svg { fill: currentColor }
+  #open-share:hover, .send:not(.primary):hover, .save-code:hover { border-color: #c3fb68aa; color: var(--lime) }
+  .send.primary:hover { background: #d7ff97 }
+}
+@media (max-width: 670px) {
+  nav > a { display: none }
+  .mobile-repo { display: inline-flex; align-items: center; gap: 3px; color: #d3dbef }
+  footer { flex-wrap: wrap; row-gap: 10px }
+  .hall-actions { gap: 8px }
+  #open-share { padding-inline: 12px; min-height: 39px; font-size: 13px; gap: 6px }
+  #open-support { gap: 4px }
+  .share-contents, .support-body { padding: 16px }
+  .share-contents select, .share-contents textarea { font-size: 16px }
+}
+@media (max-width: 410px) {
+  footer > svg { display: none }
+  footer { font-size: 11px; gap: 6px }
+  .navigation { gap: 8px }
+  nav { gap: 11px }
+  .heading h1 { font-size: 22px }
+  nav .help svg { display: none }
+  #random, #open-share { padding-inline: 11px }
+}
+@media (max-width: 355px) {
+  nav { gap: 9px }
+  nav > * { font-size: 12px }
+  #open-support svg { width: 15px }
+  .heading h1 { font-size: 20px }
+  #random, #open-share { padding-inline: 9px }
+  footer .mobile-repo { width: 100%; justify-content: center }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
 }

@@ -4,18 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10111b">
-  <title>Random Game · 游戏大厅</title>
+  <title>Random Game 游戏大厅 · 武汉漫游、泡泡大作战、截稿前夜等六款免费网页游戏</title>
+  <link rel="canonical" href="https://denyingmxd.github.io/random_game/">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Random Game">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="六个打开浏览器就能玩的单人游戏。漫游武汉，探索深圳，保卫果园，或是用 50 天完成一篇 CVPR 投稿。可下载单个 HTML 离线游玩。">
   <meta property="og:title" content="Random Game · 游戏大厅">
-  <meta property="og:description" content="挑一款直接开玩，也可以下载 HTML 离线玩。">
+  <meta property="og:description" content="逛武汉、守果园、开战机，或是挑战 50 天投稿 CVPR。六款免费游戏，点开就能玩。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://denyingmxd.github.io/random_game/">
   <meta property="og:image" content="https://denyingmxd.github.io/random_game/arcade/science.webp">
   <link rel="icon" type="image/svg+xml" href="./arcade/pad.svg">
-  <link rel="stylesheet" href="./arcade/hall.css">
+  <link rel="stylesheet" href="./arcade/hall.css?v=2">
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.3 4.16 12.8C-1.2 7.35 5.95-.6 12 6.02 18.05-.6 25.2 7.35 19.84 12.8Z"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.7 10.55 7.6-4.1m-7.6 7.1 7.6 4.1"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h.6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5c0-1.6 1.42-2.32 2.7-1.58l11.66 7a1.81 1.81 0 0 1 0 3.16l-11.66 7C7.42 21.32 6 20.6 6 19Z"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
@@ -28,6 +36,7 @@
     <div class="wrap navigation">
       <div class="brand"><img src="./arcade/pad.svg" width="41" height="34" alt="">Random<span>Game</span></div>
       <nav aria-label="关于游戏厅">
+        <button type="button" id="open-support" class="interactive" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true" width="18" height="18"><use href="#heart"/></svg>支持作者</button>
         <button type="button" class="help interactive" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true" width="18" height="18"><use href="#help"/></svg>游玩说明</button>
         <a href="https://github.com/denyingmxd/random_game" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="15" height="15"><use href="#external"/></svg></a>
       </nav>
@@ -36,7 +45,10 @@
   <main class="wrap">
     <div class="heading">
       <h1>游戏大厅</h1>
-      <button type="button" id="random" class="interactive"><svg aria-hidden="true" width="21" height="21"><use href="#dice"/></svg>随机玩一个</button>
+      <div class="hall-actions">
+        <button type="button" id="open-share" class="interactive" aria-haspopup="dialog" aria-controls="share"><svg aria-hidden="true" width="17" height="17"><use href="#share-icon"/></svg>分享</button>
+        <button type="button" id="random" class="interactive"><svg aria-hidden="true" width="21" height="21"><use href="#dice"/></svg>随机玩一个</button>
+      </div>
     </div>
     <section class="shelf" aria-label="六款独立游戏">
       <article class="game wuhan">
@@ -125,7 +137,7 @@
         </a>
       </article>
     </section>
-    <footer><svg aria-hidden="true" width="17" height="17"><use href="#monitor"/></svg><span>推荐使用电脑 Chrome</span><i></i><span>进度保存在当前浏览器</span></footer>
+    <footer><svg aria-hidden="true" width="17" height="17"><use href="#monitor"/></svg><span>推荐使用电脑 Chrome</span><i></i><span>进度保存在当前浏览器</span><a class="mobile-repo" href="https://github.com/denyingmxd/random_game" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="13" height="13"><use href="#external"/></svg></a></footer>
   </main>
   <dialog id="guide" aria-labelledby="guideTitle">
     <div class="dialog-head"><h2 id="guideTitle">游玩说明</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
@@ -143,19 +155,138 @@
       <p><b>设备建议</b>　《湾区夜巡》需要键盘和鼠标。三款 3D 游戏需要 WebGL 2，《武汉漫游》首次加载需要一点时间。手机可以先试《截稿前夜》或《雷电》。 </p>
     </div>
   </dialog>
+  <dialog id="share" aria-labelledby="share-title" class="small-dialog">
+    <div class="dialog-head"><h2 id="share-title">分享给朋友</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
+    <div class="share-contents">
+      <label for="share-which">选择要分享的游戏</label>
+      <select id="share-which"><option value="">整个游戏大厅</option></select>
+      <label for="share-url">公开链接</label>
+      <textarea id="share-url" rows="2" readonly spellcheck="false"></textarea>
+      <div class="share-actions">
+        <button type="button" id="copy-url" class="send primary"><svg aria-hidden="true" width="17" height="17"><use href="#copy"/></svg>复制链接</button>
+        <button type="button" id="send-url" class="send" hidden><svg aria-hidden="true" width="17" height="17"><use href="#share-icon"/></svg>系统分享</button>
+      </div>
+      <p class="feedback" role="status" id="share-result">对方打开链接就能玩，无需登录。</p>
+    </div>
+  </dialog>
+  <dialog id="support" aria-labelledby="support-title" class="small-dialog">
+    <div class="dialog-head"><h2 id="support-title"><svg aria-hidden="true" width="21" height="21"><use href="#heart"/></svg>支持作者</h2><form method="dialog"><button aria-label="关闭" autofocus><svg aria-hidden="true" width="20" height="20"><use href="#close"/></svg></button></form></div>
+    <div class="support-body">
+      <div id="wechat" hidden>
+        <p>喜欢这些游戏的话，可以用微信请我喝杯咖啡。</p>
+        <p class="subline">金额随意，所有游戏都免费。谢谢你的支持！</p>
+        <figure>
+          <img id="wechat-image" data-src="" alt="作者的微信收款二维码">
+          <figcaption>用微信扫一扫，确认收款人后再付款。</figcaption>
+        </figure>
+        <a class="save-code" id="save-code" download="Random-Game-微信支持.png"><svg aria-hidden="true" width="17" height="17"><use href="#download"/></svg>保存收款码</a>
+        <p class="subline">手机上可长按保存，再用微信扫一扫从相册识别。</p>
+      </div>
+      <p id="code-error" hidden role="status">图片暂时没加载出来，请稍后再试。</p>
+      <div class="support-note">
+        <p>把喜欢的游戏分享给朋友，也是对我的支持。</p>
+        <button type="button" class="send" id="share-from-support"><svg aria-hidden="true" width="17" height="17"><use href="#share-icon"/></svg>分享游戏</button>
+      </div>
+    </div>
+  </dialog>
   <script>
-    const guide = document.getElementById('guide');
     const entries = Array.from(document.querySelectorAll('.launch'));
+    const byId = id => document.getElementById(id);
+    const guide = byId('guide');
+    const share = byId('share');
+    const support = byId('support');
+    const code = byId('wechat-image');
+    const select = byId('share-which');
+    const address = byId('share-url');
+    const feedback = byId('share-result');
+    const website = document.querySelector('link[rel=canonical]').href;
+    const defaultHint = feedback.textContent;
+
+    for (const dialog of [guide, share, support]) {
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      });
+    }
     document.querySelector('.help').addEventListener('click', () => guide.showModal());
-    guide.addEventListener('click', event => {
-      if (event.target === guide) {
-        const r = guide.getBoundingClientRect();
-        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) guide.close();
-      }
+    byId('random').addEventListener('click', () => {
+      entries[Math.floor(Math.random() * entries.length)].click();
     });
-    document.getElementById('random').addEventListener('click', () => {
-      const selected = entries[Math.floor(Math.random() * entries.length)];
-      selected.click();
+
+    // Share the public URL even when the hall itself was opened from disk.
+    for (const entry of entries) {
+      const path = entry.getAttribute('href').replace(/index\.html$/, '');
+      select.add(new Option(entry.querySelector('h2').textContent, path));
+    }
+    function updateShare() {
+      address.value = decodeURI(new URL(select.value, website).href);
+      if (share.open) fitAddress();
+      feedback.textContent = defaultHint;
+    }
+    function fitAddress() {
+      address.style.height = 'auto';
+      address.style.height = (address.scrollHeight + 2) + 'px';
+    }
+    window.addEventListener('resize', () => { if (share.open) fitAddress(); });
+    function openShare() {
+      updateShare();
+      share.showModal();
+      fitAddress();
+    }
+    function manualCopy() {
+      address.focus();
+      address.select();
+      address.setSelectionRange(0, address.value.length);
+      feedback.textContent = '链接已选中，请按 Ctrl+C 或长按复制。';
+    }
+    select.addEventListener('change', updateShare);
+    byId('open-share').addEventListener('click', openShare);
+    address.addEventListener('click', () => address.select());
+    byId('copy-url').addEventListener('click', async () => {
+      const url = address.value;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (address.value === url) feedback.textContent = '已复制，可以发给朋友了。';
+      } catch { manualCopy(); }
+    });
+    if (typeof navigator.share === 'function') {
+      byId('send-url').hidden = false;
+      byId('send-url').addEventListener('click', async () => {
+        const title = select.value ? select.selectedOptions[0].textContent : 'Random Game 游戏大厅';
+        try { await navigator.share({title, url: address.value}); }
+        catch (error) { if (error.name !== 'AbortError') manualCopy(); }
+      });
+    }
+
+    function openSupport() {
+      if (code.dataset.src && !code.getAttribute('src')) {
+        code.onload = () => {
+          byId('code-error').hidden = true;
+          byId('save-code').href = code.src;
+          byId('wechat').hidden = false;
+        };
+        code.onerror = () => {
+          byId('code-error').hidden = false;
+          code.removeAttribute('src');
+        };
+        code.src = code.dataset.src;
+      }
+      support.showModal();
+      support.scrollTop = 0;
+    }
+    byId('open-support').addEventListener('click', openSupport);
+    byId('share-from-support').addEventListener('click', () => {
+      support.close();
+      openShare();
+    });
+    function openFromHash() {
+      if (location.hash === '#support' && !document.querySelector('dialog[open]')) openSupport();
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+    support.addEventListener('close', () => {
+      if (location.hash === '#support' && location.protocol !== 'file:') history.replaceState(null, '', location.pathname + location.search);
     });
     if (location.protocol === 'file:') {
       document.querySelectorAll('a.download').forEach(link => link.remove());
