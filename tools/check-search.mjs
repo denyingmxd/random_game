@@ -26,6 +26,8 @@ function local(url) {
 assert.equal(urls[0],site)
 assert.equal(new Set(urls).size,urls.length)
 assert.equal(cards.length+1,urls.length)
+const gamesOnly=read('games-sitemap.txt').replace(/\r?\n$/,'').split(/\r?\n/)
+assert.deepEqual(gamesOnly.sort(),urls.slice(1).sort(),'games-sitemap.txt must list each game page once and omit the lobby')
 const links=cards.map(block=>new URL(one(block,/<a class="launch" href="([^"]+)"/g,site),site).href)
 assert.deepEqual([...links].sort(),urls.slice(1).sort())
 
